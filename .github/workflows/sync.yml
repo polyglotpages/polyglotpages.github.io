@@ -1,0 +1,39 @@
+name: Sync site from source repo
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sync.sh', '.github/workflows/sync.yml', '.trigger']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: a0955072107-bit/-
+          path: _src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install opencc-python-reimplemented
+      - run: cd _src && bash scripts/build-site.sh
+      - run: bash sync.sh _src/_site
+      - name: Commit if changed
+        run: |
+          rm -rf _src
+          git config user.name "polyglotpages-bot"
+          git config user.email "polyglotpages-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -q -m "Sync site" && git push)

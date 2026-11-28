@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oldboy Barbershop | Classic Cuts &amp; Hot Towel Shaves in Portland</title>
+<meta name="description" content="Oldboy Barbershop in Portland, OR. Pompadours, skin fades, beard trims and hot towel shaves from four seasoned barbers. Book a chair online or walk in.">
+<meta property="og:title" content="Oldboy Barbershop | Classic Cuts &amp; Hot Towel Shaves in Portland">
+<meta property="og:description" content="Pompadours, fades and hot towel shaves. Book a chair online, or just walk in and grab a seat.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#6b1d26">
+<!-- Language versions (SEO): after launch, replace each href with the full URL, e.g. https://www.yourshop.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   THEME SETTINGS: change these to restyle the whole site
+   ============================================================ */
+:root {
+  --brand: #6b1d26;          /* Brand color (oxblood) for buttons and the hero background */
+  --brand-deep: #4a1219;     /* Darker brand shade for gradients and leather shading */
+  --brand-ink: #f5ecdc;      /* Text color on the brand color (cream) */
+  --bg: #f2e9d8;             /* Page background (old-paper cream) */
+  --surface: #f9f3e7;        /* Card and form surface */
+  --surface-2: #e8dbc2;      /* Alternate section background (deeper cream) */
+  --night: #17130f;          /* Dark section background (near-black) */
+  --night-2: #2a221b;        /* Card color on dark sections */
+  --on-night: #efe5d2;       /* Text color on dark backgrounds */
+  --text: #1c1814;           /* Main text (near-black) */
+  --muted: #5d5047;          /* Secondary and helper text */
+  --line: #cdb994;           /* Dividers and borders (pale brass) */
+  --brass: #a8803a;          /* Brass, for decorative rules only */
+  --brass-lt: #d6b268;       /* Bright brass for accent text on dark backgrounds */
+  --chrome: #c4beb1;         /* Placeholder art: chrome for the chair and razor */
+  --shadow: color-mix(in srgb, var(--night) 22%, transparent); /* Shadow color */
+  --radius: 3px;             /* Corner radius (old-sign style, nearly square) */
+  --font-heading: "Abril Fatface", Georgia, serif; /* Heading font (display serif) */
+  --heading-weight: 400;     /* Heading weight */
+  --font-display: "Abril Fatface", Georgia, serif;     /* Sign font: logo, prices, numbers */
+  --font-num: var(--font-body);  /* Small numbers such as durations and time slots (same as body by default) */
+  --font-body: "Libre Franklin", "Helvetica Neue", Arial, system-ui, sans-serif; /* Body font */
+  --pad: clamp(1rem, 5vw, 5rem); /* Section side padding */
+  --max: 1160px;             /* Max content width */
+  --ease: cubic-bezier(.2, .7, .1, 1); /* Animation easing */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 1rem/1.8 var(--font-body); font-variant-numeric: tabular-nums; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--heading-weight); font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; line-height: 1.25; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: var(--max); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--brand); color: var(--brand-ink); padding: .5rem 1rem; z-index: 99; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .7rem 1.5rem; border-radius: var(--radius); font: 700 .98rem/1 var(--font-body); border: 1.5px solid var(--brand); transition: transform .3s var(--ease), background-color .3s, color .3s, border-color .3s; cursor: pointer; }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn-primary { background: var(--brand); color: var(--brand-ink); box-shadow: inset 0 0 0 3px var(--brand), inset 0 0 0 4px color-mix(in srgb, var(--brand-ink) 45%, transparent); }
+.btn-primary:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--brand) 9%, transparent); }
+.btn-cream { background: var(--brand-ink); color: var(--brand); border-color: var(--brand-ink); }
+.btn-cream:hover { background: var(--surface-2); border-color: var(--surface-2); }
+.btn-line { background: transparent; color: var(--brand-ink); border-color: color-mix(in srgb, var(--brand-ink) 60%, transparent); }
+.btn-line:hover { background: color-mix(in srgb, var(--brand-ink) 12%, transparent); border-color: var(--brand-ink); }
+.btn:disabled, .field input:disabled, .field select:disabled { opacity: .5; cursor: not-allowed; }
+.btn svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+.text-link { color: var(--brand); font-weight: 700; border-bottom: 1.5px solid color-mix(in srgb, var(--brand) 40%, transparent); padding-bottom: .1rem; transition: border-color .3s, color .3s; }
+.text-link:hover { border-color: var(--brand); }
+.text-link:active { color: var(--brand-deep); }
+
+/* ---------- Section: Header ---------- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--on-night); padding: 1rem var(--pad); border-bottom: 1px solid transparent; transition: background-color .4s, border-color .4s; }
+.site-header.scrolled { background: color-mix(in srgb, var(--night) 94%, transparent); border-color: color-mix(in srgb, var(--brass-lt) 35%, transparent); }
+html:not(.js) .site-header { background: var(--night); }
+.nav { max-width: var(--max); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.logo { display: flex; align-items: baseline; gap: .5rem; font: var(--heading-weight) 1.3rem/1 var(--font-heading); font-synthesis: none; }
+.logo small { font: 400 1.15rem/1 var(--font-display); color: var(--brass-lt); }
+.menu { display: flex; align-items: center; gap: clamp(.9rem, 2vw, 1.8rem); font-size: .92rem; }
+.menu a:not(.btn) { padding-block: .3rem; border-bottom: 1px solid transparent; transition: border-color .3s, color .3s; }
+.menu a:not(.btn):hover { border-color: var(--brass-lt); color: var(--brass-lt); }
+.menu a:not(.btn):active { opacity: .7; }
+.menu .btn { min-height: 2.5rem; padding: .5rem 1.1rem; font-size: .88rem; }
+.burger { display: none; width: 2.75rem; height: 2.75rem; border: 1px solid color-mix(in srgb, var(--on-night) 35%, transparent); border-radius: var(--radius); background: transparent; cursor: pointer; position: relative; color: var(--on-night); }
+.burger:hover { border-color: var(--brass-lt); }
+.burger:active { opacity: .7; }
+.burger span, .burger::before, .burger::after { content: ""; position: absolute; left: 25%; right: 25%; height: 2px; background: currentColor; transition: transform .35s var(--ease), opacity .3s; }
+.burger::before { top: 33%; } .burger span { top: calc(50% - 1px); } .burger::after { bottom: 33%; }
+.burger[aria-expanded="true"]::before { transform: translateY(.36rem) rotate(45deg); }
+.burger[aria-expanded="true"] span { opacity: 0; }
+.burger[aria-expanded="true"]::after { transform: translateY(-.36rem) rotate(-45deg); }
+@media (max-width: 760px) {
+  /* Without JavaScript the menu wraps below the logo; with JS it collapses into the burger */
+  html:not(.js) .nav { flex-wrap: wrap; }
+  html:not(.js) .site-header { position: sticky; }
+  html:not(.js) .menu { flex: 1 1 100%; flex-wrap: wrap; gap: .3rem 1rem; }
+  .js .burger { display: block; }
+  .js .menu { position: fixed; inset: 0 0 auto; padding: 5rem var(--pad) 2rem; flex-direction: column; align-items: stretch; gap: 0; background: var(--night); border-bottom: 1px solid var(--brass); transform: translateY(-105%); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; z-index: -1; font-size: 1.05rem; }
+  .js .menu.open { transform: none; visibility: visible; transition: transform .45s var(--ease); }
+  .js .menu a:not(.btn) { padding: .85rem 0; border-bottom: 1px solid color-mix(in srgb, var(--on-night) 15%, transparent); }
+  .js .menu .btn { margin-top: 1.2rem; min-height: 3rem; }
+}
+/* Language switcher: beside the main button on desktop; at the top of the open menu on mobile (with JS); wraps with the menu without JS */
+.lang-switch { display: flex; align-items: center; gap: .1rem; padding-left: clamp(.4rem, 1vw, .9rem); border-left: 1px solid color-mix(in srgb, var(--on-night) 28%, transparent); font-size: .8rem; line-height: 1; white-space: nowrap; }
+.menu .lang-switch a[hreflang] { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 0 .3rem; border: 0; color: color-mix(in srgb, var(--on-night) 78%, transparent); font-weight: 400; text-decoration: underline 1px transparent; text-underline-offset: .35em; transition: color .2s, text-decoration-color .2s; }
+.menu .lang-switch a[hreflang]:hover { color: var(--brass-lt); text-decoration-color: currentColor; }
+.menu .lang-switch a[hreflang]:active { opacity: .7; }
+.menu .lang-switch a[hreflang]:focus-visible { outline-offset: 0; }
+.menu .lang-switch a[aria-current="page"] { color: var(--on-night); font-weight: 700; text-decoration-color: var(--brass-lt); text-decoration-thickness: 2px; }
+@media (max-width: 760px) {
+  html:not(.js) .lang-switch { border-left: 0; padding-left: 0; margin-left: -.3rem; }
+  .js .menu .lang-switch { order: -1; align-self: flex-start; border-left: 0; padding: 0 0 .4rem; margin-left: -.3rem; font-size: .92rem; }
+  .js .menu .lang-switch a[hreflang] { padding: 0 .3rem; border-bottom: 0; min-width: 40px; min-height: 40px; }
+}
+/* Tablet widths: tighten the menu so the switcher fits without wrapping the header */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .menu { gap: clamp(.55rem, 1.1vw, .9rem); font-size: .88rem; }
+  .menu a { white-space: nowrap; }
+  .lang-switch { padding-left: .25rem; }
+  .menu .lang-switch a[hreflang] { padding: 0; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  /* Not enough room at tablet widths: hide the secondary link (class="opt"); it still shows on desktop and in the mobile menu */
+  .menu .opt { display: none; }
+}
+
+/* ---------- Shared section styles ---------- */
+section { padding: clamp(4rem, 11vh, 7rem) var(--pad); }
+.sec-head { text-align: center; max-width: 42rem; margin: 0 auto clamp(2.2rem, 5vh, 3.5rem); }
+/* Thin double rules on both sides of headings, like old signage */
+.sec-head h2 { display: flex; align-items: center; justify-content: center; gap: 1rem; font-size: clamp(1.8rem, 4.4vw, 2.7rem); }
+.sec-head h2::before, .sec-head h2::after { content: ""; flex: 0 1 3.5rem; height: 5px; border-block: 1px solid var(--brass); }
+.sec-head p { color: var(--muted); margin-top: .8rem; }
+.dark { background: var(--night); color: var(--on-night); }
+.dark .sec-head p { color: color-mix(in srgb, var(--on-night) 78%, transparent); }
+.alt { background: var(--surface-2); }
+/* Double-rule frame, like an old shop sign */
+.frame { border: 1px solid var(--line); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--line); background: var(--surface); }
+
+/* ---------- Art placeholders ----------
+   Every .img-xx is CSS-drawn art you can swap for a photo (remember to delete the decorative <span> elements inside). */
+.img { position: relative; overflow: hidden; isolation: isolate; background-color: var(--night-2); }
+.chrome { background: linear-gradient(90deg, color-mix(in srgb, var(--chrome) 45%, var(--night)), var(--chrome) 30%, var(--on-night) 48%, var(--chrome) 62%, color-mix(in srgb, var(--chrome) 40%, var(--night))); }
+.leather { background: linear-gradient(90deg, var(--brand-deep), var(--brand) 28%, color-mix(in srgb, var(--brand) 78%, var(--brand-ink)) 48%, var(--brand) 70%, var(--brand-deep)); }
+/* Replace with a photo: .img-hero { background: url(images/hero.jpg) center/cover; } */
+.img-hero {
+  background:
+    radial-gradient(48% 34% at 50% 34%, color-mix(in srgb, var(--brass-lt) 26%, transparent), transparent 72%),
+    repeating-linear-gradient(90deg, transparent 0 38px, color-mix(in srgb, var(--on-night) 5%, transparent) 38px 40px),
+    linear-gradient(var(--night-2), var(--night));
+}
+.img-hero::before { content: ""; position: absolute; left: -30%; right: -30%; bottom: 0; height: 30%; z-index: -1; background: repeating-conic-gradient(color-mix(in srgb, var(--on-night) 70%, transparent) 0 25%, var(--night) 0 50%) 0 0 / 46px 46px; transform: perspective(260px) rotateX(52deg); transform-origin: bottom; opacity: .45; }
+.chair { position: absolute; left: 50%; bottom: 6%; width: 64%; aspect-ratio: 1 / 1.2; transform: translateX(-50%); filter: drop-shadow(0 18px 18px var(--shadow)); }
+.chair span { position: absolute; display: block; }
+.c-head { left: 35%; top: 0; width: 30%; height: 9%; border-radius: 40% 40% 28% 28%; }
+.c-neck { left: 47.5%; top: 8.5%; width: 5%; height: 5%; }
+.c-back { left: 25%; top: 13%; width: 50%; height: 38%; border-radius: 16% 16% 5% 5%; }
+.c-back::after { content: ""; position: absolute; inset: 12% 14%; background: repeating-linear-gradient(90deg, transparent 0 18%, color-mix(in srgb, var(--brand-deep) 70%, transparent) 18% 20%); border-radius: 10%; }
+.c-arm { top: 41%; width: 20%; height: 7%; border-radius: 999px; }
+.c-arm.l { left: 6%; } .c-arm.r { right: 6%; }
+.c-arm::after { content: ""; position: absolute; left: 42%; width: 16%; top: 100%; height: 110%; background: inherit; }
+.c-seat { left: 15%; top: 49%; width: 70%; height: 11%; border-radius: 22% 22% 34% 34% / 50%; }
+.c-trim { left: 22%; top: 59%; width: 56%; height: 5%; border-radius: 0 0 8px 8px; }
+.c-pole { left: 44%; top: 63%; width: 12%; height: 27%; }
+.c-foot { left: 28%; top: 72%; width: 44%; height: 4%; border-radius: 999px; }
+.c-base { left: 12%; top: 88%; width: 76%; height: 11%; border-radius: 50%; }
+/* Replace with a photo: .img-razor { background: url(images/razor.jpg) center/cover; } */
+.img-razor { background: radial-gradient(60% 50% at 50% 50%, color-mix(in srgb, var(--brass-lt) 18%, transparent), transparent 70%), repeating-linear-gradient(135deg, var(--night-2) 0 12px, var(--night) 12px 24px); }
+.razor { position: absolute; left: 50%; top: 50%; width: 82%; aspect-ratio: 5 / 1; transform: translate(-50%, -50%) rotate(-16deg); filter: drop-shadow(0 10px 10px var(--shadow)); }
+.razor span { position: absolute; display: block; }
+.r-handle { left: 0; top: 34%; width: 60%; height: 34%; border-radius: 999px; background: radial-gradient(circle at 7% 50%, var(--brass-lt) 0 4px, transparent 5px), radial-gradient(circle at 93% 50%, var(--brass-lt) 0 4px, transparent 5px), linear-gradient(var(--brand), var(--brand-deep)); }
+.r-blade { left: 55%; top: 14%; width: 45%; height: 58%; clip-path: polygon(0 34%, 70% 0, 92% 4%, 100% 30%, 97% 100%, 0 70%); background: linear-gradient(172deg, var(--on-night), var(--chrome) 45%, color-mix(in srgb, var(--chrome) 50%, var(--night))); }
+.r-blade::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%; background: color-mix(in srgb, var(--night) 55%, transparent); }
+/* Replace with a photo: .img-tin { background: url(images/pomade.jpg) center/cover; } */
+.img-tin { background: repeating-linear-gradient(100deg, var(--brand-deep) 0 6px, color-mix(in srgb, var(--brand-deep) 80%, var(--night)) 6px 9px, var(--brand-deep) 9px 22px), var(--brand-deep); }
+.tin { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--brand-ink); font: 400 clamp(1rem, 3vw, 1.6rem)/1 var(--font-display); box-shadow: 0 16px 26px var(--shadow);
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--on-night) 30%, transparent), transparent 38%),
+    radial-gradient(circle, transparent 0 58%, var(--brass-lt) 58.5% 60.5%, transparent 61%),
+    radial-gradient(circle, var(--brand) 0 70%, transparent 70.5%),
+    conic-gradient(var(--chrome), var(--on-night), var(--chrome), color-mix(in srgb, var(--chrome) 50%, var(--night)), var(--chrome)); }
+/* Replace with a photo: .img-shop { background: url(images/shop.jpg) center/cover; } */
+.img-shop {
+  background:
+    repeating-conic-gradient(var(--on-night) 0 25%, var(--night) 0 50%) left bottom / 44px 44px repeat-x,
+    linear-gradient(transparent 62%, var(--brass) 62% 63%, var(--brand-deep) 63%),
+    radial-gradient(ellipse 34% 40% at 50% 45%, color-mix(in srgb, var(--chrome) 45%, var(--night-2)) 0 70%, var(--brass-lt) 71% 75%, transparent 76%) 0 0 / 25% 100% repeat-x,
+    linear-gradient(var(--night-2), var(--night));
+}
+/* Portrait placeholders combine two variables: --bd (backdrop) and --hair (hairstyle) */
+.bust { background:
+    var(--hair, linear-gradient(transparent, transparent)),
+    radial-gradient(circle at 50% 42%, var(--night) 0 17%, transparent 17.5%),
+    radial-gradient(ellipse 44% 30% at 50% 100%, var(--night) 0 98%, transparent 100%),
+    var(--bd); }
+/* Replace with a photo: .img-b1 { background: url(images/barber-1.jpg) center/cover; } (same for .img-b2 to b4) */
+.img-b1 { --bd: radial-gradient(60% 50% at 50% 35%, color-mix(in srgb, var(--brand-ink) 30%, transparent), transparent 70%), var(--brand); --hair: radial-gradient(ellipse 22% 11% at 54% 25%, var(--night) 0 98%, transparent 100%); }
+.img-b2 { --bd: repeating-linear-gradient(90deg, var(--surface-2) 0 22px, var(--line) 22px 24px); --hair: radial-gradient(ellipse 16% 12% at 50% 56%, var(--night) 0 98%, transparent 100%); }
+.img-b3 { --bd: radial-gradient(70% 60% at 50% 30%, var(--brass-lt), var(--brass)); --hair: linear-gradient(transparent, transparent); }
+.img-b4 { --bd: radial-gradient(60% 50% at 50% 35%, color-mix(in srgb, var(--chrome) 70%, var(--on-night)), var(--chrome)); --hair: radial-gradient(ellipse 20% 9% at 46% 27%, var(--night) 0 98%, transparent 100%); }
+/* Replace with a photo: .img-w1 { background: url(images/work-1.jpg) center/cover; } (same for .img-w2 to w8) */
+.img-w1 { --bd: linear-gradient(160deg, var(--brand), var(--brand-deep)); --hair: radial-gradient(ellipse 24% 12% at 56% 24%, var(--night) 0 98%, transparent 100%); }
+.img-w2 { --bd: linear-gradient(var(--surface-2) 0 50%, var(--line) 50%); --hair: linear-gradient(transparent, transparent); }
+.img-w3 { --bd: repeating-linear-gradient(45deg, var(--night-2) 0 14px, var(--night) 14px 28px); --hair: radial-gradient(circle at 50% 42%, transparent 0 17%, var(--brass-lt) 17.5% 18.5%, transparent 19%); }
+.img-w4 { --bd: radial-gradient(70% 60% at 50% 30%, var(--brass-lt), var(--brass)); --hair: radial-gradient(ellipse 15% 13% at 50% 56%, var(--night) 0 98%, transparent 100%); }
+.img-w5 { --bd: repeating-linear-gradient(0deg, var(--surface) 0 10px, var(--surface-2) 10px 20px); --hair: radial-gradient(ellipse 20% 9% at 44% 27%, var(--night) 0 98%, transparent 100%); }
+.img-w6 { --bd: conic-gradient(from 210deg at 50% 120%, var(--brand-deep), var(--brand), var(--brand-deep)); --hair: radial-gradient(ellipse 13% 8% at 50% 25%, var(--night) 0 98%, transparent 100%); }
+.img-w7 { --bd: linear-gradient(var(--chrome), color-mix(in srgb, var(--chrome) 60%, var(--night))); --hair: radial-gradient(ellipse 22% 10% at 50% 26%, var(--brand-deep) 0 98%, transparent 100%); }
+.img-w8 { --bd: radial-gradient(60% 50% at 50% 40%, color-mix(in srgb, var(--brass-lt) 35%, transparent), transparent 70%), var(--night-2); --hair: radial-gradient(ellipse 18% 14% at 50% 55%, var(--brass) 0 98%, transparent 100%); }
+
+/* ---------- Section: Hero ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding-top: 6.5rem; padding-bottom: 3.5rem; background: radial-gradient(90% 80% at 20% 30%, var(--brand), var(--brand-deep)); color: var(--brand-ink); overflow: clip; }
+.hero .wrap { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; width: 100%; }
+.sign { padding: clamp(1.4rem, 4vw, 2.8rem); border: 1px solid color-mix(in srgb, var(--brass-lt) 70%, transparent); box-shadow: inset 0 0 0 6px var(--brand), inset 0 0 0 7px color-mix(in srgb, var(--brass-lt) 45%, transparent); }
+.hero h1 { font-size: clamp(2.6rem, 7.4vw, 5.2rem); line-height: 1.12; }
+.hero .lead { margin-top: 1.2rem; max-width: 29rem; font-size: 1.06rem; color: color-mix(in srgb, var(--brand-ink) 88%, transparent); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+.hero .now-line { margin-top: 1.4rem; font-size: .9rem; color: color-mix(in srgb, var(--brand-ink) 85%, transparent); }
+.hero .now-line b { color: var(--brass-lt); font-weight: 700; }
+.hero-art { position: relative; justify-self: center; width: min(100%, 25rem); }
+.hero-art .img { aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius) var(--radius); border: 1px solid var(--brass-lt); box-shadow: 0 0 0 6px var(--brand-deep), 0 0 0 7px color-mix(in srgb, var(--brass-lt) 55%, transparent), 0 30px 60px var(--shadow); }
+.hero-art .badge { position: absolute; right: -4%; top: 10%; width: 6.4rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--brand-ink); color: var(--brand); font: 400 1.35rem/1 var(--font-display); box-shadow: inset 0 0 0 4px var(--brand-ink), inset 0 0 0 5px var(--brand); }
+.hero-art .badge small { display: block; font: 500 .75rem/1.5 var(--font-body); color: var(--muted); }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } }
+@media (max-width: 899px) { .hero-art { width: min(80%, 21rem); } }
+
+/* Barber-pole stripe: used only once on the whole site */
+.pole { height: 18px; border-block: 2px solid var(--brass); background: repeating-linear-gradient(-45deg, var(--brand) 0 14px, var(--surface) 14px 28px, var(--night) 28px 34px, var(--surface) 34px 48px); background-size: 68px 100%; animation: spin 6s linear infinite; }
+@keyframes spin { to { background-position: 68px 0; } }
+
+/* ---------- Section: Price list ---------- */
+.board { max-width: 62rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 3rem); border: 1px solid var(--brass); box-shadow: inset 0 0 0 6px var(--night), inset 0 0 0 7px color-mix(in srgb, var(--brass-lt) 50%, transparent); display: grid; gap: 2.2rem clamp(2rem, 5vw, 4rem); }
+@media (min-width: 860px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.board h3 { font-size: 1.3rem; color: var(--brass-lt); padding-bottom: .6rem; margin-bottom: .4rem; border-bottom: 1px solid color-mix(in srgb, var(--brass-lt) 40%, transparent); }
+.row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; padding-block: .6rem; }
+.row .name { flex: 0 1 auto; min-width: 0; font-weight: 700; }
+.row small { flex: 1 1 100%; font-size: .82rem; line-height: 1.5; margin-top: .3rem; color: color-mix(in srgb, var(--on-night) 75%, transparent); }
+.row .dots { flex: 1 1 1rem; min-width: .8rem; align-self: flex-end; margin-bottom: .45rem; border-bottom: 2px dotted color-mix(in srgb, var(--brass-lt) 55%, transparent); }
+.row .dur { font: 400 .85rem/1 var(--font-num); color: color-mix(in srgb, var(--on-night) 78%, transparent); white-space: nowrap; }
+.row .price { font: 400 1.3rem/1 var(--font-display); color: var(--brass-lt); white-space: nowrap; min-width: 4.6rem; text-align: right; }
+.board .combo { grid-column: 1 / -1; }
+.price-note { text-align: center; margin-top: 1.8rem; font-size: .88rem; color: color-mix(in srgb, var(--on-night) 75%, transparent); }
+
+/* ---------- Section: Barbers ---------- */
+.team { display: grid; gap: 1.5rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; } }
+.barber { padding: .6rem .6rem 1.3rem; text-align: center; }
+.barber .img { aspect-ratio: 4 / 5; margin-bottom: 1rem; border-radius: 999px 999px 0 0; }
+.barber h3 { font-size: 1.2rem; }
+.barber h3 small { display: block; font: 400 1rem/1.4 var(--font-display); color: var(--brand); }
+.barber p { color: var(--muted); font-size: .88rem; margin: .4rem .3rem .9rem; line-height: 1.6; }
+
+/* ---------- Section: Work ---------- */
+.gallery { display: grid; gap: clamp(.75rem, 1.6vw, 1.2rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.work .img { aspect-ratio: 1; border: 1px solid var(--line); }
+.work figcaption { margin-top: .55rem; font-size: .9rem; font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.tags li { font-size: .75rem; font-weight: 500; padding: .1rem .5rem; border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent); color: var(--brand); border-radius: var(--radius); }
+
+/* ---------- Section: Walk-ins ---------- */
+.walkin { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+@media (min-width: 860px) { .walkin { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.status { padding: clamp(1.6rem, 4vw, 2.6rem); text-align: center; }
+.badge-open { display: inline-block; padding: .35rem 1rem; border: 1.5px solid var(--muted); color: var(--muted); font-weight: 700; border-radius: var(--radius); }
+.badge-open.open { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.status .wait { font: 400 clamp(1.5rem, 4vw, 2.1rem)/1.3 var(--font-heading); font-weight: var(--heading-weight); margin: 1rem 0 .4rem; }
+.status .sub { color: var(--muted); }
+.status .text-link { display: inline-block; margin-top: 1.2rem; }
+.table-wrap { overflow-x: auto; }
+.wait-table { width: 100%; min-width: 300px; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+.wait-table caption { text-align: left; font-weight: 700; padding-bottom: .6rem; }
+.wait-table th, .wait-table td { padding: .7rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
+.wait-table th { font-size: .88rem; font-weight: 700; color: var(--muted); background: var(--surface-2); }
+.wait-table td { font-family: var(--font-num), var(--font-body); }
+.wait-table tr.now td { background: color-mix(in srgb, var(--brand) 12%, var(--surface)); font-weight: 500; }
+.wait-note { font-size: .85rem; color: var(--muted); margin-top: .7rem; }
+
+/* ---------- Section: The shop ---------- */
+.space { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 860px) { .space { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); } }
+.space figure { margin: 0; }
+.space .img { aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--brass-lt) 45%, transparent); }
+.space .wide { grid-column: 1 / -1; }
+.space .wide .img { aspect-ratio: 2 / 1; }
+@media (min-width: 860px) { .space .wide { grid-column: auto; } .space .wide .img { aspect-ratio: auto; height: 100%; min-height: 100%; } .space .wide { display: grid; grid-template-rows: minmax(0, 1fr) auto; } }
+.space figcaption { font-size: .88rem; margin-top: .5rem; color: color-mix(in srgb, var(--on-night) 80%, transparent); }
+
+/* ---------- Section: Reviews ---------- */
+.reviews { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.review { padding: 1.8rem 1.6rem; display: flex; flex-direction: column; gap: .8rem; }
+.review .score { font: 400 2rem/1 var(--font-display); color: var(--brand); }
+.review .score small { font: 500 .8rem/1 var(--font-body); color: var(--muted); margin-left: .3rem; }
+.review blockquote { flex: 1; }
+.review cite { font-style: normal; font-size: .88rem; color: var(--muted); }
+
+/* ---------- Section: FAQ ---------- */
+.faq { max-width: 46rem; margin-inline: auto; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem .2rem; font: 700 1.05rem/1.6 var(--font-body); transition: color .3s; }
+.faq summary:hover { color: var(--brand); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 1px solid var(--brand); color: var(--brand); font: 400 1.2rem/1 var(--font-body); border-radius: var(--radius); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding: 0 2.8rem 1.3rem .2rem; }
+
+/* ---------- Section: Booking form ---------- */
+.book { background: radial-gradient(90% 90% at 80% 20%, var(--brand), var(--brand-deep)); color: var(--brand-ink); }
+.book .wrap { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (min-width: 900px) { .book .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+.book h2 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+.book .intro p { margin-top: .9rem; color: color-mix(in srgb, var(--brand-ink) 88%, transparent); }
+.book .intro .ctas { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+.form { padding: clamp(1.4rem, 4vw, 2.4rem); color: var(--text); display: grid; gap: 1rem; }
+@media (min-width: 600px) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form .full { grid-column: 1 / -1; } }
+.field { display: grid; gap: .35rem; min-width: 0; }
+.field label { font-size: .88rem; font-weight: 700; }
+.field input, .field select { width: 100%; min-width: 0; min-height: 3rem; padding: .6rem .8rem; font: 400 1rem/1.4 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .3s, box-shadow .3s; }
+.field input:hover, .field select:hover { border-color: var(--muted); }
+.field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.field select.flash { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 35%, transparent); border-color: var(--brand); }
+.pick-note { font-size: .88rem; color: var(--brand); font-weight: 700; min-height: 1.4em; }
+.form .btn { width: 100%; }
+
+/* ---------- Section: Hours and map ---------- */
+.visit { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.visit-card { padding: clamp(1.5rem, 3vw, 2.2rem); }
+.visit-card h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+.visit-card dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.4rem; }
+.visit-card dt { color: var(--muted); }
+.visit-card dd { font-family: var(--font-num), var(--font-body); }
+.visit-card address { font-style: normal; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.visit-card .ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.visit-card .btn { min-height: 2.75rem; padding-inline: 1.1rem; font-size: .92rem; }
+.map-art { min-height: 18rem; border: 1px solid var(--line); background:
+  radial-gradient(circle at 54% 46%, var(--brand) 0 .55rem, color-mix(in srgb, var(--brand) 22%, transparent) .6rem 1.8rem, transparent 1.85rem),
+  linear-gradient(90deg, transparent 52%, var(--surface) 52% 55%, transparent 55%),
+  linear-gradient(0deg, transparent 44%, var(--surface) 44% 47.5%, transparent 47.5%),
+  repeating-linear-gradient(0deg, transparent 0 52px, color-mix(in srgb, var(--surface) 70%, transparent) 52px 55px),
+  repeating-linear-gradient(90deg, transparent 0 52px, color-mix(in srgb, var(--surface) 70%, transparent) 52px 55px),
+  var(--surface-2); }
+
+/* ---------- Section: Footer ---------- */
+/* Footer language links */
+.f-lang { display: flex; flex-wrap: wrap; gap: 0 .9rem; max-width: var(--max); margin: .6rem auto 0; font-size: .8rem; }
+.f-lang a { display: inline-flex; align-items: center; min-height: 32px; color: color-mix(in srgb, var(--on-night) 78%, transparent); text-decoration: underline 1px transparent; text-underline-offset: .3em; transition: color .2s, text-decoration-color .2s; }
+.f-lang a:hover { color: var(--brass-lt); text-decoration-color: currentColor; }
+.f-lang a:active { opacity: .7; }
+.f-lang a[aria-current="page"] { color: var(--on-night); font-weight: 700; text-decoration-color: currentColor; }
+.site-footer { background: var(--night); color: var(--on-night); padding: clamp(3rem, 8vh, 4.5rem) var(--pad) 6.5rem; border-top: 3px double var(--brass); }
+.site-footer .wrap { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.site-footer p, .site-footer li { font-size: .9rem; color: color-mix(in srgb, var(--on-night) 80%, transparent); }
+.site-footer .f-h { font-weight: 700; font-size: .9rem; margin-bottom: .8rem; color: var(--brass-lt); }
+.site-footer a { transition: color .3s; }
+.site-footer a:hover { color: var(--brass-lt); }
+.site-footer a:active { opacity: .7; }
+.social { display: flex; gap: 1rem; }
+.copy { max-width: var(--max); margin: 2.4rem auto 0; padding-top: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--on-night) 18%, transparent); font-size: .8rem; color: color-mix(in srgb, var(--on-night) 72%, transparent); }
+@media (min-width: 761px) { .site-footer { padding-bottom: 3rem; } }
+
+/* ---------- Mobile sticky button ---------- */
+.sticky-cta { position: fixed; left: 1rem; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; box-shadow: inset 0 0 0 3px var(--brand), inset 0 0 0 4px color-mix(in srgb, var(--brand-ink) 45%, transparent), 0 12px 30px var(--shadow); }
+@media (min-width: 761px) { .sticky-cta { display: none; } }
+
+/* ---------- Scroll reveal (hidden first only when JS runs) ---------- */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: 10px; color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Oldboy Barbershop",
+  "description": "Classic barbershop for pompadours, fades, beard trims and hot towel shaves.",
+  "telephone": "(555) 012-3456",
+  "priceRange": "$18–$95",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "128 Maple Street",
+    "addressLocality": "Portland",
+    "addressRegion": "OR",
+    "postalCode": "97205",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "11:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "11:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "20:00" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ==================== Section: Header ==================== -->
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Main menu">
+    <a class="logo" href="#top">Oldboy<small>Barbershop</small></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+    <div class="menu" id="menu">
+      <a href="#prices">Prices</a>
+      <a href="#barbers">Barbers</a>
+      <a href="#works">Work</a>
+      <a href="#walkin">Walk-ins</a>
+      <a class="opt" href="#faq">FAQ</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-cream" href="#book">Book a chair</a>
+      <!-- lang-switch: language switcher. To add a language, add a link here and create the matching folder -->
+      <nav class="lang-switch" aria-label="Language 語言">
+        <details class="lang-menu">
+          <summary lang="en">EN</summary>
+          <div class="lang-list">
+            <a href="../en/" hreflang="en" lang="en" aria-current="page">English</a>
+            <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+            <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+            <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ==================== Section: Hero ==================== -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="sign reveal">
+      <h1>A proper haircut, the old way</h1>
+      <p class="lead">Hot towels, straight razors, sharp clippers. Sit down and leave the rest to us.</p>
+      <div class="ctas">
+        <a class="btn btn-cream" href="#book">Book a chair</a>
+        <a class="btn btn-line" href="#prices">See prices</a>
+      </div>
+      <p class="now-line"><b class="js-state">Open Tuesday to Sunday</b>, and walk-ins are always welcome.</p>
+    </div>
+    <div class="hero-art reveal">
+      <div class="img img-hero" role="img" aria-label="Vintage leather barber chair illustration">
+        <div class="chair" aria-hidden="true">
+          <span class="c-head leather"></span><span class="c-neck chrome"></span><span class="c-back leather"></span>
+          <span class="c-arm l leather"></span><span class="c-arm r leather"></span><span class="c-seat leather"></span>
+          <span class="c-trim chrome"></span><span class="c-pole chrome"></span><span class="c-foot chrome"></span><span class="c-base chrome"></span>
+        </div>
+      </div>
+      <div class="badge">2012<small>Portland, OR</small></div>
+    </div>
+  </div>
+</section>
+<div class="pole" aria-hidden="true"></div>
+
+<!-- ==================== Section: Price list ==================== -->
+<section class="dark" id="prices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The menu</h2>
+      <p>Every haircut includes a shampoo and style. Straight prices, no surprises at the register.</p>
+    </div>
+    <div class="board reveal">
+      <div>
+        <h3>Haircuts</h3>
+        <div class="row"><span class="name">Classic pompadour</span><span class="dots"></span><span class="dur">60 min</span><span class="price">$50</span><small>Side part or slick back, finished with pomade</small></div>
+        <div class="row"><span class="name">Fade</span><span class="dots"></span><span class="dur">50 min</span><span class="price">$45</span><small>Low, mid, high or skin fade</small></div>
+        <div class="row"><span class="name">Shampoo</span><span class="dots"></span><span class="dur">20 min</span><span class="price">$18</span><small>Scalp massage and blow dry</small></div>
+      </div>
+      <div>
+        <h3>Beards and shaves</h3>
+        <div class="row"><span class="name">Beard trim</span><span class="dots"></span><span class="dur">30 min</span><span class="price">$28</span><small>Shape, line up and beard oil</small></div>
+        <div class="row"><span class="name">Hot towel shave</span><span class="dots"></span><span class="dur">45 min</span><span class="price">$42</span><small>Two hot towels and a full straight razor shave</small></div>
+        <div class="row"><span class="name">Neck and edge cleanup</span><span class="dots"></span><span class="dur">15 min</span><span class="price">$18</span><small>A quick tidy between cuts</small></div>
+      </div>
+      <div class="combo">
+        <h3>Combos</h3>
+        <div class="row"><span class="name">The Full Oldboy</span><span class="dots"></span><span class="dur">100 min</span><span class="price">$95</span><small>Haircut, shampoo and hot towel shave, all in one sitting</small></div>
+        <div class="row"><span class="name">Cut and beard</span><span class="dots"></span><span class="dur">80 min</span><span class="price">$70</span><small>Any haircut plus a beard trim</small></div>
+      </div>
+    </div>
+    <p class="price-note">Student cuts are $38 with ID, Tuesday through Thursday.</p>
+  </div>
+</section>
+
+<!-- ==================== Section: Barbers ==================== -->
+<section id="barbers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The barbers</h2>
+      <p>Four chairs, four sets of hands. Got a favorite? Tap “Book with him” and we’ll drop his name into the booking form.</p>
+    </div>
+    <div class="team">
+      <article class="barber frame reveal">
+        <div class="img img-b1 bust" role="img" aria-label="Portrait placeholder for barber Sal"></div>
+        <h3>Sal<small>Owner</small></h3>
+        <p>Pompadours and side parts. 14 years behind the chair.</p>
+        <a class="text-link" href="#book" data-barber="Sal">Book with him</a>
+      </article>
+      <article class="barber frame reveal">
+        <div class="img img-b2 bust" role="img" aria-label="Portrait placeholder for barber Walt"></div>
+        <h3>Walt<small>Master barber</small></h3>
+        <p>Straight razor shaves and beard work. 30 years of steady hands.</p>
+        <a class="text-link" href="#book" data-barber="Walt">Book with him</a>
+      </article>
+      <article class="barber frame reveal">
+        <div class="img img-b3 bust" role="img" aria-label="Portrait placeholder for barber Marcus"></div>
+        <h3>Marcus<small>Fade specialist</small></h3>
+        <p>Skin fades, tapers and crisp hair designs.</p>
+        <a class="text-link" href="#book" data-barber="Marcus">Book with him</a>
+      </article>
+      <article class="barber frame reveal">
+        <div class="img img-b4 bust" role="img" aria-label="Portrait placeholder for barber Theo"></div>
+        <h3>Theo<small>Texture cuts</small></h3>
+        <p>Textured crops and French crops. Great with fine hair.</p>
+        <a class="text-link" href="#book" data-barber="Theo">Book with him</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Work ==================== -->
+<section class="alt" id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Fresh off the chair</h2>
+      <p>A few recent cuts. Show your barber a picture; it beats describing it every time.</p>
+    </div>
+    <div class="gallery">
+      <figure class="work reveal"><div class="img img-w1 bust" role="img" aria-label="Slick back pompadour example"></div><figcaption>Slick back<ul class="tags"><li>Pompadour</li><li>High shine</li></ul></figcaption></figure>
+      <figure class="work reveal"><div class="img img-w2 bust" role="img" aria-label="Mid fade example"></div><figcaption>Mid fade<ul class="tags"><li>Fade</li><li>Clipper</li></ul></figcaption></figure>
+      <figure class="work reveal"><div class="img img-w3 bust" role="img" aria-label="Buzz cut example"></div><figcaption>Buzz cut<ul class="tags"><li>Buzz</li><li>Low upkeep</li></ul></figcaption></figure>
+      <figure class="work reveal"><div class="img img-w4 bust" role="img" aria-label="Full beard shaping example"></div><figcaption>Full beard shape<ul class="tags"><li>Beard</li><li>Razor</li></ul></figcaption></figure>
+      <figure class="work reveal"><div class="img img-w5 bust" role="img" aria-label="Gentleman’s side part example"></div><figcaption>Side part<ul class="tags"><li>Pompadour</li><li>Matte</li></ul></figcaption></figure>
+      <figure class="work reveal"><div class="img img-w6 bust" role="img" aria-label="French crop example"></div><figcaption>French crop<ul class="tags"><li>Texture</li><li>Short</li></ul></figcaption></figure>
+      <figure class="work reveal"><div class="img img-w7 bust" role="img" aria-label="Skin fade example"></div><figcaption>Skin fade<ul class="tags"><li>Fade</li><li>Bald taper</li></ul></figcaption></figure>
+      <figure class="work reveal"><div class="img img-w8 bust" role="img" aria-label="Goatee shaping example"></div><figcaption>Goatee<ul class="tags"><li>Beard</li><li>Line up</li></ul></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Walk-ins ==================== -->
+<section id="walkin">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Walk-ins welcome</h2>
+      <p>No appointment? Come on in. Here is what the wait usually looks like, so you can pick a quiet hour.</p>
+    </div>
+    <div class="walkin">
+      <div class="status frame reveal" aria-live="polite">
+        <span class="badge-open js-state" id="state">Open Tuesday to Sunday</span>
+        <p class="wait" id="wait">Usual wait is 10–40 minutes</p>
+        <p class="sub" id="sub">Weekend evenings are the busiest.</p>
+        <a class="text-link" href="#book">Skip the wait and book ahead</a>
+      </div>
+      <div class="reveal">
+        <!-- Sample content — replace before going live (the script reads data-from / data-to / data-wd / data-we on each row) -->
+        <div class="table-wrap">
+          <table class="wait-table" id="waitTable">
+            <caption>Typical walk-in wait</caption>
+            <thead><tr><th scope="col">Time</th><th scope="col">Weekdays</th><th scope="col">Weekends</th></tr></thead>
+            <tbody>
+              <tr data-from="10" data-to="13" data-wd="10" data-we="20"><td>10 AM–1 PM</td><td>About 10 min</td><td>About 20 min</td></tr>
+              <tr data-from="13" data-to="17" data-wd="15" data-we="35"><td>1 PM–5 PM</td><td>About 15 min</td><td>About 35 min</td></tr>
+              <tr data-from="17" data-to="20" data-wd="30" data-we="40"><td>5 PM–8 PM</td><td>About 30 min</td><td>About 40 min</td></tr>
+              <tr data-from="20" data-to="22" data-wd="20" data-we="25"><td>8 PM–10 PM</td><td>About 20 min</td><td>About 25 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="wait-note">Closed Mondays. Wait times are estimates; the shop floor has the final say.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: The shop ==================== -->
+<section class="dark" id="space">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The shop</h2>
+      <p>Four old leather chairs, a checkerboard floor and a wall of mirrors. Coffee and vinyl while you wait.</p>
+    </div>
+    <div class="space">
+      <figure class="wide reveal"><div class="img img-shop" role="img" aria-label="Mirror stations and checkerboard floor illustration"></div><figcaption>Four stations, one long mirror</figcaption></figure>
+      <figure class="reveal"><div class="img img-razor" role="img" aria-label="Straight razor illustration"><div class="razor" aria-hidden="true"><span class="r-handle"></span><span class="r-blade"></span></div></div><figcaption>A fresh blade for every client</figcaption></figure>
+      <figure class="reveal"><div class="img img-tin" role="img" aria-label="Pomade tin illustration"><div class="tin" aria-hidden="true">Oldboy</div></div><figcaption>Our own house pomade</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Reviews ==================== -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>What the regulars say</h2>
+    </div>
+    <!-- Sample content — replace before going live -->
+    <div class="reviews">
+      <figure class="review frame reveal">
+        <p class="score">5.0<small>Google review</small></p>
+        <blockquote>Walked into work the next day and three people asked if I’d done something different. Sal asks how you actually style it at home before he picks up the scissors.</blockquote>
+        <cite>Daniel R., accountant</cite>
+      </figure>
+      <figure class="review frame reveal">
+        <p class="score">5.0<small>Google review</small></p>
+        <blockquote>My first hot towel shave. Walt has the steadiest hands I’ve ever seen and I nearly fell asleep. Smoothest my face has been in years.</blockquote>
+        <cite>Chris M., designer</cite>
+      </figure>
+      <figure class="review frame reveal">
+        <p class="score">4.9<small>Google review</small></p>
+        <blockquote>Marcus does the cleanest fades in town and they still look sharp three weeks later. Weekend nights get busy, but weekday afternoons I walk right in.</blockquote>
+        <cite>Andre T., student</cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: FAQ ==================== -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Good questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Do I need an appointment?</summary>
+        <p>Nope. Walk-ins are welcome any time we’re open. If you want a specific barber or you’re coming on a weekend evening, booking ahead saves you the wait.</p>
+      </details>
+      <details>
+        <summary>What if I’m running late?</summary>
+        <p>We hold your chair for 10 minutes. After that we’ll take the next client and fit you into the next open slot. Give us a call if you’re running behind.</p>
+      </details>
+      <details>
+        <summary>How can I pay?</summary>
+        <p>Cash, all major cards, Apple Pay and Google Pay. Tips can go on the card too.</p>
+      </details>
+      <details>
+        <summary>Do you cut kids' hair?</summary>
+        <p>Yes, boys 6 and up, at the regular haircut price. First timers are welcome to sit and watch Dad go first.</p>
+      </details>
+      <details>
+        <summary>Where do I park?</summary>
+        <p>There’s metered street parking on Maple and a public garage two minutes away on foot. The Line 15 bus stops right at the corner.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Booking ==================== -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="intro reveal">
+      <h2>Book a chair</h2>
+      <p>Send the form and we’ll confirm by phone or text during shop hours. In a hurry? Calling is fastest.</p>
+      <div class="ctas">
+        <a class="btn btn-cream" href="tel:+15550123456">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+          (555) 012-3456
+        </a>
+        <!-- WhatsApp button: swap the link for LINE, Messenger or Instagram if your customers prefer those -->
+        <a class="btn btn-line" href="https://wa.me/15550123456" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <!-- This form uses Formspree (free): sign up at formspree.io, create a form and replace your-form-id in the action below with your form ID. Bookings will land in your inbox. -->
+    <form class="form frame reveal" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-tel">Phone</label><input id="f-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field">
+        <label for="f-barber">Barber</label>
+        <select id="f-barber" name="barber">
+          <option value="Any">No preference, first available</option>
+          <option value="Sal">Sal (pompadours, side parts)</option>
+          <option value="Walt">Walt (shaves, beards)</option>
+          <option value="Marcus">Marcus (fades)</option>
+          <option value="Theo">Theo (texture cuts)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-service">Service</label>
+        <select id="f-service" name="service" required>
+          <option>Classic pompadour</option><option>Fade</option><option>Beard trim</option><option>Hot towel shave</option>
+          <option>Shampoo</option><option>The Full Oldboy</option><option>Cut and beard</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" required></div>
+      <div class="field">
+        <label for="f-time">Time</label>
+        <select id="f-time" name="time" required>
+          <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+          <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option>
+        </select>
+      </div>
+      <p class="pick-note full" id="pickNote" aria-live="polite"></p>
+      <button class="btn btn-primary full" type="submit">Request booking</button>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== Section: Hours and map ==================== -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Hours and directions</h2>
+    </div>
+    <div class="visit">
+      <div class="visit-card frame reveal">
+        <h3>Shop hours</h3>
+        <dl>
+          <dt>Tue to Thu</dt><dd>11:00 AM–9:00 PM</dd>
+          <dt>Friday</dt><dd>11:00 AM–10:00 PM</dd>
+          <dt>Saturday</dt><dd>10:00 AM–10:00 PM</dd>
+          <dt>Sunday</dt><dd>10:00 AM–8:00 PM</dd>
+          <dt>Monday</dt><dd>Closed</dd>
+        </dl>
+        <address>128 Maple Street, Portland, OR 97205<br>Half a block from the Line 15 bus stop</address>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://maps.google.com/?q=128+Maple+Street,+Portland,+OR+97205" target="_blank" rel="noopener">Google Maps</a>
+          <a class="btn btn-ghost" href="tel:+15550123456">Call us</a>
+          <a class="btn btn-ghost" href="https://wa.me/15550123456" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <a class="map-art reveal" href="https://maps.google.com/?q=128+Maple+Street,+Portland,+OR+97205" target="_blank" rel="noopener" aria-label="Open the shop location in Google Maps"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== Section: Footer ==================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="logo">Oldboy<small>Barbershop</small></p>
+      <p style="margin-top:.8rem">A neighborhood barbershop in Portland, cutting hair since 2012.</p>
+    </div>
+    <div>
+      <p class="f-h">Get in touch</p>
+      <ul>
+        <li>128 Maple Street, Portland, OR 97205</li>
+        <li><a href="tel:+15550123456">(555) 012-3456</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-h">Hours</p>
+      <ul>
+        <li>Tue to Fri from 11:00 AM</li>
+        <li>Sat and Sun from 10:00 AM</li>
+        <li>Closed Mondays</li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-h">Follow along</p>
+      <ul class="social">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="https://wa.me/15550123456" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© <span id="y"></span> Oldboy Barbershop</p>
+  <p class="f-lang"><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+</footer>
+
+<!-- Mobile sticky button -->
+<a class="btn btn-primary sticky-cta" href="#book">Book a chair</a>
+
+<script>
+(() => {
+  // Header: add a background after scrolling
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Burger menu
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('menu');
+  const setMenu = open => {
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+  };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // "Book with him": preselect that barber in the form
+  const pick = document.getElementById('f-barber');
+  const note = document.getElementById('pickNote');
+  document.querySelectorAll('[data-barber]').forEach(a => a.addEventListener('click', () => {
+    pick.value = a.dataset.barber;
+    note.textContent = 'Barber selected: ' + pick.options[pick.selectedIndex].text;
+    pick.classList.add('flash');
+    setTimeout(() => pick.classList.remove('flash'), 1800);
+  }));
+
+  // No past dates
+  const now = new Date();
+  const local = new Date(now - now.getTimezoneOffset() * 6e4);
+  document.getElementById('f-date').min = local.toISOString().slice(0, 10);
+
+  // Open status and wait estimate: edit hours here (Sunday to Saturday, null means closed)
+  const HOURS = [[10, 20], null, [11, 21], [11, 21], [11, 21], [11, 22], [10, 22]];
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const d = now.getDay(), h = now.getHours() + now.getMinutes() / 60, today = HOURS[d];
+  const fmt = n => (n % 12 || 12) + ':00 ' + (n < 12 ? 'AM' : 'PM');
+  const states = document.querySelectorAll('.js-state');
+  const wait = document.getElementById('wait'), sub = document.getElementById('sub');
+  if (today && h >= today[0] && h < today[1]) {
+    states.forEach(s => { s.textContent = 'Open now'; s.classList.add('open'); });
+    const row = [...document.querySelectorAll('#waitTable tbody tr')].find(r => h >= +r.dataset.from && h < +r.dataset.to);
+    if (row) { row.classList.add('now'); wait.textContent = 'Walk-in wait is about ' + row.dataset[d === 0 || d === 6 ? 'we' : 'wd'] + ' min'; }
+    sub.textContent = 'Open today until ' + fmt(today[1]);
+  } else {
+    let i = today && h < today[0] ? 0 : 1;
+    while (!HOURS[(d + i) % 7]) i++;
+    const when = 'Opens ' + (i === 0 ? 'today' : i === 1 ? 'tomorrow' : DAYS[(d + i) % 7]) + ' at ' + fmt(HOURS[(d + i) % 7][0]);
+    states.forEach(s => { s.textContent = 'Closed right now'; });
+    wait.textContent = when;
+    sub.textContent = 'Book ahead and your chair will be waiting.';
+  }
+
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+
+  // Footer year
+  document.getElementById('y').textContent = now.getFullYear();
+})();
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+</body>
+</html>

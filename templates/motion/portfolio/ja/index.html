@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三浦 灯｜デザイナー／モーションディレクター</title>
+<meta name="description" content="三浦 灯（みうら あかり）は、東京・中目黒を拠点とするデザイナー／モーションディレクターです。フェスティバル、美術館、独立系ブランドのために、ブランドアイデンティティ、タイトルシークエンス、展示映像を手がけています。">
+<meta property="og:title" content="三浦 灯｜デザイナー／モーションディレクター">
+<meta property="og:description" content="ブランドアイデンティティ、タイトルシークエンス、展示映像。ブランドに、意志のある動きを。">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#f1efe9">
+<!-- 多言語版（SEO）：公開後は href を完全な URL に置き換えてください。例：https://www.your-site.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  // JavaScript が動くときだけアニメーションの開始状態を有効にします。JS がなければすべて表示されたままです
+  document.documentElement.classList.add('js');
+</script>
+<style>
+/* ============================================================
+   テーマ設定：ここを変えるだけで、サイト全体の配色と書体が切り替わります
+   ============================================================ */
+:root {
+  --paper: #f1efe9;          /* 生成りの紙色：明るいセクションの背景 */
+  --ink: #0f0f0e;            /* ほぼ黒：暗いセクションの背景とメイン文字色 */
+  --brand: #ff3d1f;          /* ブランドカラー：ボタンやアクセントに使う信号の赤 */
+  --brand-ink: #0f0f0e;      /* ブランドカラー上の文字色（濃色、AA コントラスト） */
+  --brand-deep: #c22a0e;     /* 生成りの背景で文字に使う赤（AA コントラスト） */
+  --muted-light: #5a5850;    /* 明るいセクションの補足文字色 */
+  --muted-dark: #a3a097;     /* 暗いセクションの補足文字色 */
+  --bg: var(--paper);        /* 現在のセクションの背景（セクションごとに切り替わります） */
+  --text: var(--ink);        /* 現在のセクションの文字色 */
+  --muted: var(--muted-light); /* 現在のセクションの補足文字色 */
+  --brand-text: var(--brand-deep); /* 現在のセクションで文字に使うブランドカラー */
+  --line: color-mix(in srgb, var(--text) 16%, transparent); /* 細い罫線と枠線 */
+  --field: color-mix(in srgb, var(--text) 6%, transparent); /* 入力欄の背景 */
+  --shadow: color-mix(in srgb, var(--ink) 22%, transparent); /* 浮いたカードの影 */
+  --radius: 14px;            /* 画像とカードの角丸 */
+  --radius-btn: 999px;       /* ボタンの角丸（ピル型） */
+  --font-display: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; /* ディスプレイ書体：存在感のある太いゴシック */
+  --font-heading: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; /* セクション見出しの書体 */
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, -apple-system, sans-serif; /* 本文の書体 */
+  --pad: clamp(1rem, 4.5vw, 3.5rem); /* 左右の余白 */
+  --max: 1360px;             /* コンテンツの最大幅 */
+  --header-h: 4rem;          /* ヘッダーの高さ */
+  /* ---------- アニメーション設定 ---------- */
+  --motion-speed: .9s;       /* 基本の再生時間：小さいほど速くなります。例：.6s でキビキビ、1.2s でゆったり */
+  --motion-ease: cubic-bezier(.16, 1, .3, 1); /* イージング：素早く動き出し、やわらかく止まる */
+  --motion-distance: 48px;   /* 表示アニメーションの移動距離：0 でフェードのみ */
+  /* アート風プレースホルダーの色（実際の画像に差し替えたら削除できます） */
+  --art-pale: #f4cbbf;       /* 淡いコーラル */
+  --art-stone: #cfcabd;      /* 石の色 */
+  --art-grey: #8c897f;       /* 中間のグレー */
+  --art-coal: #2a2926;       /* 炭の色 */
+}
+
+/* セクションの色調：各セクションに tone-light、tone-dark、tone-accent のいずれかを付けて背景と文字色を決めます */
+.tone-light { --bg: var(--paper); --text: var(--ink); --muted: var(--muted-light); --brand-text: var(--brand-deep); }
+.tone-dark { --bg: var(--ink); --text: var(--paper); --muted: var(--muted-dark); --brand-text: var(--brand); }
+.tone-accent { --bg: var(--brand); --text: var(--ink); --muted: var(--ink); --brand-text: var(--ink); }
+/* 罫線と入力欄の色を、各セクションの文字色から計算し直します */
+.tone-light, .tone-dark, .tone-accent, .site-header { --line: color-mix(in srgb, var(--text) 16%, transparent); --field: color-mix(in srgb, var(--text) 6%, transparent); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
+body { background: var(--paper); color: var(--ink); font: 400 1rem/1.85 var(--font-body); line-break: strict; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.3; letter-spacing: normal; word-break: auto-phrase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 120; background: var(--brand); color: var(--brand-ink); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+.wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+section, .site-footer { background: var(--bg); color: var(--text); position: relative; }
+
+/* ---------- セクションの色の切り替え：JS ありでは、ページ背面に固定した色のレイヤーがクロスフェードします ---------- */
+.tone-layer { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.tone-layer i { position: absolute; inset: 0; opacity: 0; transition: opacity calc(var(--motion-speed) * .8) linear; }
+.tone-layer .tl-light { background: var(--paper); opacity: 1; }
+.tone-layer .tl-dark { background: var(--ink); }
+.tone-layer .tl-accent { background: var(--brand); }
+html.tones .tone-layer { display: block; }
+html.tones section, html.tones .site-footer { background: transparent; }
+html.tones section.mq { background: var(--bg); } /* マーキーの帯は塗りつぶしのまま */
+html.tones[data-tone="dark"] .tl-dark, html.tones[data-tone="accent"] .tl-accent { opacity: 1; }
+
+/* ---------- ボタンとリンク ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: .8rem 1.6rem;
+  border-radius: var(--radius-btn); border: 1.5px solid transparent; font: 700 1rem/1 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: transform calc(var(--motion-speed) * .6) var(--motion-ease), scale .2s var(--motion-ease), box-shadow .3s var(--motion-ease), opacity .2s;
+}
+.btn-brand { background: var(--brand); color: var(--brand-ink); }
+.btn-brand:hover { box-shadow: 0 10px 28px color-mix(in srgb, var(--brand) 40%, transparent); }
+.btn-line { border-color: currentColor; color: var(--text); background: transparent; }
+.btn-line:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.btn:active { scale: .96; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.btn:focus-visible { outline-offset: 4px; border-radius: var(--radius-btn); }
+.btn .btn-label { display: inline-block; pointer-events: none; }
+/* リンクの下線：ホバーで左から右へ引かれます */
+.u-link { text-decoration: none; background: none; position: relative; display: inline-block; }
+.u-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.08em; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform calc(var(--motion-speed) * .6) var(--motion-ease); }
+.u-link:hover::after, .u-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.u-link:active { opacity: .7; }
+
+/* ---------- ヘッダー ---------- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); color: var(--text); }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .35s linear; }
+.site-header.scrolled::before { opacity: 1; }
+html[data-tone="dark"] .site-header { --bg: var(--ink); --text: var(--paper); --muted: var(--muted-dark); }
+html[data-tone="accent"] .site-header { --bg: var(--brand); --text: var(--ink); --muted: var(--ink); }
+.logo { font: 800 1.15rem/1 var(--font-display); text-decoration: none; display: inline-flex; gap: .5rem; align-items: baseline; }
+.logo small { font: 500 .85rem/1 var(--font-body); color: var(--muted); }
+.logo:hover small { color: var(--text); }
+.logo:active { opacity: .7; }
+.menu { display: flex; gap: clamp(1rem, 2vw, 2rem); font-size: .95rem; font-weight: 500; }
+.menu a { padding: .3rem 0; }
+.h-actions { display: flex; align-items: center; gap: .6rem; }
+.h-actions .btn { min-height: 2.6rem; padding: .55rem 1.15rem; font-size: .92rem; }
+.burger { display: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: inherit; cursor: pointer; place-items: center; }
+.burger span, .burger span::before { display: block; width: 18px; height: 2px; background: currentColor; transition: transform .3s var(--motion-ease); }
+.burger span::before { content: ""; transform: translateY(6px); }
+.burger span { transform: translateY(-3px); }
+.burger[aria-expanded="true"] span { transform: rotate(45deg); }
+.burger[aria-expanded="true"] span::before { transform: rotate(-90deg); }
+.burger:hover { border-color: currentColor; }
+.burger:active { scale: .94; }
+@media (max-width: 760px) {
+  .h-actions .btn { display: none; }
+  /* JavaScript がオフのときはメニューがロゴの下に折り返し、JS ありではハンバーガーメニューに収まります */
+  html:not(.js) .site-header { position: sticky; top: 0; height: auto; flex-wrap: wrap; padding-block: .8rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+  html:not(.js) .menu { order: 3; flex: 1 1 100%; flex-wrap: wrap; gap: .2rem 1.1rem; }
+  html:not(.js) .hero { padding-top: 2rem; }
+  .js .burger { display: grid; }
+  .js .menu {
+    position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: .5rem var(--pad) 1.5rem;
+    background: var(--bg); border-bottom: 1px solid var(--line); font: 700 1.6rem/1.2 var(--font-display);
+    transform: translateY(-.75rem); opacity: 0; visibility: hidden;
+    transition: transform .35s var(--motion-ease), opacity .3s linear, visibility .35s;
+  }
+  .js .menu a { display: block; padding: .5rem 0; }
+  .js .menu.open { transform: none; opacity: 1; visibility: visible; }
+}
+/* ---------- 言語切り替え（ヘッダーの lang-switch とフッターの foot-lang） ---------- */
+.lang-switch { display: flex; align-items: center; flex: none; font: 500 .8rem/1 var(--font-body); letter-spacing: 0; }
+.lang-switch a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0 .3rem; border-radius: 999px; color: var(--muted); text-decoration: none; transition: color .2s, background-color .2s; }
+.lang-switch a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 9%, transparent); text-decoration: none; }
+.lang-switch a:active { opacity: .7; }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.foot-lang { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1rem; }
+.foot-lang a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); text-decoration: none; transition: color .2s; }
+.foot-lang a:hover { color: var(--text); }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 760px) {
+  /* JS なし：言語切り替えはロゴと同じ行に並び、メニューはその下に折り返します */
+  html:not(.js) .site-header > nav { order: 3; flex: 1 1 100%; }
+  html:not(.js) .h-actions { order: 2; }
+}
+
+/* ---------- ファーストビュー ---------- */
+.hero { min-height: 100svh; display: grid; align-items: end; padding: calc(var(--header-h) + 2rem) 0 clamp(2rem, 5vh, 3.5rem); overflow: hidden; isolation: isolate; }
+/* Canvas が使えない、または動きを減らす設定のときの代替背景：細かいドットの格子 */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(color-mix(in srgb, var(--text) 18%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px; mask-image: linear-gradient(to bottom, transparent, var(--ink) 40%); -webkit-mask-image: linear-gradient(to bottom, transparent, var(--ink) 40%); }
+html.canvas-on .hero::before { opacity: 0; }
+.hero-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; }
+.hero-name { font-family: var(--font-display); font-weight: 900; letter-spacing: normal; line-height: 1.1; display: flex; flex-direction: column; }
+.hn-zh { font: 700 clamp(1.2rem, 2.4vw, 2rem)/1.1 var(--font-body); margin-bottom: .6rem; }
+.hn-lat { font-size: clamp(3.4rem, min(15.5vw, 27vh), 15rem); }
+.hn-lat .w { display: inline-block; white-space: nowrap; }
+.hn-lat .ch { display: inline-block; overflow: clip; padding: 0 .02em .14em; margin-bottom: -.14em; vertical-align: bottom; }
+.hn-lat .ch > span { display: inline-block; will-change: transform; }
+.hero-foot { display: grid; gap: 1.4rem; margin-top: clamp(1.5rem, 4vh, 2.6rem); padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.hero-tag { font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 500; max-width: 30em; line-height: 1.7; text-wrap: pretty; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-meta { color: var(--muted); font-size: .92rem; }
+@media (min-width: 900px) {
+  .hero-foot { grid-template-columns: minmax(0, 1.2fr) auto minmax(0, .8fr); align-items: center; }
+  .hero-meta { text-align: right; }
+}
+
+/* ---------- セクション共通スタイル ---------- */
+.sec { padding: clamp(5rem, 12vw, 9rem) 0; }
+.sec-head { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.sec-title { font-size: clamp(2.2rem, 6.2vw, 5.4rem); font-weight: 900; letter-spacing: normal; line-height: 1.2; }
+.sec-head p { color: var(--muted); max-width: 32em; font-size: 1.05rem; }
+@media (min-width: 900px) { .sec-head { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; } }
+
+/* ---------- アート風プレースホルダー ----------
+   写真に差し替える：.art-1 { background: url(images/work-1.jpg) center/cover; }
+   ほかの .art-x、.art-g1〜.art-g7、.art-portrait も同じ方法で差し替えられます */
+.img { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--art-coal); }
+.art { position: absolute; inset: 0; background-color: var(--art-coal); }
+.art-1 { background: radial-gradient(circle at 68% 42%, var(--brand) 0 24%, transparent 24.4%), repeating-linear-gradient(90deg, color-mix(in srgb, var(--paper) 14%, transparent) 0 1px, transparent 1px 18px), var(--ink); }
+.art-2 { background: conic-gradient(from 200deg at 30% 70%, var(--art-pale), var(--paper) 30%, var(--art-stone) 55%, var(--art-pale)); }
+.art-2::after { content: ""; position: absolute; inset: 18% 22%; border-radius: 50%; border: 2px solid var(--ink); box-shadow: 0 0 0 26px color-mix(in srgb, var(--ink) 8%, transparent), 0 0 0 60px color-mix(in srgb, var(--ink) 5%, transparent); }
+.art-3 { background: linear-gradient(180deg, transparent 58%, var(--ink) 58% 62%, transparent 62%), repeating-radial-gradient(circle at 50% 120%, var(--art-stone) 0 14px, var(--paper) 14px 28px); }
+.art-4 { background: linear-gradient(115deg, var(--ink) 0 46%, var(--brand) 46% 54%, var(--art-coal) 54%); }
+.art-4::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--paper) 10%, transparent) 0 2px, transparent 2px 6px); }
+.art-5 { background: radial-gradient(ellipse 60% 40% at 50% 50%, var(--paper) 0 30%, transparent 31%), repeating-conic-gradient(from 0deg at 50% 50%, var(--art-grey) 0 6deg, var(--art-stone) 6deg 12deg); }
+.art-g1 { background: radial-gradient(circle at 30% 30%, var(--brand), transparent 55%), radial-gradient(circle at 75% 70%, var(--art-pale), transparent 50%), var(--ink); }
+.art-g2 { background: repeating-linear-gradient(45deg, var(--paper) 0 10px, var(--ink) 10px 20px); }
+.art-g2::after { content: ""; position: absolute; inset: 25%; background: var(--brand); border-radius: 50% 50% 0 50%; }
+.art-g3 { background: linear-gradient(var(--art-coal) 0 0) 50% 50% / 2px 100% no-repeat, conic-gradient(from 90deg at 50% 50%, var(--art-stone) 0 25%, var(--paper) 0 50%, var(--art-grey) 0 75%, var(--art-pale) 0); }
+.art-g4 { background: radial-gradient(circle at 50% 50%, transparent 0 18%, var(--brand) 18.5% 20%, transparent 20.5% 34%, color-mix(in srgb, var(--paper) 60%, transparent) 34.5% 35.2%, transparent 35.7%), var(--ink); }
+.art-g5 { background: linear-gradient(180deg, var(--art-pale), var(--brand)); }
+.art-g5::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 11px); }
+.art-g6 { background: repeating-radial-gradient(circle at 0 100%, var(--ink) 0 8px, var(--art-coal) 8px 16px); }
+.art-g6::after { content: ""; position: absolute; width: 34%; aspect-ratio: 1; right: 14%; top: 16%; border-radius: 50%; background: var(--paper); }
+.art-g7 { background: linear-gradient(90deg, var(--art-stone) 0 33%, var(--paper) 33% 66%, var(--art-grey) 66%), var(--paper); }
+.art-g7::after { content: ""; position: absolute; inset: 20% 10%; background: linear-gradient(0deg, var(--brand) 0 0) 0 100% / 100% 30% no-repeat; mix-blend-mode: multiply; }
+.art-portrait { background: radial-gradient(ellipse 34% 26% at 50% 34%, var(--art-stone) 0 98%, transparent), radial-gradient(ellipse 58% 44% at 50% 100%, var(--art-grey) 0 98%, transparent), linear-gradient(160deg, var(--art-coal), var(--ink)); }
+.art-portrait::after { content: ""; position: absolute; left: 12%; bottom: 10%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--brand); }
+
+/* ---------- 主な仕事 ---------- */
+.work-list { border-top: 1px solid var(--line); }
+.work-row { display: grid; gap: 1.2rem; padding: clamp(1.8rem, 4vw, 3rem) 0; border-bottom: 1px solid var(--line); position: relative; }
+.work-no { font-weight: 700; color: var(--brand-text); font-variant-numeric: tabular-nums; }
+.work-txt h3 { font-size: clamp(1.6rem, 3.6vw, 3.1rem); font-weight: 900; letter-spacing: normal; transition: transform calc(var(--motion-speed) * .7) var(--motion-ease); }
+.work-meta { color: var(--muted); margin-top: .7rem; }
+.work-media { aspect-ratio: 16 / 10; }
+.work-media .art { inset: -2%; }
+@media (hover: hover) and (pointer: fine) { .work-row:hover .work-txt h3 { transform: translateX(.35em); } }
+@media (min-width: 900px) {
+  .work-row { grid-template-columns: 4.5rem minmax(0, 1.05fr) minmax(0, .95fr); align-items: start; gap: 2rem; }
+  .work-row:nth-child(even) .work-media { order: -1; grid-column: 2; }
+  .work-row:nth-child(even) .work-txt { grid-column: 3; }
+  .work-row:nth-child(even) .work-no { grid-column: 1; grid-row: 1; }
+}
+/* カーソルを追いかけるプレビューカード（デスクトップのみ） */
+.peek { position: fixed; left: 0; top: 0; z-index: 70; width: clamp(200px, 17vw, 280px); aspect-ratio: 4 / 5; pointer-events: none; display: none; }
+.peek-in { position: absolute; inset: 0; margin: -62.5% 0 0 2.5rem; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 60px var(--shadow); }
+html.js .peek-in { opacity: 0; transform: scale(.6) rotate(-6deg); transition: opacity .3s linear, transform calc(var(--motion-speed) * .7) var(--motion-ease); }
+.peek.on .peek-in { opacity: 1; transform: none; }
+.peek-in .art { transition: opacity .25s linear; }
+@media (hover: hover) and (pointer: fine) { html.peek-on .peek { display: block; } }
+
+/* 画像のマスクワイプ：JS ありでは最初は隠れていて、スクロールで入ってくると左から右へ開きます */
+html.js .wipe { clip-path: inset(0 100% 0 0 round var(--radius)); transition: clip-path calc(var(--motion-speed) * 1.5) var(--motion-ease); }
+html.js .wipe.in { clip-path: inset(0 0 0 0 round var(--radius)); }
+html.js .wipe .art { transform: scale(1.22); transition: transform calc(var(--motion-speed) * 2) var(--motion-ease); }
+html.js .wipe.in .art { transform: scale(1.02); }
+
+/* ---------- マーキー ---------- */
+.mq { padding: clamp(2.5rem, 6vw, 4.5rem) 0; overflow: hidden; }
+.mq-row { overflow: hidden; }
+.mq-row + .mq-row { margin-top: .4rem; }
+.mq-track { display: flex; flex-wrap: wrap; width: max-content; max-width: none; font: 900 clamp(2.4rem, 7vw, 6rem)/1.3 var(--font-display); letter-spacing: normal; }
+.mq-track li { padding-right: .6em; white-space: nowrap; }
+.mq-track li:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
+html:not(.mq-live) .mq-track { width: auto; padding-inline: var(--pad); }
+/* JS なし・動きを減らす設定のとき：長い日本語の項目も画面内で折り返します */
+html:not(.mq-live) .mq-track li { white-space: normal; }
+html.mq-live .mq-track { flex-wrap: nowrap; will-change: transform; }
+
+/* ---------- 横スクロールのギャラリー ---------- */
+.gal { padding: clamp(5rem, 12vw, 9rem) 0; }
+.gal-track { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+.gal-card .img { aspect-ratio: 4 / 5; }
+.gal-card figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: .8rem; }
+.gal-card figcaption span { color: var(--muted); }
+.gal-bar { display: none; }
+/* 横スクロールが有効なとき：セクションを縦に長くして内側のパネルを固定し、縦スクロールで横に動かします */
+html.hscroll .gal { height: 340vh; padding: 0; view-timeline: --gal block; }
+html.hscroll .gal-sticky { position: sticky; inset-block-start: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; container-type: inline-size; padding-top: var(--header-h); }
+html.hscroll .gal .sec-head { margin-bottom: clamp(1.5rem, 4vh, 3rem); width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+html.hscroll .gal-track { display: flex; width: max-content; margin: 0; padding: 0 var(--pad); gap: clamp(1rem, 2vw, 2rem); will-change: transform; }
+html.hscroll .gal-card { width: clamp(220px, min(30vw, 42vh), 420px); flex: none; }
+html.hscroll .gal-card:nth-child(odd) { transform: translateY(clamp(.5rem, 3vh, 2.5rem)); }
+html.hscroll .gal-bar { display: block; width: min(100% - 2 * var(--pad), var(--max)); margin: clamp(1.5rem, 4vh, 3rem) auto 0; height: 2px; background: var(--line); overflow: hidden; }
+html.hscroll .gal-bar span { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: left; }
+
+/* ---------- プロフィール ---------- */
+.about-grid { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+.portrait { aspect-ratio: 4 / 5; max-width: 520px; }
+.portrait .art { inset: -10% 0; }
+.about-txt h2 { margin-bottom: 1.6rem; }
+.about-txt p { max-width: 36em; color: var(--muted); }
+.about-txt p + p { margin-top: 1rem; }
+.about-txt .lead { color: var(--text); font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.75; font-weight: 500; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.stats b { display: block; font-variant-numeric: tabular-nums; font: 900 clamp(2rem, 4.5vw, 3.4rem)/1 var(--font-display); letter-spacing: normal; }
+.stats span { color: var(--muted); font-size: .92rem; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; } }
+
+/* ---------- サービスと料金 ---------- */
+.svc-list { border-top: 1px solid var(--line); }
+.svc { display: grid; gap: .8rem; padding: clamp(1.6rem, 3.5vw, 2.6rem) 0; border-bottom: 1px solid var(--line); }
+.svc h3 { font-size: clamp(1.45rem, 2.8vw, 2.2rem); font-weight: 900; letter-spacing: normal; }
+.svc p { color: var(--muted); max-width: 34em; }
+.svc .price { font-weight: 700; color: var(--brand-text); }
+@media (min-width: 900px) { .svc { grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1fr) 10rem; align-items: baseline; gap: 2rem; } .svc .price { text-align: right; } }
+.svc-no { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- 進め方 ---------- */
+.steps { display: grid; gap: 2rem; position: relative; padding-top: 2.4rem; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--brand); transform-origin: left; }
+html.js .steps::before { transform: scaleX(0); transition: transform calc(var(--motion-speed) * 2.4) var(--motion-ease); }
+html.js .steps.in::before { transform: scaleX(1); }
+.step b { display: block; font: 800 clamp(2.6rem, 5vw, 4rem)/1 var(--font-display); color: var(--brand-text); margin-bottom: 1rem; }
+.step h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+.step p { color: var(--muted); }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- 受賞・掲載 ---------- */
+.table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+.awards { width: 100%; min-width: 560px; border-collapse: collapse; }
+.awards th, .awards td { text-align: left; padding: 1.15rem 1rem 1.15rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.awards th { font-size: .9rem; font-weight: 500; color: var(--muted); }
+.awards td:first-child { font-weight: 700; font-variant-numeric: tabular-nums; width: 6rem; }
+.awards td:nth-child(2) { font: 700 clamp(1.1rem, 1.8vw, 1.45rem)/1.3 var(--font-heading); }
+.awards td:last-child { color: var(--muted); }
+.awards tbody tr { transition: transform .4s var(--motion-ease); }
+@media (hover: hover) { .awards tbody tr:hover { transform: translateX(.5rem); } }
+
+/* ---------- お問い合わせ ---------- */
+.contact-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+.mail-big { font: 800 clamp(1.1rem, 5.2vw, 2.2rem)/1.15 var(--font-display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.contact-info p { color: var(--muted); margin-top: 1.4rem; max-width: 30em; }
+.c-links { display: grid; gap: .2rem; margin-top: 2rem; }
+.c-links a { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: transform .4s var(--motion-ease); }
+.c-links a span:last-child { color: var(--muted); }
+.c-links a:hover { transform: translateX(.4rem); }
+.c-links a:active { opacity: .7; }
+.form { display: grid; gap: 1.1rem; }
+.field { display: grid; gap: .4rem; min-width: 0; }
+.field label { font-size: .92rem; color: var(--muted); }
+.field input, .field select, .field textarea { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; width: 100%; }
+.field select option { color: var(--ink); background: var(--paper); }
+.field textarea { min-height: 9rem; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; border-color: transparent; }
+.form-note { color: var(--muted); font-size: .88rem; }
+@media (min-width: 640px) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form .full { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* ---------- フッター ---------- */
+.site-footer { padding: 4rem 0 6rem; border-top: 1px solid var(--line); }
+.foot { display: grid; gap: 2rem; }
+.foot h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .6rem; }
+.foot p { color: var(--muted); }
+.foot p a { color: var(--text); }
+.social { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.copy { margin-top: 3rem; color: var(--muted); font-size: .88rem; }
+@media (min-width: 900px) { .foot { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; } .site-footer { padding-bottom: 4rem; } }
+
+/* ---------- モバイル下部の固定ボタン ---------- */
+.sticky-cta { position: fixed; inset: auto 0 0; z-index: 55; padding: .65rem var(--pad) calc(.65rem + env(safe-area-inset-bottom)); }
+.sticky-cta .btn { width: 100%; box-shadow: 0 8px 24px var(--shadow); }
+@media (min-width: 761px) { .sticky-cta { display: none; } }
+@media (max-width: 760px) { .hero { padding-bottom: 5.5rem; } }
+
+/* ---------- スクロールで表示 ---------- */
+html.js .rv { opacity: 0; transform: translate3d(0, var(--motion-distance), 0); transition: opacity var(--motion-speed) var(--motion-ease), transform calc(var(--motion-speed) * 1.2) var(--motion-ease); }
+html.js .rv.in { opacity: 1; transform: none; }
+/* 見出しがマスクの中からせり上がる */
+html.js .sec-title.rv { opacity: 1; clip-path: inset(0 0 100% 0); transform: translate3d(0, .35em, 0); transition: clip-path calc(var(--motion-speed) * 1.2) var(--motion-ease), transform calc(var(--motion-speed) * 1.2) var(--motion-ease); }
+html.js .sec-title.rv.in { clip-path: inset(-.1em -.1em -.2em -.1em); transform: none; }
+
+/* ---------- スクロール駆動アニメーション：対応ブラウザでは、スクロール位置に合わせて再生されます ---------- */
+@supports (animation-timeline: view()) {
+  html.js .wipe { animation: wipe linear both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
+  html.js .wipe .art { animation: settle linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  html.js .portrait .art { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  html.js .steps::before { animation: grow linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
+  html.hscroll .gal-track { animation: gal-x linear both; animation-timeline: --gal; animation-range: contain 0% contain 100%; }
+  html.hscroll .gal-bar span { animation: grow linear both; animation-timeline: --gal; animation-range: contain 0% contain 100%; }
+  html.js .hero-name { animation: lift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+}
+@keyframes wipe { from { clip-path: inset(0 100% 0 0 round var(--radius)); } to { clip-path: inset(0 0 0 0 round var(--radius)); } }
+@keyframes settle { from { transform: scale(1.25) translate3d(0, -3%, 0); } to { transform: scale(1.02) translate3d(0, 3%, 0); } }
+@keyframes drift { from { transform: translate3d(0, -8%, 0); } to { transform: translate3d(0, 8%, 0); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes gal-x { to { transform: translate3d(calc(-100% + 100cqw), 0, 0); } }
+@keyframes lift { to { transform: translate3d(0, -14%, 0); opacity: .25; } }
+
+/* ---------- 動きを減らす設定：すべてのアニメーションを止め、内容をそのまま表示します ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html.js .rv, html.js .sec-title.rv, html.js .wipe { opacity: 1; transform: none; clip-path: none; }
+  html.js .wipe .art { transform: none; }
+  html.js .steps::before { transform: none; }
+  .peek { display: none !important; }
+}
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: 10px; color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "三浦 灯",
+  "jobTitle": "デザイナー／モーションディレクター",
+  "description": "東京・中目黒を拠点に、ブランドアイデンティティ、モーションデザイン、タイトルシークエンス、展示映像を手がけるデザイナー／モーションディレクター。",
+  "url": "https://example.com/",
+  "email": "mailto:studio@akari-miura.jp",
+  "telephone": "03-1234-5678",
+  "address": { "@type": "PostalAddress", "streetAddress": "上目黒2-14-6 ひかりビル3階", "addressLocality": "目黒区", "addressRegion": "東京都", "postalCode": "153-0051", "addressCountry": "JP" },
+  "knowsAbout": ["ブランドアイデンティティ", "モーションデザイン", "タイトルシークエンス", "展示映像", "タイポグラフィ", "アートディレクション"],
+  "contactPoint": { "@type": "ContactPoint", "contactType": "新規のご依頼", "email": "studio@akari-miura.jp", "hoursAvailable": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "19:00" } },
+  "sameAs": ["https://www.instagram.com/your-id", "https://vimeo.com/your-id", "https://www.behance.net/your-id"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<!-- セクションの色の切り替え用に固定した色のレイヤー（JS で動くので編集は不要です） -->
+<div class="tone-layer" aria-hidden="true"><i class="tl-light"></i><i class="tl-dark"></i><i class="tl-accent"></i></div>
+
+<!-- ==================== セクション：ヘッダー ==================== -->
+<header class="site-header">
+  <a class="logo" href="#top" aria-label="三浦 灯、ページの先頭へ">三浦 灯<small>スタジオ</small></a>
+  <nav aria-label="メインメニュー">
+    <ul class="menu" id="menu">
+      <li><a class="u-link" href="#work">仕事</a></li>
+      <li><a class="u-link" href="#lab">ラボ</a></li>
+      <li><a class="u-link" href="#about">プロフィール</a></li>
+      <li><a class="u-link" href="#services">料金</a></li>
+      <li><a class="u-link" href="#process">進め方</a></li>
+      <li><a class="u-link" href="#awards">受賞</a></li>
+      <li><a class="u-link" href="#contact">お問い合わせ</a></li>
+    </ul>
+  </nav>
+  <div class="h-actions">
+    <!-- lang-switch：言語切り替え。言語を追加するときは、ここにリンクを足し、対応するフォルダを作成してください -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="ja">JA</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+        </div>
+      </details>
+    </nav>
+    <a class="btn btn-brand magnetic" href="#contact"><span class="btn-label">制作を相談する</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ==================== セクション：ファーストビュー ==================== -->
+<section class="hero tone-light" id="top" data-tone="light">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <!-- 名前は JS で一文字ずつに分割されて浮かび上がります。姓と名のあいだの半角スペースが改行位置になります -->
+    <h1 class="hero-name"><span class="hn-lat" data-split>三浦 灯</span></h1>
+    <div class="hero-foot">
+      <p class="hero-tag">デザイナー／モーションディレクター。<wbr>ブランドに、意志のある動きを与えます。</p>
+      <div class="hero-ctas">
+        <a class="btn btn-brand magnetic" href="#work"><span class="btn-label">主な仕事を見る</span></a>
+        <a class="btn btn-line magnetic" href="#contact"><span class="btn-label">制作を相談する</span></a>
+      </div>
+      <p class="hero-meta">東京・中目黒のスタジオ。2027年春のご依頼を受付中です</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：主な仕事 ==================== -->
+<section class="sec tone-light" id="work" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title rv">主な仕事</h2>
+      <p class="rv">この2年間に手がけたブランド、タイトル、展示のプロジェクトです。どれも一枚の静止画から始まり、やがて動きを覚えていきました。</p>
+    </div>
+    <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+    <ol class="work-list">
+      <li class="work-row" data-art="1">
+        <span class="work-no">01</span>
+        <div class="work-txt"><h3>潮騒音楽祭 2026</h3><p class="work-meta">キービジュアル、タイトルシークエンス、ステージ映像（2026年）</p></div>
+        <div class="img work-media wipe"><div class="art art-1" role="img" aria-label="潮騒音楽祭のキービジュアル：黒地の細い線の上に浮かぶ赤い円"></div></div>
+      </li>
+      <li class="work-row" data-art="2">
+        <span class="work-no">02</span>
+        <div class="work-txt"><h3>光年美術館「ゆっくりな宇宙」展</h3><p class="work-meta">展覧会アイデンティティ、プロジェクション映像（2026年）</p></div>
+        <div class="img work-media wipe"><div class="art art-2" role="img" aria-label="「ゆっくりな宇宙」展の映像：淡いコーラルのグラデーションと軌道の輪"></div></div>
+      </li>
+      <li class="work-row" data-art="3">
+        <span class="work-no">03</span>
+        <div class="work-txt"><h3>霧ヶ峰茶舗 リブランディング</h3><p class="work-meta">アイデンティティ、パッケージ、ブランドムービー（2025年）</p></div>
+        <div class="img work-media wipe"><div class="art art-3" role="img" aria-label="霧ヶ峰茶舗のパッケージ：石の色で重なる丘の模様"></div></div>
+      </li>
+      <li class="work-row" data-art="4">
+        <span class="work-no">04</span>
+        <div class="work-txt"><h3>北線映画祭 オープニングタイトル</h3><p class="work-meta">タイトルデザイン、予告編の編集（2025年）</p></div>
+        <div class="img work-media wipe"><div class="art art-4" role="img" aria-label="北線映画祭のタイトル：走査線の上を斜めに走る赤い光の帯"></div></div>
+      </li>
+      <li class="work-row" data-art="5">
+        <span class="work-no">05</span>
+        <div class="work-txt"><h3>動く文字の習作</h3><p class="work-meta">個人制作、可変フォントのアニメーション（2024年）</p></div>
+        <div class="img work-media wipe"><div class="art art-5" role="img" aria-label="文字の習作：放射状のグレーの縞に囲まれた楕円"></div></div>
+      </li>
+    </ol>
+  </div>
+  <div class="peek" aria-hidden="true"><div class="peek-in"><div class="art art-1"></div></div></div>
+</section>
+
+<!-- ==================== セクション：得意分野のマーキー ==================== -->
+<section class="mq tone-accent" id="capabilities" data-tone="accent">
+  <h2 class="sr-only">得意分野とクライアント</h2>
+  <div class="mq-row" data-dir="1">
+    <ul class="mq-track">
+      <li>ブランドアイデンティティ</li><li>モーションデザイン</li><li>タイトルシークエンス</li><li>展示映像</li><li>タイポグラフィ</li><li>アートディレクション</li>
+    </ul>
+  </div>
+  <div class="mq-row" data-dir="-1">
+    <ul class="mq-track">
+      <li>音楽フェス</li><li>美術館</li><li>映画祭</li><li>独立系ブランド</li><li>出版社</li><li>スタートアップ</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== セクション：モーションラボ（横スクロールのギャラリー） ==================== -->
+<section class="gal tone-dark" id="lab" data-tone="dark">
+  <div class="gal-sticky">
+    <div class="sec-head wrap">
+      <h2 class="sec-title rv">モーションラボ</h2>
+      <p class="rv">新しいリズムや質感、場面転換を試すために、毎週ひとつ小さな習作をつくっています。クライアントワークのアイデアの多くも、ここから生まれました。</p>
+    </div>
+    <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+    <div class="gal-track">
+      <figure class="gal-card"><div class="img"><div class="art art-g1" role="img" aria-label="粒子の潮：赤と淡いコーラルの光"></div></div><figcaption><b>粒子の潮</b><span>No. 41</span></figcaption></figure>
+      <figure class="gal-card"><div class="img"><div class="art art-g2" role="img" aria-label="斜めのストライプと赤いしずくの形"></div></div><figcaption><b>縞の鼓動</b><span>No. 38</span></figcaption></figure>
+      <figure class="gal-card"><div class="img"><div class="art art-g3" role="img" aria-label="細い線で分かれた四色の区画"></div></div><figcaption><b>四分割</b><span>No. 35</span></figcaption></figure>
+      <figure class="gal-card"><div class="img"><div class="art art-g4" role="img" aria-label="黒地に細い赤の輪"></div></div><figcaption><b>軌道</b><span>No. 31</span></figcaption></figure>
+      <figure class="gal-card"><div class="img"><div class="art art-g5" role="img" aria-label="黒いバーコード状の線に重なるコーラルから赤へのグラデーション"></div></div><figcaption><b>夕焼けのバーコード</b><span>No. 27</span></figcaption></figure>
+      <figure class="gal-card"><div class="img"><div class="art art-g6" role="img" aria-label="暗い同心円と生成りの円盤"></div></div><figcaption><b>月の満ち欠け</b><span>No. 22</span></figcaption></figure>
+      <figure class="gal-card"><div class="img"><div class="art art-g7" role="img" aria-label="赤い帯が横切る三本のグレーの柱"></div></div><figcaption><b>三連画</b><span>No. 18</span></figcaption></figure>
+    </div>
+    <div class="gal-bar" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- ==================== セクション：プロフィール ==================== -->
+<section class="sec tone-light" id="about" data-tone="light">
+  <div class="wrap about-grid">
+    <div class="img portrait rv"><div class="art art-portrait" role="img" aria-label="三浦 灯のポートレート"></div></div>
+    <div class="about-txt">
+      <h2 class="sec-title rv">三浦 灯について</h2>
+      <p class="lead rv">よい動きとは、エフェクトではなくタイミングのこと。一文字が着地する速さで、ブランドの声色が決まります。</p>
+      <p class="rv">CM制作会社でモーションデザイナーとして6年間働いたのち、2020年に自分のスタジオを開きました。現在はフォトグラファー、サウンドデザイナー、エンジニアと案件ごとにチームを組み、企画と絵コンテから最後の1フレームまで自分の手で仕上げています。</p>
+      <p class="rv">都内の美術大学でモーションデザインを教えるかたわら、古い看板の文字やネオン管を集めています。</p>
+      <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+      <div class="stats rv">
+        <div><b>11年</b><span>モーションデザインの経験</span></div>
+        <div><b>140+</b><span>手がけたプロジェクト</span></div>
+        <div><b>9</b><span>デザイン賞の受賞</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：サービスと料金 ==================== -->
+<section class="sec tone-dark" id="services" data-tone="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title rv">サービスと料金</h2>
+      <p class="rv">表示はすべて税込の目安価格です。最終的なお見積もりは、尺、納品物、スケジュールによって決まります。</p>
+    </div>
+    <ol class="svc-list">
+      <li class="svc rv"><span class="svc-no">01</span><h3>ブランドアイデンティティ</h3><p>ロゴ、書体、色、そして動きのガイドラインまで。どの画面でも、ブランドらしさが崩れないように設計します。</p><span class="price">¥1,400,000〜</span></li>
+      <li class="svc rv"><span class="svc-no">02</span><h3>モーション・タイトルデザイン</h3><p>映画祭のタイトル、番組のパッケージ、ローンチ映像を、絵コンテから4Kマスターまで。</p><span class="price">¥980,000〜</span></li>
+      <li class="svc rv"><span class="svc-no">03</span><h3>展示・インタラクティブ映像</h3><p>プロジェクション、LEDビジョン、センサーで反応する作品を、来場者の動線に合わせてキュレーターと一緒に計画します。</p><span class="price">¥1,800,000〜</span></li>
+      <li class="svc rv"><span class="svc-no">04</span><h3>アートディレクション</h3><p>社内チームのために、明確なビジュアルの方向性を。レビューとワークショップを含む月額契約です。</p><span class="price">¥550,000〜／月</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== セクション：進め方 ==================== -->
+<section class="sec tone-light" id="process" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title rv">制作の進め方</h2>
+      <p class="rv">タイトル制作の場合、期間は6〜8週間ほどです。各段階の終わりには必ず目に見える成果物をお渡しするので、いまどこまで進んでいるかがいつでもわかります。</p>
+    </div>
+    <ol class="steps rv">
+      <li class="step"><b>01</b><h3>ヒアリング</h3><p>目的、届けたい相手、上映や掲出の場所、予算とスケジュールを伺います。初回のご相談は無料です。</p></li>
+      <li class="step"><b>02</b><h3>コンセプト</h3><p>ムードボードとキーフレームで2〜3案をご提案し、方向性をひとつに決めてから次へ進みます。</p></li>
+      <li class="step"><b>03</b><h3>制作</h3><p>絵コンテ、動きのテスト、音づけ。毎週オンラインで試写を行います。</p></li>
+      <li class="step"><b>04</b><h3>納品</h3><p>各媒体向けのマスター、データ一式、使用ガイドをお渡しします。納品後の微調整も1回まで無料です。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== セクション：受賞・掲載 ==================== -->
+<section class="sec tone-light" id="awards" data-tone="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title rv">受賞・掲載</h2>
+      <p class="rv">挑戦を一緒に楽しんでくださったクライアントの皆さまに感謝します。この賞は、チーム全員のものです。</p>
+    </div>
+    <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+    <div class="table-wrap rv">
+      <table class="awards">
+        <thead><tr><th scope="col">年</th><th scope="col">賞・掲載媒体</th><th scope="col">プロジェクト</th></tr></thead>
+        <tbody>
+          <tr><td>2026</td><td>環太平洋モーションアワード 金賞</td><td>潮騒音楽祭 2026 タイトル</td></tr>
+          <tr><td>2026</td><td>『日々のデザイン』特集インタビュー</td><td>「タイミングが声色を決める」</td></tr>
+          <tr><td>2025</td><td>方眼デザイン賞 アイデンティティ部門 最終候補</td><td>霧ヶ峰茶舗 リブランディング</td></tr>
+          <tr><td>2025</td><td>都市の文字ビエンナーレ 入選</td><td>動く文字の習作</td></tr>
+          <tr><td>2024</td><td>北線映画祭 最優秀オープニングタイトル賞</td><td>北線映画祭 タイトル</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：お問い合わせ ==================== -->
+<section class="sec tone-dark" id="contact" data-tone="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title rv">動かしたい一枚、<wbr>ありますか？</h2>
+      <p class="rv">プロジェクトについて簡単にお聞かせください。2営業日以内にご返信します。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info rv">
+        <a class="mail-big u-link" href="mailto:studio@akari-miura.jp">studio@akari-miura.jp</a>
+        <p>メッセージへのご返信は平日10:00〜19:00です。中目黒のスタジオへのご来訪も、事前のご予約で歓迎しています。</p>
+        <div class="c-links">
+          <a href="tel:0312345678"><span>電話</span><span>03-1234-5678</span></a>
+          <!-- LINE ボタン：クライアントに合わせて Instagram や Messenger などに差し替えられます -->
+          <a href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener"><span>LINE</span><span>@yourlineid</span></a>
+          <a href="https://maps.google.com/?q=東京都目黒区上目黒2-14-6" target="_blank" rel="noopener"><span>スタジオの地図</span><span>東京都目黒区</span></a>
+          <a href="https://vimeo.com/your-id" target="_blank" rel="noopener"><span>Vimeo</span><span>/your-id</span></a>
+        </div>
+      </div>
+      <!--
+        このフォームは Formspree を使っています（無料プランは月50件まで）：
+        1. https://formspree.io に登録して、新しいフォームを作成します
+        2. 下の action にある your-form-id を、ご自身のフォーム ID に置き換えます
+        3. 最初の送信時に、Formspree からメールアドレス確認のメールが届きます
+      -->
+      <form class="form rv" action="https://formspree.io/f/your-form-id" method="POST">
+        <div class="field"><label for="f-name">お名前</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">メールアドレス</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-type">ご依頼の種類</label>
+          <select id="f-type" name="project_type"><option>ブランドアイデンティティ</option><option>モーション・タイトル</option><option>展示・インタラクティブ</option><option>アートディレクション</option><option>その他</option></select></div>
+        <div class="field"><label for="f-budget">ご予算（税込）</label>
+          <select id="f-budget" name="budget"><option>150万円未満</option><option>150万〜400万円</option><option>400万〜800万円</option><option>800万円以上</option><option>まだ決まっていない</option></select></div>
+        <div class="field full"><label for="f-msg">プロジェクトについて</label><textarea id="f-msg" name="message" placeholder="ブランド名、公開する場所、公開予定日など。参考リンクもお気軽にどうぞ。" required></textarea></div>
+        <div class="full"><button class="btn btn-brand magnetic" type="submit"><span class="btn-label">送信する</span></button></div>
+        <p class="form-note full">いただいた情報は、このお問い合わせへのご返信にのみ使用し、第三者に共有することはありません。</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== セクション：フッター ==================== -->
+<footer class="site-footer tone-dark" data-tone="dark">
+  <div class="wrap">
+    <div class="foot">
+      <div><h2>三浦 灯</h2><p>デザイナー／モーションディレクター</p><p>〒153-0051 東京都目黒区上目黒2-14-6 ひかりビル3階</p></div>
+      <div><p>電話：<a class="u-link" href="tel:0312345678">03-1234-5678</a></p><p>メール：<a class="u-link" href="mailto:studio@akari-miura.jp">studio@akari-miura.jp</a></p><p>スタジオ：平日 10:00〜19:00</p></div>
+      <ul class="social">
+        <li><a class="u-link" href="#">Instagram</a></li><li><a class="u-link" href="#">Vimeo</a></li><li><a class="u-link" href="#">Behance</a></li><li><a class="u-link" href="#">note</a></li>
+      </ul>
+    </div>
+    <!-- フッターの言語リンク：ヘッダーの lang-switch と同じ組み合わせです -->
+    <nav class="foot-lang" aria-label="Language 語言">
+      <a href="../en/" hreflang="en" lang="en">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简</a>
+    </nav>
+    <p class="copy">© <span id="y"></span> 三浦 灯</p>
+  </div>
+</footer>
+
+<!-- ==================== セクション：モバイル下部の固定ボタン ==================== -->
+<div class="sticky-cta"><a class="btn btn-brand" href="#contact">制作を相談する</a></div>
+
+<script>
+(function () {
+  var root = document.documentElement, $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var css = getComputedStyle(root);
+  var SPEED = parseFloat(css.getPropertyValue('--motion-speed')) * 1000 || 900;
+  var EASE = css.getPropertyValue('--motion-ease').trim() || 'ease-out';
+  var hasIO = 'IntersectionObserver' in window;
+  function onView(els, cb, opts) {
+    if (!hasIO) { els.forEach(function (el) { cb(el, true); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.target, e.isIntersecting, io); }); }, opts);
+    els.forEach(function (el) { io.observe(el); });
+  }
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // ヘッダー：スクロール後に背景を表示、ハンバーガーメニュー
+  var header = $('.site-header'), burger = $('.burger'), menu = document.getElementById('menu');
+  function onScroll() { header.classList.toggle('scrolled', scrollY > 24 || menu.classList.contains('open')); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  function setMenu(open) { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); onScroll(); }
+  burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+  $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  // ファーストビューの名前を一文字ずつに分割します（スクリーンリーダーには名前全体が読み上げられます）
+  var nameEl = $('[data-split]'), nameTxt = nameEl.textContent;
+  nameEl.innerHTML = '<span class="sr-only">' + nameTxt + '</span><span aria-hidden="true">' + nameTxt.split(' ').map(function (w) {
+    return '<span class="w">' + w.split('').map(function (c) { return '<span class="ch"><span>' + c + '</span></span>'; }).join('') + '</span>';
+  }).join(' ') + '</span>';
+
+  // スクロールでの表示とマスクワイプ
+  var revealEls = $$('.rv, .wipe');
+  if (reduce) revealEls.forEach(function (el) { el.classList.add('in'); });
+  else {
+    // 親要素を監視します：完全にクリップされた要素は面積がゼロで、表示されたと判定されないためです
+    var groups = new Map();
+    revealEls.forEach(function (el) { var p = el.parentNode; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(el); });
+    onView(Array.from(groups.keys()), function (p, vis, io) {
+      if (!vis) return;
+      groups.get(p).forEach(function (el, i) { el.style.transitionDelay = i * 90 + 'ms'; el.classList.add('in'); });
+      if (io) io.unobserve(p);
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  }
+
+  if (reduce) return; // 動きを減らす設定：以下はすべて省略します。内容はすでにすべて表示されています
+
+  // 1. 導入：文字が順に組み上がり、続いて紹介文とボタンが現れます（Web Animations API）
+  var letters = $$('.ch > span', nameEl);
+  letters.forEach(function (s, i) {
+    s.animate([{ transform: 'translate3d(0,110%,0) rotate(14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: SPEED * 1.3, delay: 150 + i * 70, easing: EASE, fill: 'backwards' });
+  });
+  var after = 150 + letters.length * 70 + SPEED * .5;
+  $$('.hn-zh, .hero-tag, .hero-ctas, .hero-meta').forEach(function (el, i) {
+    el.animate([{ transform: 'translate3d(0,24px,0)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: SPEED, delay: (el.classList.contains('hn-zh') ? 80 : after + i * 110), easing: EASE, fill: 'backwards' });
+  });
+
+  // 2. ファーストビューの Canvas の流れ模様：カーソルのまわりでゆるやかに曲がり、画面外では停止します
+  var hero = $('.hero'), cv = $('.hero-canvas'), ctx = cv.getContext && cv.getContext('2d');
+  if (ctx) {
+    root.classList.add('canvas-on');
+    var hs = getComputedStyle(hero), INK = hs.color, HOT = hs.getPropertyValue('--brand').trim();
+    var W, H, P = [], t = 0, mx = -1e4, my = -1e4, running = false, raf = 0;
+    var spawn = function (p) { p = p || {}; p.x = Math.random() * W; p.y = Math.random() * H; p.l = 80 + Math.random() * 180; p.h = Math.random() < .07; return p; };
+    var size = function () {
+      var dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      P = []; for (var n = W < 760 ? 240 : 700; n--;) P.push(spawn());
+    };
+    var frame = function () {
+      t += .003;
+      ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = .06; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 1;
+      var ink = new Path2D(), hot = new Path2D();
+      P.forEach(function (p) {
+        var a = (Math.sin(p.x * .0019 + t) + Math.cos(p.y * .0023 - t * 1.4)) * Math.PI, dx = p.x - mx, dy = p.y - my, d = dx * dx + dy * dy;
+        if (d < 32000) a += (1 - d / 32000) * 2.2;
+        var path = p.h ? hot : ink, nx = p.x + Math.cos(a) * 1.3, ny = p.y + Math.sin(a) * 1.3;
+        path.moveTo(p.x, p.y); path.lineTo(nx, ny); p.x = nx; p.y = ny;
+        if (--p.l < 0 || nx < 0 || ny < 0 || nx > W || ny > H) spawn(p);
+      });
+      ctx.globalAlpha = .32; ctx.strokeStyle = INK; ctx.stroke(ink);
+      ctx.globalAlpha = .9; ctx.strokeStyle = HOT; ctx.stroke(hot);
+      raf = running ? requestAnimationFrame(frame) : 0;
+    };
+    var play = function (on) { running = on && !document.hidden; if (running && !raf) raf = requestAnimationFrame(frame); };
+    size(); addEventListener('resize', size);
+    hero.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', function () { mx = my = -1e4; });
+    var heroVis = true;
+    onView([hero], function (el, vis) { heroVis = vis; play(vis); });
+    document.addEventListener('visibilitychange', function () { play(heroVis); });
+  }
+
+  // 3. 各セクションが画面を横切るたびに背景色を切り替えます
+  if (hasIO) {
+    root.classList.add('tones'); root.dataset.tone = 'light';
+    onView($$('[data-tone]'), function (el, vis) { if (vis) root.dataset.tone = el.dataset.tone; }, { rootMargin: '-59% 0px -40% 0px' });
+  }
+
+  // 4. 仕事の一覧：ホバーするとプレビューカードがカーソルを追いかけます
+  var peek = $('.peek');
+  if (fine && peek) {
+    root.classList.add('peek-on');
+    var art = $('.art', peek), px = 0, py = 0, tx = 0, ty = 0, on = false, pr = 0;
+    var follow = function () {
+      px += (tx - px) * .13; py += (ty - py) * .13;
+      var tilt = Math.max(-12, Math.min(12, (tx - px) * .08));
+      peek.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) rotate(' + tilt + 'deg)';
+      pr = (on || Math.abs(tx - px) + Math.abs(ty - py) > .5) ? requestAnimationFrame(follow) : 0;
+    };
+    addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    $$('.work-row').forEach(function (row) {
+      row.addEventListener('pointerenter', function (e) {
+        art.className = 'art art-' + row.dataset.art; tx = e.clientX; ty = e.clientY;
+        if (!on && !peek.classList.contains('on')) { px = tx; py = ty; }
+        on = true; peek.classList.add('on'); if (!pr) pr = requestAnimationFrame(follow);
+      });
+      row.addEventListener('pointerleave', function () { on = false; peek.classList.remove('on'); });
+    });
+  }
+
+  // 5. 横スクロールのギャラリー：対応ブラウザでは CSS スクロールタイムライン、非対応なら rAF で計算します
+  var gal = $('.gal'), track = $('.gal-track'), bar = $('.gal-bar span');
+  root.classList.add('hscroll');
+  if (!(window.CSS && CSS.supports('animation-timeline: view()'))) {
+    var gt = 0;
+    var galFrame = function () {
+      gt = 0; var r = gal.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+      track.style.transform = 'translate3d(' + (-p * (track.scrollWidth - track.parentNode.clientWidth)) + 'px,0,0)';
+      bar.style.transform = 'scaleX(' + p + ')';
+    };
+    addEventListener('scroll', function () { if (!gt) gt = requestAnimationFrame(galFrame); }, { passive: true }); galFrame();
+  }
+
+  // 6. マーキー：基本の速さにスクロールの勢い（上限あり）を加え、画面外では停止します
+  var rows = $$('.mq-row').map(function (row) {
+    var tr = $('.mq-track', row);
+    $$('li', tr).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tr.appendChild(c); });
+    return { tr: tr, dir: +row.dataset.dir || 1, x: 0, w: 0 };
+  });
+  root.classList.add('mq-live');
+  var measure = function () { rows.forEach(function (r) { r.w = r.tr.scrollWidth / 2; }); };
+  measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
+  var lastY = scrollY, vel = 0, last = 0, mqRun = false, mqRaf = 0;
+  var marquee = function (now) {
+    var dt = Math.min(.05, (now - (last || now)) / 1000), y = scrollY; last = now;
+    vel += (Math.min(Math.abs(y - lastY), 90) - vel) * .12; lastY = y;
+    var speed = 60 * (1 + Math.min(vel * .35, 9));
+    rows.forEach(function (r) {
+      r.x -= speed * dt * r.dir;
+      if (r.x <= -r.w) r.x += r.w; if (r.x > 0) r.x -= r.w;
+      r.tr.style.transform = 'translate3d(' + r.x + 'px,0,0)';
+    });
+    mqRaf = mqRun ? requestAnimationFrame(marquee) : 0;
+  };
+  onView([$('.mq')], function (el, vis) { mqRun = vis; last = 0; lastY = scrollY; if (vis && !mqRaf) mqRaf = requestAnimationFrame(marquee); });
+
+  // 7. 磁石のようなボタン：カーソルのほうへやさしく引き寄せられます
+  if (fine) $$('.magnetic').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.transform = 'translate3d(' + (e.clientX - r.left - r.width / 2) * .3 + 'px,' + (e.clientY - r.top - r.height / 2) * .45 + 'px,0)';
+    });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  });
+})();
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+</body>
+</html>

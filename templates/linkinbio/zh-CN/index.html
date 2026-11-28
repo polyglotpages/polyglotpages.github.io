@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="paper">
+<!--
+  缺省主题：把上面 <html> 的 data-theme 改成 "paper"、"midnight" 或 "bold"，
+  并把下方主题选择器里对应的 radio 加上 checked，就能换掉访客第一次看到的配色。
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小岛日记 Islet｜插画家的作品、商店与最新消息</title>
+<meta name="description" content="小岛日记 Islet，住在台南的插画家。这里整理了最新作品集、在线商店、YouTube 新片、Podcast 与合作邀约，一页找到全部。">
+<meta property="og:title" content="小岛日记 Islet｜插画家个人链接页">
+<meta property="og:description" content="画岛屿、猫和日常小事的插画家。作品集、商店、视频与合作邀约都在这里。">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#f4ecdc">
+<!-- 多语版本（SEO）：上线后把 href 换成完整网址，例如 https://www.你的店.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+  // 先套用访客上次选的主题，避免画面闪烁；没有纪录时沿用 <html> 上的默认值
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('islet-theme'); if (/^(paper|midnight|bold)$/.test(t)) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+/* ============================================================
+   主题设置：改这里就能换整站配色与字体
+   下方三组 [data-theme] 分别是三套配色，每组变量名称都一样。
+   ============================================================ */
+:root {
+  --font-heading: "Bricolage Grotesque", "Noto Sans SC", system-ui, sans-serif; /* 标题字体：有个性的展示字体 */
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; /* 内文字体 */
+  --col: 520px;              /* 中间内容栏的最大宽度 */
+  --pad: 16px;               /* 手机左右留白 */
+  --ease: cubic-bezier(.2, .7, .1, 1); /* 动画缓动曲线 */
+  /* 主题选择器色票：各主题的代表色（改了主题配色记得一起改） */
+  --sw-paper-a: #f4ecdc;     /* 纸张色票：米白 */
+  --sw-paper-b: #c63a1f;     /* 纸张色票：番茄红 */
+  --sw-midnight-a: #0c1628;  /* 午夜色票：海军蓝 */
+  --sw-midnight-b: #5fe3b5;  /* 午夜色票：薄荷绿 */
+  --sw-bold-a: #ffd21f;      /* 大胆色票：向日葵黄 */
+  --sw-bold-b: #141210;      /* 大胆色票：黑 */
+}
+
+/* ---------- 主题一：Paper 纸张（暖米白、墨色、番茄红） ---------- */
+[data-theme="paper"] {
+  --brand: #c63a1f;          /* 品牌主色：番茄红，用于主要按钮、标签 */
+  --brand-ink: #fff8ee;      /* 在 brand 色上的文本颜色（暖白，对比 AA） */
+  --brand-text: #b0321a;     /* 当作文本使用的品牌色 */
+  --bg: #f4ecdc;             /* 网页底色：暖米白纸张 */
+  --surface: #fffaf1;        /* 卡片、按钮底色：略带暖调的白 */
+  --surface-2: #eadfc9;      /* 次要底色：输入框、缩略图底 */
+  --text: #1f1a14;           /* 主要文本：墨色 */
+  --muted: #5e5246;          /* 次要文本 */
+  --line: #1f1a14;           /* 按钮、卡片的边框颜色 */
+  --border-w: 1.5px;         /* 边框粗细 */
+  --shadow: color-mix(in srgb, #1f1a14 85%, transparent); /* 按钮投影颜色 */
+  --shadow-off: 3px;         /* 投影位移量（做出盖章般的偏移影子） */
+  --radius: 14px;            /* 卡片、按钮圆角 */
+  --deco-1: #e9b9a4;         /* 背景装饰色一：淡番茄 */
+  --deco-2: #c9d4b8;         /* 背景装饰色二：淡鼠尾草绿 */
+  --dot: color-mix(in srgb, #1f1a14 12%, transparent); /* 背景纸张点点 */
+  --art-1: #f2c94c;          /* 艺术占位图：太阳黄 */
+  --art-2: #7fb3a6;          /* 艺术占位图：海水绿 */
+  --art-3: #3f6b5c;          /* 艺术占位图：岛屿深绿 */
+  --art-4: #f7d9c4;          /* 艺术占位图：天空粉橘 */
+  --art-5: #c63a1f;          /* 艺术占位图：番茄红 */
+}
+/* ---------- 主题二：Midnight 午夜（深海军蓝、薄荷绿） ---------- */
+[data-theme="midnight"] {
+  --brand: #5fe3b5;          /* 品牌主色：薄荷绿 */
+  --brand-ink: #062419;      /* 在 brand 色上的文本颜色（深绿，对比 AA） */
+  --brand-text: #7deec6;     /* 当作文本使用的品牌色 */
+  --bg: #0c1628;             /* 网页底色：深海军蓝 */
+  --surface: #14233d;        /* 卡片、按钮底色 */
+  --surface-2: #1c2f50;      /* 次要底色 */
+  --text: #eef3f8;           /* 主要文本：带一点蓝的白 */
+  --muted: #a6b4c8;          /* 次要文本 */
+  --line: color-mix(in srgb, #5fe3b5 30%, transparent); /* 边框颜色：淡薄荷 */
+  --border-w: 1px;           /* 边框粗细 */
+  --shadow: color-mix(in srgb, #02060e 55%, transparent); /* 投影颜色 */
+  --shadow-off: 0px;         /* 投影位移量（午夜主题用柔和阴影，不偏移） */
+  --radius: 18px;            /* 卡片、按钮圆角 */
+  --deco-1: #1d3a5e;         /* 背景装饰色一：远方的蓝 */
+  --deco-2: #134a45;         /* 背景装饰色二：深海绿 */
+  --dot: color-mix(in srgb, #eef3f8 22%, transparent); /* 背景星点 */
+  --art-1: #f6e7a8;          /* 艺术占位图：月光黄 */
+  --art-2: #2c5d7c;          /* 艺术占位图：夜海蓝 */
+  --art-3: #5fe3b5;          /* 艺术占位图：薄荷 */
+  --art-4: #1a2c4a;          /* 艺术占位图：夜空 */
+  --art-5: #ff9f87;          /* 艺术占位图：灯火橘 */
+}
+/* ---------- 主题三：Bold 大胆（向日葵黄、纯黑） ---------- */
+[data-theme="bold"] {
+  --brand: #141210;          /* 品牌主色：黑 */
+  --brand-ink: #ffd21f;      /* 在 brand 色上的文本颜色（向日葵黄） */
+  --brand-text: #141210;     /* 当作文本使用的品牌色 */
+  --bg: #ffd21f;             /* 网页底色：饱和向日葵黄 */
+  --surface: #fffbe8;        /* 卡片、按钮底色：带黄调的白 */
+  --surface-2: #ffe680;      /* 次要底色 */
+  --text: #141210;           /* 主要文本：黑 */
+  --muted: #3e3507;          /* 次要文本：深橄榄 */
+  --line: #141210;           /* 边框颜色 */
+  --border-w: 2.5px;         /* 边框粗细：粗框更有海报感 */
+  --shadow: #141210;         /* 投影颜色 */
+  --shadow-off: 5px;         /* 投影位移量 */
+  --radius: 6px;             /* 卡片、按钮圆角：方一点 */
+  --deco-1: #ff8a1f;         /* 背景装饰色一：橘 */
+  --deco-2: #fff2a8;         /* 背景装饰色二：淡黄 */
+  --dot: color-mix(in srgb, #141210 16%, transparent); /* 背景斜线 */
+  --art-1: #ff8a1f;          /* 艺术占位图：橘 */
+  --art-2: #3a7bff;          /* 艺术占位图：钴蓝 */
+  --art-3: #141210;          /* 艺术占位图：黑 */
+  --art-4: #fffbe8;          /* 艺术占位图：奶白 */
+  --art-5: #ff4f6d;          /* 艺术占位图：西瓜红 */
+}
+
+/* ==================== 基础 ==================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; color-scheme: light; }
+html[data-theme="midnight"] { color-scheme: dark; }
+body {
+  min-height: 100vh; background-color: var(--bg); color: var(--text); font: 400 1rem/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased; overflow-x: clip; position: relative;
+  /* 背景图样：纸张点点 */
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px); background-size: 18px 18px;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+[data-theme="midnight"] body {
+  /* 午夜主题：不规则的星点 */
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.6px), radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: 97px 89px, 53px 61px; background-position: 0 0, 23px 31px;
+}
+[data-theme="bold"] body {
+  /* 大胆主题：斜线条纹 */
+  background-image: repeating-linear-gradient(135deg, var(--dot) 0 2px, transparent 2px 22px);
+  background-size: auto;
+}
+/* 背景大色块装饰：固定在画面两侧，桌机上才看得比较完整 */
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%; }
+body::before { width: 46vmax; height: 46vmax; right: -18vmax; top: -16vmax; background: var(--deco-1); border-radius: 42% 58% 61% 39% / 47% 41% 59% 53%; }
+body::after { width: 38vmax; height: 38vmax; left: -16vmax; bottom: -14vmax; background: var(--deco-2); border-radius: 57% 43% 38% 62% / 52% 61% 39% 48%; }
+[data-theme="midnight"] body::before { filter: blur(40px); opacity: .9; }
+[data-theme="midnight"] body::after { filter: blur(50px); }
+[data-theme="bold"] body::before { border-radius: 50%; border: var(--border-w) solid var(--line); }
+[data-theme="bold"] body::after { border-radius: 0; transform: rotate(18deg); border: var(--border-w) solid var(--line); }
+
+a { color: inherit; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); overflow-wrap: break-word; min-width: 0; text-wrap: balance; line-height: 1.2; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+:focus-visible { outline: 2.5px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 20; background: var(--brand); color: var(--brand-ink); padding: .5rem 1rem; border-radius: 8px; }
+.skip:focus { left: 8px; }
+.skip:hover { text-decoration: none; }
+.skip:active { opacity: .8; }
+
+/* 中间内容栏：手机全宽，桌机置中最宽 520px */
+.wrap { width: 100%; max-width: calc(var(--col) + var(--pad) * 2); margin: 0 auto; padding: 1.25rem var(--pad) 2.5rem; }
+
+/* 共用卡片框 */
+.card {
+  background: var(--surface); border: var(--border-w) solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--shadow);
+}
+[data-theme="midnight"] .card { box-shadow: 0 10px 30px -12px var(--shadow); }
+
+/* ==================== 主题选择器 ==================== */
+.top { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+html:not(.js) .themes { display: none; } /* 没有 JS 时隐藏选择器，直接显示缺省主题 */
+.themes { display: flex; gap: .25rem; border: 0; padding: .25rem; border-radius: 999px; background: color-mix(in srgb, var(--surface) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
+.themes legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.themes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.themes label {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 34px; padding: .3rem .75rem .3rem .45rem; border-radius: 999px;
+  font-size: .82rem; color: var(--muted); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.themes label:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.themes label:active { transform: scale(.96); }
+.themes input:checked + label { background: var(--text); color: var(--bg); }
+.themes input:focus-visible + label { outline: 2.5px solid var(--text); outline-offset: 2px; }
+/* 语言切换：放在字段最上方、配色选择器左边，没有 JS 时也看得到 */
+.top { justify-content: space-between; flex-wrap: wrap; }
+html:not(.js) .top { justify-content: flex-end; }
+.lang-switch { display: flex; gap: .1rem; padding: .25rem; border-radius: 999px; background: color-mix(in srgb, var(--surface) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 34px; padding: 0 .45rem; border-radius: 999px; font-size: .82rem; line-height: 1; color: var(--muted); text-decoration: underline 1px transparent; text-underline-offset: .3em; transition: background-color .2s var(--ease), color .2s var(--ease), text-decoration-color .2s var(--ease); }
+.lang-switch a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); text-decoration-color: currentColor; }
+.lang-switch a:active { transform: scale(.96); }
+.lang-switch a:focus-visible { outline-offset: 2px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+/* 色票小圆：显示各主题代表色（独立于目前主题） */
+.sw { width: 16px; height: 16px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 35%, transparent); }
+.sw-paper { background: linear-gradient(135deg, var(--sw-paper-a) 50%, var(--sw-paper-b) 50%); }
+.sw-midnight { background: linear-gradient(135deg, var(--sw-midnight-a) 50%, var(--sw-midnight-b) 50%); }
+.sw-bold { background: linear-gradient(135deg, var(--sw-bold-a) 50%, var(--sw-bold-b) 50%); }
+
+/* ==================== 个人数据 ==================== */
+.profile { text-align: center; padding: .5rem 0 1.25rem; }
+/* 头像艺术占位图：海上的小岛和太阳 */
+/* 换成照片：.img-avatar { background: url(images/avatar.jpg) center/cover; } */
+.img-avatar {
+  width: 112px; height: 112px; margin: 0 auto 1rem; border-radius: 50%; border: var(--border-w) solid var(--line);
+  box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--shadow);
+  background:
+    radial-gradient(circle at 68% 30%, var(--art-1) 0 13%, transparent 13.5%),
+    radial-gradient(ellipse 46% 28% at 42% 70%, var(--art-3) 0 98%, transparent 100%),
+    linear-gradient(180deg, var(--art-4) 0 62%, var(--art-2) 62% 100%);
+  position: relative;
+}
+.img-avatar::after { content: ""; position: absolute; left: 38%; top: 36%; width: 8%; height: 26%; background: var(--art-3); border-radius: 40% 40% 0 0; box-shadow: 10px 6px 0 -2px var(--art-3); }
+.profile h1 { font-size: clamp(1.7rem, 7vw, 2.15rem); font-weight: 800; letter-spacing: -.02em; }
+.handle { font-family: var(--font-heading); font-weight: 600; color: var(--brand-text); font-size: .95rem; }
+.bio { margin: .45rem auto 0; max-width: 34ch; color: var(--text); }
+.loc { display: inline-flex; align-items: center; gap: .3rem; margin-top: .35rem; font-size: .88rem; color: var(--muted); text-decoration: none; border-bottom: 1px dashed transparent; }
+.loc:hover { color: var(--text); border-bottom-color: currentColor; }
+.loc:active { opacity: .7; }
+.loc svg { width: 15px; height: 15px; }
+
+/* 社群图标列 */
+.socials { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.socials a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--text);
+  border: var(--border-w) solid color-mix(in srgb, var(--text) 25%, transparent); background: var(--surface);
+  transition: transform .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
+}
+.socials a:hover { background: var(--brand); color: var(--brand-ink); transform: translateY(-2px); }
+.socials a:active { transform: scale(.92); }
+.socials svg { width: 20px; height: 20px; }
+
+/* ==================== 链接按钮 ==================== */
+.links { display: grid; gap: .75rem; }
+.link {
+  position: relative; display: flex; align-items: center; gap: .85rem; min-height: 60px; padding: .7rem 1rem .7rem .75rem;
+  text-decoration: none; font-weight: 500; overflow: hidden;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease);
+}
+.link:hover { transform: translate(-2px, -2px); box-shadow: calc(var(--shadow-off) + 2px) calc(var(--shadow-off) + 2px) 0 var(--shadow); background: var(--surface-2); }
+.link:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--shadow); }
+[data-theme="midnight"] .link:hover { box-shadow: 0 0 0 1px var(--brand), 0 14px 30px -14px var(--shadow); transform: translateY(-2px); }
+.link .ico { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: calc(var(--radius) - 4px); background: var(--surface-2); color: var(--text); }
+.link:hover .ico { background: var(--brand); color: var(--brand-ink); }
+.link .ico svg { width: 20px; height: 20px; }
+.link .txt { display: grid; min-width: 0; line-height: 1.35; }
+.link small { font-size: .82rem; color: var(--muted); font-weight: 400; }
+/* 主要链接：品牌色底 */
+.link-primary { background: var(--brand); color: var(--brand-ink); }
+.link-primary small { color: color-mix(in srgb, var(--brand-ink) 82%, var(--brand)); }
+.link-primary .ico { background: color-mix(in srgb, var(--brand-ink) 18%, var(--brand)); color: var(--brand-ink); }
+.link-primary:hover { background: color-mix(in srgb, var(--brand) 88%, var(--text)); }
+.link-primary:hover .ico { background: var(--brand-ink); color: var(--brand); }
+/* 斜角缎带标签：「新上架」 */
+.ribbon {
+  position: absolute; top: 12px; right: -30px; width: 112px; padding: .1rem 0; text-align: center; transform: rotate(35deg);
+  background: var(--text); color: var(--bg); font-size: .74rem; font-weight: 700;
+}
+.link-has-ribbon { padding-right: 3.5rem; }
+
+/* 区块标题 */
+.block { margin-top: 1.75rem; }
+.block > h2 { font-size: 1.15rem; font-weight: 800; margin: 0 0 .65rem .25rem; }
+
+/* ==================== 精选商品 ==================== */
+.product { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1rem; padding: .85rem; align-items: center; }
+/* 商品艺术占位图：叠在一起的明信片 */
+/* 换成照片：.img-product { background: url(images/product.jpg) center/cover; } */
+.img-product {
+  aspect-ratio: 1; border-radius: calc(var(--radius) - 4px); position: relative; overflow: hidden;
+  background: var(--surface-2);
+}
+.img-product::before, .img-product::after { content: ""; position: absolute; width: 58%; height: 70%; border-radius: 4px; box-shadow: 0 2px 0 color-mix(in srgb, var(--text) 20%, transparent); }
+.img-product::before { left: 12%; top: 14%; transform: rotate(-9deg); background: radial-gradient(circle at 70% 28%, var(--art-1) 0 14%, transparent 15%), linear-gradient(180deg, var(--art-4) 0 55%, var(--art-2) 55%); }
+.img-product::after { right: 10%; bottom: 10%; transform: rotate(7deg); background: radial-gradient(ellipse 40% 22% at 50% 64%, var(--art-3) 0 98%, transparent 100%), linear-gradient(180deg, var(--art-1) 0 60%, var(--art-5) 60%); }
+.product h3 { font-size: 1.05rem; font-weight: 800; }
+.product p { font-size: .88rem; color: var(--muted); margin-top: .15rem; }
+.buy { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.price { font-variant-numeric: tabular-nums; font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; }
+.price s { font-variant-numeric: tabular-nums; font-family: var(--font-body); font-weight: 400; font-size: .82rem; color: var(--muted); margin-left: .35rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .5rem 1.1rem; cursor: pointer;
+  border: var(--border-w) solid var(--line); border-radius: 999px; background: var(--brand); color: var(--brand-ink);
+  font: 700 .92rem/1.2 var(--font-body); text-decoration: none;
+  transition: transform .2s var(--ease), background-color .2s var(--ease);
+}
+.btn:hover { background: color-mix(in srgb, var(--brand) 85%, var(--text)); transform: translateY(-1px); }
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn svg { width: 17px; height: 17px; }
+.btn-ghost { background: var(--surface); color: var(--text); }
+.btn-ghost:hover { background: var(--surface-2); }
+
+/* ==================== 最新视频 ==================== */
+.video { display: block; text-decoration: none; overflow: hidden; transition: transform .2s var(--ease); }
+.video:hover { transform: translateY(-2px); }
+.video:active { transform: scale(.99); }
+/* 视频缩略图艺术占位图：画桌与窗外的海；要嵌入真实视频可换成 YouTube 的 iframe */
+/* 换成照片：.img-video { background: url(images/video-thumb.jpg) center/cover; } */
+.img-video {
+  aspect-ratio: 16 / 9; position: relative; display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 78% 30%, var(--art-1) 0 7%, transparent 7.5%),
+    linear-gradient(180deg, transparent 0 58%, var(--art-3) 58% 61%, transparent 61%),
+    linear-gradient(90deg, var(--art-4) 0 60%, var(--art-2) 60%),
+    var(--art-4);
+  border-bottom: var(--border-w) solid var(--line);
+}
+.img-video::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: repeating-linear-gradient(90deg, var(--art-5) 0 14px, color-mix(in srgb, var(--art-5) 80%, var(--art-3)) 14px 16px); }
+.play { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--brand-ink); border: var(--border-w) solid var(--line); transition: transform .2s var(--ease); }
+.video:hover .play { transform: scale(1.08); }
+.play svg { width: 26px; height: 26px; margin-left: 4px; }
+.dur { position: absolute; right: 10px; bottom: 10px; padding: .05rem .45rem; border-radius: 6px; font-size: .78rem; background: var(--text); color: var(--bg); }
+.video-meta { padding: .8rem 1rem .95rem; }
+.video-meta h3 { font-size: 1rem; font-weight: 700; }
+.video-meta p { font-size: .84rem; color: var(--muted); }
+
+/* ==================== 电子报订阅 ==================== */
+.signup { padding: 1rem; }
+.signup p { font-size: .92rem; color: var(--muted); margin-bottom: .7rem; }
+.field { display: flex; gap: .5rem; flex-wrap: wrap; }
+.field input {
+  flex: 1 1 180px; min-width: 0; min-height: 46px; padding: .55rem .9rem; border-radius: 999px; font: inherit; color: var(--text);
+  background: var(--bg); border: var(--border-w) solid color-mix(in srgb, var(--text) 40%, transparent);
+}
+.field input::placeholder { color: var(--muted); }
+.field input:focus-visible { outline: 2.5px solid var(--text); outline-offset: 2px; }
+.field .btn { flex: 0 0 auto; }
+
+/* ==================== 分享 ==================== */
+.share-row { display: flex; justify-content: center; margin-top: 1.75rem; }
+html:not(.js) .share-row { display: none; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translate(-50%, 140%); opacity: 0; max-width: calc(100% - 32px);
+  padding: .65rem 1.1rem; border-radius: 999px; background: var(--text); color: var(--bg); font-size: .92rem;
+  transition: transform .3s var(--ease), opacity .3s var(--ease);
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* ==================== 页脚 ==================== */
+.foot { margin-top: 2rem; text-align: center; font-size: .82rem; color: var(--muted); }
+.foot a { color: var(--muted); }
+.foot a:hover { color: var(--text); }
+.foot a:active { opacity: .7; }
+.foot p + p { margin-top: .2rem; }
+/* 页脚语言链接 */
+.foot .f-lang { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 .9rem; margin-top: .4rem; }
+.foot .f-lang a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline 1px transparent; text-underline-offset: .3em; transition: color .2s, text-decoration-color .2s; }
+.foot .f-lang a:hover { text-decoration-color: currentColor; }
+.foot .f-lang a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration-color: currentColor; }
+
+/* 卷动渐入：只有 JS 激活时才先隐藏 */
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+html.js .reveal.in { opacity: 1; transform: none; }
+
+@media (min-width: 600px) {
+  .wrap { padding-top: 2rem; }
+  .img-avatar { width: 124px; height: 124px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html.js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: 10px; color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<!-- 结构化数据：Person（个人），sameAs 填入你的社群帐号网址 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "小岛日记 Islet",
+  "alternateName": "Islet",
+  "jobTitle": "插画家、内容创作者",
+  "description": "住在台南的插画家，画岛屿、猫和日常小事。",
+  "email": "mailto:hello@islet-diary.example",
+  "telephone": "+886-2-1234-5678",
+  "url": "https://islet-diary.example/",
+  "address": { "@type": "PostalAddress", "addressLocality": "台南市", "addressCountry": "TW" },
+  "sameAs": [
+    "https://www.instagram.com/your-handle",
+    "https://www.threads.net/@your-handle",
+    "https://www.youtube.com/@your-handle",
+    "https://www.tiktok.com/@your-handle"
+  ]
+}
+</script>
+</head>
+<body>
+<!--
+  与模板规格的差异说明（这是单页个人链接页，刻意简化）：
+  1. 没有固定页眉与导览列，也没有汉堡菜单：整页只有一栏链接，不需要锚点导览。
+  2. 没有手机底部固定行动按钮：链接按钮本身就是行动按钮，第一颗就在首屏。
+  3. 没有门市地址与营业时间：地点连到 Google 地图，电话放在页脚给合作窗口使用。
+-->
+<a class="skip" href="#links">跳到链接列表</a>
+
+<div class="wrap">
+
+  <!-- ==================== 区块：主题选择器 ==================== -->
+  <div class="top">
+    <!-- lang-switch：语言切换。要添加语言时，在这里加一个链接，并添加对应的文件夹 -->
+    <nav class="lang-switch" aria-label="Language 语言">
+      <details class="lang-menu">
+        <summary lang="zh-Hans">简</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+    <fieldset class="themes">
+      <legend>选择页面配色</legend>
+      <input type="radio" name="theme" id="th-paper" value="paper" checked>
+      <label for="th-paper"><span class="sw sw-paper" aria-hidden="true"></span>纸张</label>
+      <input type="radio" name="theme" id="th-midnight" value="midnight">
+      <label for="th-midnight"><span class="sw sw-midnight" aria-hidden="true"></span>午夜</label>
+      <input type="radio" name="theme" id="th-bold" value="bold">
+      <label for="th-bold"><span class="sw sw-bold" aria-hidden="true"></span>大胆</label>
+    </fieldset>
+  </div>
+
+  <main>
+    <!-- ==================== 区块：个人数据 ==================== -->
+    <section class="profile" id="profile">
+      <div class="img img-avatar" role="img" aria-label="小岛日记的头像：海上的小岛与太阳插画"></div>
+      <h1>小岛日记</h1>
+      <p class="handle">@islet.diary</p>
+      <p class="bio">画岛屿、猫和日常小事的插画家，每周四更新新作。</p>
+      <a class="loc" href="https://maps.google.com/?q=台南市中西区" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>住在台南中西区
+      </a>
+
+      <!-- 社群图标：把 href 换成你的帐号网址，用不到的整行删掉 -->
+      <ul class="socials">
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a></li>
+        <li><a href="#" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 6.9"/></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a></li>
+        <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13.5 3c.4 2.6 2.4 4.6 5 5"/></svg></a></li>
+        <li><a href="mailto:hello@islet-diary.example" aria-label="寄 Email 给我"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></li>
+      </ul>
+    </section>
+
+    <!-- ==================== 区块：链接列表 ==================== -->
+    <!-- 每一个 <li> 就是一颗链接按钮，拷贝或删除整个 <li> 即可增减 -->
+    <section id="links" aria-labelledby="links-title">
+      <h2 class="sr-only" id="links-title">我的链接</h2>
+      <ul class="links">
+        <li><a class="card link link-primary" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span>
+          <span class="txt">最新作品集<small>2026 岛屿系列，共 24 张</small></span>
+        </a></li>
+        <li><a class="card link link-has-ribbon" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+          <span class="txt">在线商店<small>明信片、贴纸、帆布袋</small></span>
+          <span class="ribbon">新上架</span>
+        </a></li>
+        <li><a class="card link" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span>
+          <span class="txt">YouTube 新片<small>画一座会呼吸的岛</small></span>
+        </a></li>
+        <li><a class="card link" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+          <span class="txt">Podcast《岛上电台》<small>和创作者聊工作与生活</small></span>
+        </a></li>
+        <li><a class="card link" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>
+          <span class="txt">在线插画课<small>从零开始画水彩小岛</small></span>
+        </a></li>
+        <li><a class="card link" href="mailto:hello@islet-diary.example?subject=合作邀约">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11 5 8l4-4 3 3M16 13l3 3-4 4-3-3"/><path d="m9 15 6-6M7 13l4 4"/></svg></span>
+          <span class="txt">合作邀约<small>品牌插画、包装、书封</small></span>
+        </a></li>
+        <!-- LINE 社群：把 @yourlineid 换成你的 LINE 官方帐号 ID -->
+        <li><a class="card link" href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c-5 0-9 3.2-9 7.2 0 3.5 3.1 6.4 7.3 7l.4 2.3 3.3-2.4c3.9-.6 7-3.5 7-6.9C21 7.2 17 4 12 4z"/></svg></span>
+          <span class="txt">LINE 社群<small>新品抢先看与小岛日常</small></span>
+        </a></li>
+        <li><a class="card link" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+          <span class="txt">免费手机壁纸<small>每月一张，直接下载</small></span>
+        </a></li>
+      </ul>
+    </section>
+
+    <!-- ==================== 区块：精选商品 ==================== -->
+    <section class="block reveal" id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title">本月新品</h2>
+      <article class="card product">
+        <div class="img img-product" role="img" aria-label="岛屿明信片组的商品示意图"></div>
+        <div>
+          <h3>岛屿四季明信片组</h3>
+          <p>8 张入，附手写信封</p>
+          <!-- 范例内容：上线前请换成真实数据 -->
+          <div class="buy">
+            <span class="price">NT$ 380<s>NT$ 450</s></span>
+            <a class="btn" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>购买
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 区块：最新视频 ==================== -->
+    <section class="block reveal" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">最新视频</h2>
+      <a class="card video" href="#" aria-label="观看视频：画一座会呼吸的岛">
+        <div class="img img-video" role="img" aria-label="视频缩略图：靠窗的画桌和外面的海">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+          <span class="dur">12:48</span>
+        </div>
+        <div class="video-meta">
+          <h3>画一座会呼吸的岛｜水彩过程全纪录</h3>
+          <!-- 范例内容：上线前请换成真实数据 -->
+          <p>上周四上架，观看 1.2 万次</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- ==================== 区块：电子报订阅 ==================== -->
+    <section class="block reveal" id="newsletter" aria-labelledby="nl-title">
+      <h2 id="nl-title">小岛来信</h2>
+      <!--
+        表单使用 Formspree（免费）：到 https://formspree.io 注册，创建表单后
+        把 action 里的 your-form-id 换成你拿到的 ID，订阅名单就会寄到你的信箱。
+      -->
+      <form class="card signup" action="https://formspree.io/f/your-form-id" method="POST">
+        <p>每月一封信，分享新作、创作日常和订阅者限定的折扣码。</p>
+        <div class="field">
+          <label class="sr-only" for="nl-email">Email</label>
+          <input id="nl-email" type="email" name="email" placeholder="你的 Email" autocomplete="email" required>
+          <button class="btn" type="submit">订阅</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== 区块：分享这一页 ==================== -->
+    <div class="share-row">
+      <button class="btn btn-ghost card" type="button" id="share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>分享这一页
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== 区块：页脚 ==================== -->
+  <footer class="foot">
+    <p>合作窗口 <a href="tel:02-1234-5678">02-1234-5678</a>，或写信到 <a href="mailto:hello@islet-diary.example">hello@islet-diary.example</a></p>
+    <p>© <span id="y"></span> 小岛日记 Islet</p>
+    <p class="f-lang"><a href="../en/" hreflang="en" lang="en">English</a><a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var toast = document.getElementById('toast');
+  var timer;
+
+  // 主题切换：记住访客的选择
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    var r = document.getElementById('th-' + t); if (r) r.checked = true;
+    meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+  }
+  document.querySelectorAll('input[name="theme"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      applyTheme(r.value);
+      try { localStorage.setItem('islet-theme', r.value); } catch (e) {}
+    });
+  });
+  applyTheme(root.dataset.theme || 'paper');
+
+  // 提示消息
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  }
+
+  // 分享：支持的手机用系统分享，否则拷贝网址
+  function copy(url) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(url).then(function () { say('已拷贝链接'); }, function () { fallback(url); });
+    }
+    fallback(url);
+  }
+  function fallback(url) {
+    var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); say(ok ? '已拷贝链接' : '请手动拷贝网址列的链接');
+  }
+  document.getElementById('share').addEventListener('click', function () {
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) {
+      navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copy(data.url); });
+    } else { copy(data.url); }
+  });
+
+  // 卷动渐入
+  var targets = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+</body>
+</html>

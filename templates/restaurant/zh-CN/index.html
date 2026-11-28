@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日和食堂 Hiyori Kitchen｜大安区的温暖小食堂</title>
+<meta name="description" content="日和食堂 Hiyori Kitchen 是藏在台北大安区巷弄里的小食堂，供应当季家常料理、手冲咖啡与每日现烤甜点。在线即可订位。">
+<meta name="theme-color" content="#2D3B57">
+<meta property="og:title" content="日和食堂 Hiyori Kitchen｜大安区温暖小食堂">
+<meta property="og:description" content="当季食材、慢火家常料理、手冲咖啡与现烤甜点。欢迎来巷子里吃顿好饭。">
+<meta property="og:type" content="restaurant">
+<!-- 多语版本（SEO）：上线后把 href 换成完整网址，例如 https://www.你的店.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="es" href="../es/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "日和食堂 Hiyori Kitchen",
+  "telephone": "02-1234-5678",
+  "url": "https://example.com/",
+  "servesCuisine": ["日式家常料理", "早午餐", "咖啡", "甜点"],
+  "priceRange": "NT$300–600",
+  "acceptsReservations": "True",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "和光路 88 巷 6 号 1 楼",
+    "addressLocality": "大安区",
+    "addressRegion": "台北市",
+    "postalCode": "106",
+    "addressCountry": "TW"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "11:30", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "21:30" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   主题设置：改这里就能换整站配色与字体
+   ============================================================ */
+:root {
+  --brand: #2D3B57;          /* 品牌主色（蓝染，像食堂的暖帘）：按钮、重点 */
+  --brand-deep: #1F2940;     /* 深蓝染：订位区底色 */
+  --brand-ink: #F6F6F2;      /* 在 brand 色上的文本颜色 */
+  --bg: #EDEDE8;             /* 网页底色（中性和纸灰） */
+  --surface: #F8F8F4;        /* 表面：菜单区、表单、信息框 */
+  --text: #1E2128;           /* 主要文本（墨色） */
+  --muted: #585C66;          /* 次要文本、说明文本 */
+  --line: #D6D6D0;           /* 1px 细线、边框 */
+  --accent: #C99A1E;         /* 点缀色（柚子黄）：只当底色或边框，不当文本色（对比不足），面积 ≤ 5% */
+  --open: #2E6B3F;           /* 「营业中」与素食标签的文本颜色 */
+  --wood: #D9C8AA;           /* 艺术占位图：白橡木桌面 */
+  --plate: #F3F2EC;          /* 艺术占位图：瓷盘 */
+  --sauce: #A9653F;          /* 艺术占位图：料理主色（炖汁） */
+  --herb: #6F7C57;           /* 艺术占位图：香草、青菜 */
+  --berry: #844848;          /* 艺术占位图：莓果 */
+  --shadow: color-mix(in srgb, var(--text) 14%, transparent); /* 唯一的阴影色：下拉列表、占位图里的盘子 */
+  --grain: repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, var(--wood) 90%, var(--text)) 23px 24px, transparent 24px 61px, color-mix(in srgb, var(--wood) 94%, var(--text)) 61px 62px, transparent 62px 97px); /* 艺术占位图：白橡木木纹 */
+  --frame: color-mix(in srgb, var(--wood) 55%, var(--text)); /* 艺术占位图：窗框、筷子等深木色 */
+  --tint: color-mix(in srgb, var(--brand) 8%, transparent); /* 淡蓝染底：hover、今天那一列 */
+  --radius: 8px;             /* 图片、信息框圆角 */
+  --radius-sm: 6px;          /* 按钮、输入框、小标签圆角 */
+  --font-heading: "Spectral", "Noto Serif SC", "Songti SC", serif;   /* 标题字体（拉丁 Spectral＋中文 Noto Serif SC） */
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; /* 内文字体 */
+  --fs-sm: .875rem;          /* 字级 1：小字、标签、说明 */
+  --fs-base: 1rem;           /* 字级 2：内文 */
+  --fs-md: 1.125rem;         /* 字级 3：菜名、小标题、首屏说明 */
+  --fs-lg: clamp(1.25rem, 2.2vw, 1.5rem); /* 字级 4：大引言、地址、卡片标题 */
+  --fs-xl: clamp(1.75rem, 3.6vw, 2.5rem); /* 字级 5：区块标题 */
+  --fs-display: clamp(2.5rem, 5vw, 4rem); /* 字级 6：首屏大标题 */
+  --space-1: .25rem;         /* 间距阶梯：4px */
+  --space-2: .5rem;          /* 8px */
+  --space-3: .75rem;         /* 12px */
+  --space-4: 1rem;           /* 16px */
+  --space-5: 1.5rem;         /* 24px */
+  --space-6: 2rem;           /* 32px */
+  --space-7: 3rem;           /* 48px */
+  --space-8: 4rem;           /* 64px */
+  --gap-col: clamp(2rem, 6vw, 5rem); /* 两栏版面的栏距（随屏幕缩放） */
+  --gap-grid: clamp(.5rem, 1.2vw, 1rem); /* 图库格线间距 */
+  --pad-card: clamp(1.5rem, 3vw, 2.25rem); /* 信息框、表单内距 */
+  --header: 72px;            /* 页眉高度 */
+  --max: 1180px;             /* 内容最大宽度 */
+  --pad: clamp(1rem, 5vw, 3rem); /* 左右留白 */
+  --section: clamp(5rem, 11vw, 8.5rem); /* 区块上下留白 */
+}
+
+/* ---------- 基础 ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: calc(var(--header) + var(--space-2)); -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 var(--fs-base)/1.8 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+a { color: inherit; }
+b, strong { font-weight: 500; }
+p, li, blockquote, figcaption { text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; line-height: 1.25; letter-spacing: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+section { padding-block: var(--section); }
+.sec-title { font-size: var(--fs-xl); margin-bottom: var(--space-4); }
+.sec-lead { color: var(--muted); max-width: 36em; }
+.sec-head { margin-bottom: var(--space-7); }
+.skip { position: absolute; left: var(--pad); top: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--brand); color: var(--brand-ink); border-radius: var(--radius-sm); text-decoration: none; }
+.skip:focus-visible { top: var(--space-3); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--space-5); border-radius: var(--radius-sm); font: 500 var(--fs-base)/1.2 var(--font-body); text-decoration: none; border: 1px solid var(--brand); cursor: pointer; transition: transform .2s, background-color .2s, color .2s, border-color .2s; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: color-mix(in srgb, var(--brand) 85%, var(--text)); border-color: color-mix(in srgb, var(--brand) 85%, var(--text)); }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-ghost:hover { background: var(--tint); }
+.btn:active { transform: translateY(1px); }
+a:not(.btn):active { opacity: .7; }
+
+/* 进场动画：只用在首屏一次。只有 JS 激活时才先隐藏 */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease-out, transform .6s ease-out; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ==================== 页眉 ==================== */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .3s, box-shadow .3s; }
+.site-header.scrolled, html:not(.js) .site-header { background: color-mix(in srgb, var(--bg) 96%, transparent); box-shadow: 0 1px 0 var(--line); }
+.site-header.scrolled { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: var(--header); }
+.logo { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+.logo-mark { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--brand-ink) 0 28%, var(--brand) 29%); }
+.logo b { font: 500 var(--fs-md)/1.15 var(--font-heading); display: block; }
+.logo small { font: 400 var(--fs-sm)/1 var(--font-body); color: var(--muted); }
+.nav-menu { display: flex; align-items: center; gap: var(--space-6); list-style: none; }
+.nav-menu a:not(.btn) { text-decoration: none; padding-block: var(--space-1); background: linear-gradient(var(--brand), var(--brand)) left bottom / 0 1px no-repeat; transition: background-size .3s; }
+.nav-menu a:not(.btn):hover { background-size: 100% 1px; }
+.nav-menu .btn { min-height: 40px; padding: var(--space-2) var(--space-4); }
+.nav-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); cursor: pointer; border-radius: var(--radius-sm); }
+.nav-toggle:active { opacity: .7; }
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 22px; height: 1.5px; background: currentColor; margin-inline: auto; position: relative; transition: transform .3s, background-color .3s; }
+.nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+.nav-toggle span::before { top: -7px; } .nav-toggle span::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 760px) {
+  /* 没有 JavaScript 时，菜单直接换行显示；有 JS 才收进汉堡菜单 */
+  html:not(.js) *:has(> .nav-menu) { flex-wrap: wrap; }
+  html:not(.js) header:has(.nav-menu) { position: sticky; }
+  html:not(.js) .nav { height: auto; padding-block: var(--space-3); row-gap: var(--space-2); }
+  html:not(.js) .nav-menu { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; gap: var(--space-2) var(--space-4); }
+  html:not(.js) .hero { padding-top: var(--space-6); }
+  .js .nav-toggle { display: block; }
+  .js .nav-menu { position: absolute; top: var(--header); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: var(--space-2) var(--pad) var(--space-5); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px var(--shadow); display: none; }
+  .js .nav-menu.open { display: flex; }
+  .js .nav-menu li a:not(.btn) { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .js .nav-menu .btn { margin-top: var(--space-4); width: 100%; min-height: 48px; }
+  .js .site-header:has(.nav-menu.open) { background: var(--bg); }
+}
+
+/* ==================== 艺术占位图 ====================
+   每一个 .img-xx 都是用 CSS 渐层画的「料理摄影」构图示意（俯拍、自然光）。
+   换成照片：.img-xx { background: url(images/xxx.jpg) center/cover; }
+   （换照片后可把该 class 的 ::before / ::after 一起删掉；改用 img 标签时记得加 width／height，
+   首屏图加 fetchpriority="high"，其他图加 loading="lazy"） */
+.img { position: relative; overflow: hidden; border-radius: var(--radius); isolation: isolate; background-color: var(--wood); }
+.img::before, .img::after { content: ""; position: absolute; pointer-events: none; }
+/* 白橡木桌面底（浅色木纹＋斜射光） */
+.wood { background:
+  linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 40%, transparent) 0%, transparent 45%, transparent 60%, color-mix(in srgb, var(--text) 16%, transparent) 100%),
+  var(--grain),
+  var(--wood); }
+/* 换成照片：.img-hero { background: url(images/hero.jpg) center/cover; }（建议比例 4:5） */
+/* 首屏图的尺寸都用 cqmin（外框 .hero-art 较短边的 1%），桌机宽图和手机直图都维持同一个构图 */
+.hero-art { container-type: size; --oy: 0cqmin; }
+.img-hero { width: 100%; height: 100%; border-radius: 0; background:
+  linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 42%, transparent) 0%, transparent 42%, transparent 58%, color-mix(in srgb, var(--text) 22%, transparent) 100%),
+  /* 一双筷子（斜放，压在筷架上） */
+  linear-gradient(to top right, transparent 44.7%, var(--frame) 45.2% 48.3%, transparent 48.8% 51.2%, var(--frame) 51.7% 54.8%, transparent 55.3%) calc(50% + 36cqmin) calc(50% + 1cqmin + var(--oy)) / 16cqmin 70cqmin no-repeat,
+  radial-gradient(closest-side, color-mix(in srgb, var(--brand) 80%, var(--brand-ink)) 0 70%, transparent 100%) calc(50% + 41cqmin) calc(50% + 22cqmin + var(--oy)) / 15cqmin 5cqmin no-repeat,
+  /* 小碟（柚子黄的腌萝卜） */
+  radial-gradient(closest-side, var(--accent) 0 38%, var(--plate) 42% 80%, color-mix(in srgb, var(--plate) 84%, var(--text)) 84% 88%, transparent 91%) calc(50% - 32cqmin) calc(50% - 36cqmin + var(--oy)) / 24cqmin 24cqmin no-repeat,
+  radial-gradient(closest-side, var(--shadow) 60%, transparent 100%) calc(50% - 30cqmin) calc(50% - 33cqmin + var(--oy)) / 27cqmin 27cqmin no-repeat,
+  var(--grain),
+  var(--wood); }
+/* 主菜：一大盘炖牛肉烩饭（米饭点阵）＋柚子黄的半熟蛋 */
+.img-hero::before { width: 68cqmin; aspect-ratio: 1; left: calc(50% - 38cqmin); top: calc(50% - 28cqmin + var(--oy)); border-radius: 50%; box-shadow: 1.5cqmin 3cqmin 5cqmin var(--shadow);
+  background:
+    linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 35%, transparent), transparent 45%),
+    radial-gradient(ellipse 6% 6% at 58% 40%, var(--accent) 0 70%, transparent 78%),
+    radial-gradient(ellipse 13% 11% at 57% 41%, var(--plate) 0 80%, transparent 92%),
+    radial-gradient(ellipse 2.5% 2.5% at 40% 56%, var(--herb) 0 60%, transparent 100%),
+    radial-gradient(ellipse 2% 2% at 66% 60%, var(--herb) 0 60%, transparent 100%),
+    radial-gradient(ellipse 24% 21% at 55% 52%, var(--sauce) 0 62%, transparent 100%),
+    radial-gradient(closest-side, transparent 0 60%, color-mix(in srgb, var(--plate) 84%, var(--text)) 61% 62%, var(--plate) 63.5% 100%),
+    radial-gradient(circle, color-mix(in srgb, var(--plate) 82%, var(--wood)) 0 .3cqmin, transparent .5cqmin) 0 0 / 1.7cqmin 1.3cqmin,
+    radial-gradient(ellipse, color-mix(in srgb, var(--plate) 86%, var(--wood)) 0 .35cqmin, transparent .55cqmin) .6cqmin .9cqmin / 2.3cqmin 1.9cqmin,
+    radial-gradient(circle, color-mix(in srgb, var(--plate) 88%, var(--wood)) 0 .25cqmin, transparent .45cqmin) 1.1cqmin .3cqmin / 1.3cqmin 2.9cqmin;
+  background-color: color-mix(in srgb, var(--plate) 94%, var(--wood)); }
+/* 蒸气：唯一的循环动态，从碗中央（酱汁与蛋的正上方）升起；白色三道 S 形热气＋外圈极淡的灰描边，reduce motion 时停止 */
+.img-hero::after, .hero-art::after { content: ""; position: absolute; pointer-events: none; width: 22cqmin; height: 60cqmin; left: calc(50% - 10cqmin); top: calc(50% - 52cqmin + var(--oy)); transform-origin: 50% 100%; animation: steam 4.5s ease-in-out infinite alternate; }
+.img-hero::after { background: color-mix(in srgb, var(--text) 10%, transparent);
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'><defs><filter id='b'><feGaussianBlur stdDeviation='1.6'/></filter><path id='w' d='M-4 100C-14 78 10 62-1 44C-10 30 6 20 0 8C8 20-6 30 3 44C14 62-6 78 4 100Z'/></defs><g filter='url(%23b)' fill='currentColor' stroke='currentColor' stroke-width='3.5'><use href='%23w' transform='translate(24 0) scale(1.3 1)'/><use href='%23w' transform='translate(36 16) scale(-.8 .84)'/><use href='%23w' transform='translate(12 30) scale(.62 .7)'/></g></svg>") center / 100% 100% no-repeat, linear-gradient(to top, transparent 22%, var(--text) 34%, var(--text) 88%, transparent); mask-composite: intersect; }
+.hero-art::after { background: color-mix(in srgb, var(--plate) 70%, transparent);
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'><defs><filter id='b'><feGaussianBlur stdDeviation='1.6'/></filter><path id='w' d='M-4 100C-14 78 10 62-1 44C-10 30 6 20 0 8C8 20-6 30 3 44C14 62-6 78 4 100Z'/></defs><g filter='url(%23b)' fill='currentColor'><use href='%23w' transform='translate(24 0) scale(1.3 1)'/><use href='%23w' transform='translate(36 16) scale(-.8 .84)'/><use href='%23w' transform='translate(12 30) scale(.62 .7)'/></g></svg>") center / 100% 100% no-repeat, linear-gradient(to top, transparent, var(--text) 10%, var(--text) 84%, transparent); mask-composite: intersect; }
+@keyframes steam { from { transform: translateY(1cqmin) scaleY(.94); opacity: .6; } to { transform: translateY(-2.5cqmin) scaleY(1.06); opacity: 1; } }
+/* 换成照片：.img-about { background: url(images/about.jpg) center/cover; }（建议比例 4:5） */
+.img-about { aspect-ratio: 4 / 5; }
+.img-about::before { width: 44%; aspect-ratio: 1; left: 12%; top: 16%; border-radius: 50%; box-shadow: 0 18px 30px var(--shadow);
+  background: radial-gradient(circle, color-mix(in srgb, var(--sauce) 45%, var(--text)) 0 50%, color-mix(in srgb, var(--sauce) 30%, var(--text)) 51% 53%, var(--plate) 55% 70%, color-mix(in srgb, var(--plate) 86%, var(--text)) 71% 72%, var(--plate) 73%); }
+.img-about::after { width: 46%; aspect-ratio: 1; right: 8%; bottom: 12%; border-radius: 50%; box-shadow: 0 18px 30px var(--shadow);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--berry) 80%, var(--plate)) 0 24%, color-mix(in srgb, var(--wood) 70%, var(--sauce)) 25% 48%, var(--plate) 50% 72%, color-mix(in srgb, var(--plate) 86%, var(--text)) 73%); }
+/* 换成照片：.img-g1 ~ .img-g5 { background: url(images/gallery-1.jpg) center/cover; } */
+/* g1：午后阳光透进落地窗的用餐区 */
+.img-g1 { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, var(--brand)) 0 64%, var(--wood) 64%); }
+.img-g1::before { inset: 10% 16% 40%; border-radius: 2px; box-shadow: inset 0 0 0 6px var(--frame);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 3px), var(--frame) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)),
+    linear-gradient(0deg, transparent calc(58% - 3px), var(--frame) calc(58% - 3px) calc(58% + 3px), transparent calc(58% + 3px)),
+    radial-gradient(ellipse 26% 46% at 16% 100%, color-mix(in srgb, var(--herb) 80%, var(--text)) 0 62%, transparent 64%),
+    radial-gradient(ellipse 18% 62% at 80% 100%, var(--herb) 0 62%, transparent 64%),
+    radial-gradient(ellipse 14% 30% at 46% 100%, color-mix(in srgb, var(--herb) 70%, var(--bg)) 0 62%, transparent 64%),
+    linear-gradient(180deg, var(--brand-ink), color-mix(in srgb, var(--brand-ink) 85%, var(--accent))); }
+.img-g1::after { left: 12%; right: 8%; bottom: 0; height: 34%; background: linear-gradient(180deg, color-mix(in srgb, var(--brand-ink) 55%, transparent), transparent); transform: skewX(-24deg); opacity: .7; }
+/* g2：蓝染布帘前的一杯热拿铁 */
+.img-g2 { background: radial-gradient(circle at 72% 24%, color-mix(in srgb, var(--brand-ink) 30%, transparent), transparent 45%), color-mix(in srgb, var(--brand) 70%, var(--bg)); }
+.img-g2::before { inset: 26% 30% 22%; border-radius: 10% 10% 40% 40%; background: linear-gradient(180deg, transparent 0 14%, color-mix(in srgb, var(--sauce) 40%, var(--plate)) 14% 26%, var(--plate) 26%); box-shadow: 0 16px 24px var(--shadow); }
+.img-g2::after { left: 20%; right: 20%; bottom: 16%; height: 8%; border-radius: 50%; background: color-mix(in srgb, var(--plate) 90%, var(--text)); z-index: -1; }
+/* g3：素色斜纹桌巾上的莓果塔 */
+.img-g3 { background: repeating-linear-gradient(45deg, var(--surface) 0 6px, color-mix(in srgb, var(--line) 45%, var(--surface)) 6px 7px); }
+.img-g3::before { inset: auto; height: 70%; aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--berry) 85%, var(--plate)) 0 30%, color-mix(in srgb, var(--wood) 70%, var(--sauce)) 31% 46%, var(--plate) 48% 70%, color-mix(in srgb, var(--plate) 86%, var(--text)) 71%); box-shadow: 0 16px 26px var(--shadow); }
+/* g4：夜晚吧台的暖色灯光 */
+.img-g4 { background: linear-gradient(180deg, color-mix(in srgb, var(--text) 88%, var(--brand)) 0 70%, var(--frame) 70%); }
+.img-g4::before { inset: 0; background: radial-gradient(ellipse 18% 22% at 30% 30%, color-mix(in srgb, var(--accent) 55%, transparent), transparent), radial-gradient(ellipse 18% 22% at 70% 30%, color-mix(in srgb, var(--accent) 45%, transparent), transparent); }
+.img-g4::after { inset: 0 0 76%; background: linear-gradient(90deg, transparent 29.8%, color-mix(in srgb, var(--brand-ink) 30%, transparent) 29.8% 30.2%, transparent 30.2% 69.8%, color-mix(in srgb, var(--brand-ink) 30%, transparent) 69.8% 70.2%, transparent 70.2%); }
+/* g5：俯拍的三碟季节小菜 */
+.img-g5 { background:
+  radial-gradient(closest-side, color-mix(in srgb, var(--herb) 70%, var(--plate)) 0 50%, var(--plate) 54% 86%, transparent 90%) 18% 30% / 34% 44% no-repeat,
+  radial-gradient(closest-side, color-mix(in srgb, var(--sauce) 55%, var(--plate)) 0 50%, var(--plate) 54% 86%, transparent 90%) 56% 70% / 34% 44% no-repeat,
+  radial-gradient(closest-side, color-mix(in srgb, var(--berry) 45%, var(--plate)) 0 50%, var(--plate) 54% 86%, transparent 90%) 88% 26% / 30% 38% no-repeat,
+  var(--wood); }
+.img-g5::after { inset: 0; background: linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 30%, transparent), transparent 50%, color-mix(in srgb, var(--text) 16%, transparent)); }
+
+/* ==================== 主视觉 ==================== */
+/* 桌机：左侧文本，右侧大图出血到窗口右缘（约 55%），高度和首屏一样 */
+.hero-copy .status { display: inline-block; padding: var(--space-1) var(--space-4); border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-sm); margin-bottom: var(--space-5); }
+.status.is-open b { color: var(--open); }
+.hero h1 { font-size: var(--fs-display); line-height: 1.2; margin-bottom: var(--space-5); }
+.hero p.lead { font-size: var(--fs-md); color: var(--muted); max-width: 28em; margin-bottom: var(--space-7); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hero-art { position: relative; }
+.hero-art .tag { position: absolute; left: var(--space-5); bottom: var(--space-5); background: var(--surface); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--radius-sm); font-size: var(--fs-sm); max-width: 16rem; }
+.hero-art .tag b { display: block; color: var(--muted); font-weight: 400; }
+@media (min-width: 961px) {
+  .hero { position: relative; min-height: clamp(640px, 100svh, 960px); display: flex; align-items: center; padding-block: calc(var(--header) + var(--space-7)) var(--space-7); }
+  .hero > .wrap { width: 100%; }
+  .hero-copy { max-width: calc(45vw - max(0px, (100vw - var(--max)) / 2) - var(--pad) - var(--space-6)); }
+  .hero-art { position: absolute; top: var(--header); right: 0; bottom: 0; width: 55vw; }
+  .img-hero { border-radius: var(--radius) 0 0 var(--radius); }
+}
+@media (max-width: 960px) {
+  /* 手机与平板：图片在文本下方，满宽出血到左右边缘 */
+  .hero { padding-top: calc(var(--header) + var(--space-6)); padding-bottom: 0; }
+  .hero-art { margin-top: var(--space-7); width: 100%; aspect-ratio: 4 / 5; max-height: 680px; }
+  .hero-art .tag { left: var(--pad); bottom: var(--space-4); }
+}
+
+/* ==================== 关于我们 ==================== */
+.about-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--gap-col); align-items: center; }
+.about-text p { color: var(--muted); margin-bottom: var(--space-4); max-width: 36em; }
+.about-text p.lead { font: 500 var(--fs-md)/1.85 var(--font-heading); color: var(--text); }
+.points { list-style: none; margin-top: var(--space-7); border-top: 1px solid var(--line); }
+.points li { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: var(--space-1) var(--space-5); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.points h3 { font: 500 var(--fs-base)/1.8 var(--font-body); }
+.points p { margin: 0; color: var(--muted); }
+@media (max-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .img-about { display: none; } }
+@media (max-width: 560px) { .points li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== 菜单 ==================== */
+.menu { background: var(--surface); }
+.tabs { display: flex; gap: var(--space-6); width: fit-content; max-width: 100%; margin-bottom: var(--space-7); border-bottom: 1px solid var(--line); }
+html:not(.js) .tabs { display: none; }
+.tab { font: 500 var(--fs-base)/1 var(--font-body); min-height: 48px; padding: var(--space-3) var(--space-1); margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
+.tab:hover { color: var(--text); border-bottom-color: var(--line); }
+.tab:active { opacity: .7; }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--brand); }
+html:not(.js) [role="tabpanel"] + [role="tabpanel"] { margin-top: var(--space-7); }
+.panel-title { display: none; }
+html:not(.js) .panel-title { display: block; font-size: var(--fs-lg); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+.menu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap-col); list-style: none; }
+.menu-list li { padding-block: var(--space-5); border-bottom: 1px solid var(--line); }
+.mi-head { display: flex; align-items: baseline; gap: var(--space-3); }
+.mi-head h3 { font-size: var(--fs-md); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+.mi-head .dots { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--muted) 50%, transparent); transform: translateY(-.3rem); min-width: var(--space-4); }
+.price { font: 500 var(--fs-md)/1 var(--font-heading); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu-list p { color: var(--muted); font-size: var(--fs-sm); margin-top: var(--space-1); }
+.badge { display: inline-block; font: 500 var(--fs-sm)/1.5 var(--font-body); padding: 0 var(--space-2); border-radius: 4px; }
+.b-sig { background: var(--accent); color: var(--text); }
+.b-veg { color: var(--open); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--open) 45%, transparent); }
+.menu-note { color: var(--muted); font-size: var(--fs-sm); margin-top: var(--space-7); }
+@media (max-width: 760px) { .menu-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== 环境 ==================== */
+/* 图库用 grid-template-areas 排版：桌机 4 栏 2 列、手机 2 栏 3 列，5 张图刚好填满，不会有空格 */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(160px, 17vw, 240px)); grid-template-areas: "a a b c" "a a d e"; gap: var(--gap-grid); }
+.img-g1 { grid-area: a; } .img-g2 { grid-area: b; } .img-g3 { grid-area: c; } .img-g4 { grid-area: d; } .img-g5 { grid-area: e; }
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: clamp(200px, 56vw, 300px) repeat(2, clamp(130px, 36vw, 200px)); grid-template-areas: "a a" "b c" "d e"; }
+}
+
+/* ==================== 顾客好评 ==================== */
+.reviews-grid { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: var(--gap-col); align-items: start; }
+.reviews .sec-title { margin-bottom: 0; }
+.quote { display: grid; gap: var(--space-3); align-content: start; }
+.quote blockquote { font-size: var(--fs-base); line-height: 1.85; }
+.quote-main blockquote { font: 500 var(--fs-lg)/1.7 var(--font-heading); max-width: 30em; }
+.quote-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.stars { font-size: var(--fs-sm); color: var(--muted); }
+.quote figcaption { font-size: var(--fs-sm); color: var(--muted); }
+.quote figcaption b { color: var(--text); }
+@media (max-width: 860px) { .reviews-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .quote-row { grid-template-columns: minmax(0, 1fr); } .quote-main blockquote { font-size: var(--fs-md); } }
+
+/* ==================== 营业时间与位置 ==================== */
+.visit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad-card); }
+.card h3 { font-size: var(--fs-lg); margin-bottom: var(--space-4); }
+.table-scroll { overflow-x: auto; margin-inline: calc(-1 * var(--space-3)); padding-inline: var(--space-3); }
+.hours { width: 100%; border-collapse: collapse; min-width: 240px; line-height: 1.5; }
+.hours th, .hours td { text-align: left; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.hours th { font-weight: 400; }
+.hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours tr.today { background: var(--tint); }
+.hours tr.today th { font-weight: 500; box-shadow: calc(-1 * var(--space-3)) 0 0 color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.hours tr.today td { box-shadow: var(--space-3) 0 0 color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.hours tr.today th::after { content: "今天"; font-size: var(--fs-sm); font-weight: 500; margin-left: var(--space-2); padding: 0 var(--space-2); border-radius: 4px; background: var(--brand); color: var(--brand-ink); }
+.hours .closed { color: var(--muted); }
+.addr { font: 500 var(--fs-lg)/1.6 var(--font-heading); margin-bottom: var(--space-1); }
+.visit-list { list-style: none; margin: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--line); display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+.visit-list li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--line); color: var(--muted); }
+.visit-list b { color: var(--text); }
+@media (max-width: 359px) { .visit-list li { grid-template-columns: minmax(0, 1fr); } }
+.small-note { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--space-4); }
+@media (max-width: 760px) { .visit-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .addr { font-size: var(--fs-md); } .card h3 { margin-bottom: var(--space-3); } .card { padding: var(--space-5); } .hours th, .hours td { padding-block: var(--space-2); } .visit-list li { padding-block: var(--space-2); } }
+
+/* ==================== 订位 ==================== */
+.reserve { background: var(--brand-deep); color: var(--brand-ink); }
+.reserve .sec-lead { color: color-mix(in srgb, var(--brand-ink) 82%, transparent); }
+.reserve :focus-visible { outline-color: var(--brand-ink); }
+.reserve .form :focus-visible { outline-color: var(--brand); }
+.reserve-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--gap-col); align-items: start; }
+.quick { display: grid; gap: var(--space-3); margin-top: var(--space-6); justify-items: start; }
+.btn-light { background: transparent; color: var(--brand-ink); border-color: color-mix(in srgb, var(--brand-ink) 45%, transparent); }
+.btn-light:hover { background: color-mix(in srgb, var(--brand-ink) 10%, transparent); }
+.form { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: var(--pad-card); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
+.field { display: grid; gap: var(--space-1); min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-weight: 500; font-size: var(--fs-sm); }
+.field label span { color: var(--muted); }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; font: inherit; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--muted) 72%, var(--line)); border-radius: var(--radius-sm); padding: var(--space-3); min-height: 48px; }
+.field ::placeholder { color: var(--muted); opacity: 1; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); }
+.field input, .field select { height: 48px; }
+.field input[type="date"] { padding-inline: var(--space-2); }
+.field input[type="date"]::-webkit-datetime-edit { padding: 0; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { margin-inline-start: var(--space-1); padding: 0; width: 1em; }
+.field textarea { min-height: 96px; resize: vertical; }
+.form .btn { grid-column: 1 / -1; width: 100%; }
+.form small { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-sm); text-align: center; }
+@media (max-width: 860px) { .reserve-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .form .field { grid-column: 1 / -1; } .form .field.pair { grid-column: auto; } .form { column-gap: var(--space-3); } }
+@media (max-width: 400px) { .form { padding-inline: var(--space-4); } }
+@media (max-width: 359px) { .form .field.pair { grid-column: 1 / -1; } }
+
+/* 手机：区块内的间距收一阶（区块上下留白不变），让整页不会太长 */
+@media (max-width: 560px) {
+  .sec-head, .tabs { margin-bottom: var(--space-6); }
+  .menu-list li { padding-block: var(--space-4); }
+  .menu-note, .points, .quote-row { margin-top: var(--space-6); }
+  .hero-art { margin-top: var(--space-6); aspect-ratio: 1; --oy: -9cqmin; }
+  .hero-art .tag { bottom: var(--space-3); padding: var(--space-2) var(--space-3); line-height: 1.5; max-width: calc(100% - 2 * var(--pad)); }
+  .visit-grid { gap: var(--space-5); }
+  .points li { padding-block: var(--space-3); }
+  .quote-row { row-gap: var(--space-5); }
+}
+
+/* ==================== 页脚 ==================== */
+.site-footer { background: color-mix(in srgb, var(--text) 94%, var(--brand)); color: color-mix(in srgb, var(--bg) 82%, transparent); padding-block: var(--space-8) var(--space-6); font-size: var(--fs-sm); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.site-footer h2 { color: var(--bg); font-size: var(--fs-md); margin-bottom: var(--space-3); }
+.site-footer a { text-decoration: none; } .site-footer a:hover { text-decoration: underline; }
+.site-footer :focus-visible { outline-color: var(--bg); }
+.social { display: flex; gap: var(--space-4); margin-top: var(--space-4); }
+.copy { border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); margin-top: var(--space-7); padding-top: var(--space-5); }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .site-footer { padding-top: var(--space-7); } .copy { margin-top: var(--space-6); } }
+
+/* ==================== 手机底部固定按钮 ==================== */
+/* 有 JS 时，首屏的订位按钮离开画面后才滑出来，到了订位区再收起；没有 JS 时一直显示 */
+.sticky-cta { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: 76px; }
+  .sticky-cta { display: flex; gap: var(--space-2); position: fixed; inset: auto 0 0; z-index: 40; padding: var(--space-3) var(--pad) calc(var(--space-3) + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 -1px 0 var(--line); transition: transform .3s ease-out, visibility .3s; }
+  .js .sticky-cta:not(.show) { transform: translateY(100%); visibility: hidden; }
+  .sticky-cta .btn-primary { flex: 1; }
+  .sticky-cta .btn-ghost { padding-inline: var(--space-4); }
+}
+
+/* ==================== 语言切换（lang-switch） ==================== */
+.nav > .logo { margin-inline-end: auto; flex-shrink: 0; white-space: nowrap; }
+.lang-switch { display: flex; align-items: center; flex: none; margin-inline-start: var(--space-5); padding-inline-start: var(--space-2); border-inline-start: 1px solid var(--line); font: 400 var(--fs-sm)/1 var(--font-body); letter-spacing: normal; }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+@media (max-width: 760px) {
+  /* 手机版：放在汉堡按钮左边，一直看得到；没有 JS 时也留在 logo 同一列 */
+  .nav > .lang-switch { order: 1; margin-inline: 0 var(--space-1); padding-inline-start: 0; border: 0; }
+  .nav > .nav-toggle { order: 2; }
+  .nav > .nav-menu { order: 3; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* 平板宽度：菜单间距收紧一点，让语言切换和 logo 都放得下，页眉不换行 */
+  .nav > .nav-menu { gap: var(--space-4); font-size: var(--fs-sm); }
+  .nav > .nav-menu .btn { padding-inline: var(--space-4); }
+  .nav > .lang-switch { margin-inline-start: 0; padding-inline-start: var(--space-1); }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  /* 窄平板：再收紧一阶 */
+  .nav > .nav-menu { gap: var(--space-3); }
+  .nav > .nav-menu .btn { padding-inline: var(--space-3); }
+}
+@media (max-width: 400px) {
+  /* 400px 以下的窄手机：稍微收紧间距，logo 才不会换行 */
+  .nav > .lang-switch { margin-inline-end: 0; }
+  .logo-mark { width: 30px; height: 30px; }
+  .js .nav-toggle { margin-inline-end: -8px; }
+}
+/* 页脚语言链接 */
+.foot-lang { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
+.foot-lang a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: var(--space-1); color: inherit; text-decoration: none; text-underline-offset: 5px; border-radius: var(--radius-sm); }
+.foot-lang a:hover { text-decoration: underline; }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a:focus-visible { outline: 2px solid var(--bg); outline-offset: 1px; }
+.foot-lang a[aria-current="page"] { font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); }
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; padding-inline: var(--space-2); border-radius: var(--radius-sm); color: inherit; font-weight: 500; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: var(--tint); }
+.lang-menu > summary:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + var(--space-2)); inset-inline-end: 0; z-index: 80; display: grid; gap: 2px; min-width: 9.5rem; padding: var(--space-1); background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px var(--shadow); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; white-space: nowrap; }
+.lang-switch .lang-list a:hover { background: var(--tint); }
+.lang-switch .lang-list a:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-switch .lang-list a[aria-current="page"] { font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<link rel="stylesheet" href="../_preview/photos.css">
+<link rel="stylesheet" href="../_preview/preview-note.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<!-- ==================== 区块：页眉导览 ==================== -->
+<header class="site-header" id="top">
+  <nav class="nav wrap" aria-label="主菜单">
+    <a href="#hero" class="logo" aria-label="日和食堂 回到顶端">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span><b>日和食堂</b><small>Hiyori Kitchen</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu-links" aria-label="打开菜单"><span></span></button>
+    <ul class="nav-menu" id="menu-links">
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#menu">菜单</a></li>
+      <li><a href="#space">环境</a></li>
+      <li><a href="#reviews">好评</a></li>
+      <li><a href="#visit">交通</a></li>
+      <li><a href="#reserve" class="btn btn-ghost">立即订位</a></li>
+    </ul>
+    <!-- lang-switch：语言切换。要添加语言时，在这里加一个链接，并添加对应的文件夹 -->
+    <nav class="lang-switch" aria-label="Language 语言">
+      <details class="lang-menu">
+        <summary lang="zh-Hans">简</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+          <a href="../es/" hreflang="es" lang="es">Español</a>
+        </div>
+      </details>
+    </nav>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ==================== 区块：主视觉 ==================== -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-copy reveal">
+      <p class="status" id="status" aria-live="polite"><span>营业时间：周二至周日</span></p>
+      <h1>巷子里的<br>好日子食堂</h1>
+      <p class="lead">当季小农食材慢火炖煮的家常料理，配一杯手冲咖啡，在大安区好好吃顿饭。</p>
+      <div class="hero-cta">
+        <a href="#reserve" class="btn btn-primary">立即订位</a>
+        <a href="#menu" class="btn btn-ghost">查看菜单</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-art reveal">
+    <div class="img img-hero" role="img" aria-label="俯拍白橡木桌上的一盘番茄牛肉烩饭，旁边是架在筷架上的筷子与一碟腌萝卜，盘上冒着热气"></div>
+    <p class="tag"><b>本周主厨推荐</b>慢炖番茄牛肉烩饭</p>
+  </div>
+</section>
+
+<!-- ==================== 区块：关于我们 ==================== -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="img img-about wood" role="img" aria-label="俯拍木桌上的手冲咖啡与一盘莓果塔"></div>
+    <div class="about-text">
+      <h2 class="sec-title">像回家一样的一顿饭</h2>
+      <p class="lead">「日和」是日文里风和日丽的好天气。我们希望每一位走进门的客人，都能在这里过上一个舒服的好日子。</p>
+      <!-- 范例内容：上线前请换成真实数据（开业年份、合作小农数量） -->
+      <p>2016 年，主厨阿和和太太小晴把老公寓一楼改成十二张桌子的小食堂。菜单跟着季节走，酱汁自己熬、甜点每天现烤，咖啡豆则来自合作十年的在地烘豆师。</p>
+      <ul class="points">
+        <li><h3>当季小农食材</h3><p>与台湾十多位小农合作，菜单每季更新。</p></li>
+        <li><h3>单品手冲咖啡</h3><p>在地烘焙豆，浅中深焙每日轮替。</p></li>
+        <li><h3>亲子宠物友善</h3><p>备有儿童椅，户外座位欢迎毛孩同行。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 区块：菜单 ==================== -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">今天想吃点什么？</h2>
+      <p class="sec-lead">午晚餐皆可点用，套餐加 NT$120 附汤品、小菜与饮品。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="菜单分类">
+      <button class="tab" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="true">餐点</button>
+      <button class="tab" role="tab" id="tab-drink" aria-controls="panel-drink" aria-selected="false" tabindex="-1">饮品</button>
+      <button class="tab" role="tab" id="tab-dessert" aria-controls="panel-dessert" aria-selected="false" tabindex="-1">甜点</button>
+    </div>
+    <div role="tabpanel" id="panel-food" aria-labelledby="tab-food" tabindex="0">
+      <h3 class="panel-title">餐点</h3>
+      <ul class="menu-list">
+        <li><div class="mi-head"><h3>慢炖番茄牛肉烩饭<span class="badge b-sig">招牌</span></h3><span class="dots"></span><span class="price">NT$320</span></div><p>牛肋条与牛番茄炖煮六小时，淋上半熟蛋。</p></li>
+        <li><div class="mi-head"><h3>日和蛋包饭</h3><span class="dots"></span><span class="price">NT$280</span></div><p>滑嫩欧姆蛋包裹鸡肉炒饭，佐自制多蜜酱。</p></li>
+        <li><div class="mi-head"><h3>味噌鲑鱼定食</h3><span class="dots"></span><span class="price">NT$360</span></div><p>西京味噌腌渍鲑鱼，附季节小菜三品与味噌汤。</p></li>
+        <li><div class="mi-head"><h3>季节野菜咖喱<span class="badge b-veg">素食</span></h3><span class="dots"></span><span class="price">NT$290</span></div><p>十种香料慢炒，搭配烤南瓜、秋葵与糙米饭。</p></li>
+        <li><div class="mi-head"><h3>炙烧鸡腿排沙拉碗</h3><span class="dots"></span><span class="price">NT$310</span></div><p>舒肥鸡腿炙烧上桌，配藜麦、温泉蛋与柚子酱。</p></li>
+        <li><div class="mi-head"><h3>早午餐拼盘<span class="badge b-sig">招牌</span></h3><span class="dots"></span><span class="price">NT$340</span></div><p>班尼迪克蛋、烤蘑菇、酸种面包与小沙拉，仅假日供应。</p></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="panel-drink" aria-labelledby="tab-drink" tabindex="0">
+      <h3 class="panel-title">饮品</h3>
+      <ul class="menu-list">
+        <li><div class="mi-head"><h3>今日单品手冲<span class="badge b-sig">招牌</span></h3><span class="dots"></span><span class="price">NT$180</span></div><p>每日轮替产区，欢迎询问咖啡师今日风味。</p></li>
+        <li><div class="mi-head"><h3>日和拿铁</h3><span class="dots"></span><span class="price">NT$150</span></div><p>中深焙配方豆与鲜奶，可换燕麦奶 +NT$20。</p></li>
+        <li><div class="mi-head"><h3>黑糖焙茶欧蕾<span class="badge b-veg">素食</span></h3><span class="dots"></span><span class="price">NT$160</span></div><p>京都焙茶、冲绳黑糖与燕麦奶，暖暖的焦香。</p></li>
+        <li><div class="mi-head"><h3>冷萃柚香气泡</h3><span class="dots"></span><span class="price">NT$170</span></div><p>冷萃咖啡加上文旦柚皮糖浆与气泡水。</p></li>
+        <li><div class="mi-head"><h3>季节水果茶</h3><span class="dots"></span><span class="price">NT$140</span></div><p>当季鲜果现切，搭配阿里山乌龙冷泡。</p></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="panel-dessert" aria-labelledby="tab-dessert" tabindex="0">
+      <h3 class="panel-title">甜点</h3>
+      <ul class="menu-list">
+        <li><div class="mi-head"><h3>焦糖布丁<span class="badge b-sig">招牌</span></h3><span class="dots"></span><span class="price">NT$120</span></div><p>偏硬派的古早味口感，微苦焦糖刚刚好。</p></li>
+        <li><div class="mi-head"><h3>季节莓果塔</h3><span class="dots"></span><span class="price">NT$160</span></div><p>杏仁奶油馅、香草卡士达与满满新鲜莓果。</p></li>
+        <li><div class="mi-head"><h3>抹茶巴斯克奶酪</h3><span class="dots"></span><span class="price">NT$150</span></div><p>表面焦香、内心湿润，使用宇治抹茶。</p></li>
+        <li><div class="mi-head"><h3>伯爵茶戚风</h3><span class="dots"></span><span class="price">NT$130</span></div><p>每日现烤，附无糖鲜奶油。</p></li>
+        <li><div class="mi-head"><h3>豆乳黑芝麻奶酪<span class="badge b-veg">素食</span></h3><span class="dots"></span><span class="price">NT$130</span></div><p>无蛋无奶，香浓芝麻与嫩豆乳的温柔组合。</p></li>
+      </ul>
+    </div>
+    <p class="menu-note">价格皆含税，另收一成服务费。如有食物过敏，请于点餐时告知。</p>
+  </div>
+</section>
+
+<!-- ==================== 区块：环境 ==================== -->
+<section id="space">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">午后的光，洒在木桌上</h2>
+      <!-- 范例内容：上线前请换成真实数据（座位数） -->
+      <p class="sec-lead">室内 36 席、户外 8 席，大片落地窗与老件木桌椅，适合一个人慢慢吃，也适合三五好友聚餐。</p>
+    </div>
+    <div class="gallery">
+      <div class="img img-g1" role="img" aria-label="午后阳光透进落地窗的用餐区"></div>
+      <div class="img img-g2" role="img" aria-label="抹茶色墙前的一杯热拿铁"></div>
+      <div class="img img-g3" role="img" aria-label="亚麻桌巾上的莓果塔"></div>
+      <div class="img img-g4" role="img" aria-label="夜晚吧台的暖色灯光"></div>
+      <div class="img img-g5" role="img" aria-label="俯拍木托盘上的三碟季节小菜"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 区块：顾客好评 ==================== -->
+<section class="reviews" id="reviews">
+  <div class="wrap reviews-grid">
+    <h2 class="sec-title">客人们这样说</h2>
+    <!-- 范例内容：上线前请换成真实数据 -->
+    <div>
+      <figure class="quote quote-main">
+        <p class="stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">5 颗星，满分 5 颗星</span></p>
+        <blockquote>番茄牛肉烩饭真的是会想念的味道，牛肉炖到筷子一夹就散开。店员很亲切，像回到朋友家吃饭。</blockquote>
+        <figcaption><b>林小姐</b>，附近上班族</figcaption>
+      </figure>
+      <div class="quote-row">
+        <figure class="quote">
+          <p class="stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">5 颗星，满分 5 颗星</span></p>
+          <blockquote>周末带小孩来吃早午餐，有儿童椅、空间也不拥挤。焦糖布丁每次都要外带两个回家。</blockquote>
+          <figcaption><b>陈先生</b>，两个孩子的爸</figcaption>
+        </figure>
+        <figure class="quote">
+          <p class="stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">5 颗星，满分 5 颗星</span></p>
+          <blockquote>手冲咖啡水准很高，咖啡师会依喜好推荐豆子。素食咖喱香料层次丰富，吃素的朋友也很推。</blockquote>
+          <figcaption><b>Amy</b>，咖啡爱好者</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 区块：营业时间与位置 ==================== -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">营业时间与位置</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="card">
+        <h3>营业时间</h3>
+        <!-- 修改营业时间时，也要同步修改最下方 JS 的 HOURS 与 head 的 JSON-LD -->
+        <div class="table-scroll">
+          <table class="hours" aria-label="每周营业时间">
+            <tbody>
+              <tr data-day="1"><th scope="row">星期一</th><td class="closed">公休</td></tr>
+              <tr data-day="2"><th scope="row">星期二</th><td>11:30 – 21:00</td></tr>
+              <tr data-day="3"><th scope="row">星期三</th><td>11:30 – 21:00</td></tr>
+              <tr data-day="4"><th scope="row">星期四</th><td>11:30 – 21:00</td></tr>
+              <tr data-day="5"><th scope="row">星期五</th><td>11:30 – 21:00</td></tr>
+              <tr data-day="6"><th scope="row">星期六</th><td>10:00 – 21:30</td></tr>
+              <tr data-day="0"><th scope="row">星期日</th><td>10:00 – 21:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">最后点餐为打烊前 45 分钟；国定假日照常营业。</p>
+      </div>
+      <div class="card">
+        <h3>怎么来</h3>
+        <p class="addr">台北市大安区和光路 88 巷 6 号 1 楼</p>
+        <p class="small-note" style="margin-top:0">电话 <a href="tel:0212345678">02-1234-5678</a></p>
+        <ul class="visit-list">
+          <li><b>捷运</b>大安站 5 号出口，步行约 6 分钟</li>
+          <li><b>公车</b>「和光路口」站下车，步行 2 分钟</li>
+          <li><b>停车</b>巷口有付费停车场，店门口可停机车</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://maps.google.com/?q=台北市大安区和光路88巷6号" target="_blank" rel="noopener">在 Google 地图打开</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 区块：订位 ==================== -->
+<section class="reserve" id="reserve">
+  <div class="wrap reserve-grid">
+    <div>
+      <h2 class="sec-title">替您留一张好位子</h2>
+      <p class="sec-lead">填写表单后，我们会在营业时间内以电话或短信确认。6 位以上或包场需求，欢迎直接来电。</p>
+      <div class="quick">
+        <a class="btn btn-light" href="tel:0212345678">电话订位 02-1234-5678</a>
+        <a class="btn btn-light" href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener">LINE 订位 @yourlineid</a>
+      </div>
+    </div>
+    <!-- 表单使用 Formspree（免费方案每月 50 则）：
+         1. 到 https://formspree.io 注册并创建新表单
+         2. 拷贝表单网址中的 ID（例如 xyzabcd）
+         3. 把下面 action 里的 your-form-id 换成你的 ID 即可收到 Email 通知 -->
+    <form class="form" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="field"><label for="f-name">姓名 <span>*</span></label><input id="f-name" name="姓名" autocomplete="name" required></div>
+      <div class="field"><label for="f-tel">电话 <span>*</span></label><input id="f-tel" name="电话" type="tel" autocomplete="tel" inputmode="tel" placeholder="0912-345-678" required></div>
+      <div class="field pair"><label for="f-date">日期 <span>*</span></label><input id="f-date" name="日期" type="date" required></div>
+      <div class="field pair"><label for="f-time">时间 <span>*</span></label>
+        <select id="f-time" name="时间" required>
+          <option value="">请选择</option>
+          <option>10:00（仅周末）</option><option>11:30</option><option>12:30</option><option>13:30</option>
+          <option>17:30</option><option>18:30</option><option>19:30</option>
+        </select></div>
+      <div class="field full"><label for="f-people">人数 <span>*</span></label>
+        <select id="f-people" name="人数" required>
+          <option value="">请选择</option>
+          <option>1 位</option><option>2 位</option><option>3 位</option><option>4 位</option><option>5 位</option><option>6 位以上（将来电确认）</option>
+        </select></div>
+      <div class="field full"><label for="f-note">备注</label><textarea id="f-note" name="备注" placeholder="例如：需要儿童椅、庆生、食物过敏…"></textarea></div>
+      <button class="btn btn-primary" type="submit">送出订位</button>
+      <small>订位保留 10 分钟，若需更改请来电告知，谢谢。</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ==================== 区块：页脚 ==================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>日和食堂 Hiyori Kitchen</h2>
+        <p>台北市大安区和光路 88 巷 6 号 1 楼<br>电话 <a href="tel:0212345678">02-1234-5678</a></p>
+        <div class="social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="https://line.me/R/ti/p/@yourlineid">LINE</a></div>
+      </div>
+      <div>
+        <h2>营业时间</h2>
+        <p>周二至周五 11:30 – 21:00<br>周六、周日 10:00 – 21:30<br>周一公休</p>
+      </div>
+      <div>
+        <h2>快速链接</h2>
+        <p><a href="#menu">菜单</a><br><a href="#reserve">在线订位</a><br><a href="#visit">交通信息</a></p>
+      </div>
+    </div>
+    <p class="copy">© <span id="y"></span> 日和食堂 Hiyori Kitchen</p>
+    <!-- 页脚语言链接：和页眉的 lang-switch 同一组 -->
+    <p class="foot-lang">
+      <a href="../en/" hreflang="en" lang="en">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简</a>
+    <a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../es/" hreflang="es" lang="es">Español</a></p>
+  </div>
+</footer>
+
+<!-- ==================== 区块：手机底部固定按钮 ==================== -->
+<div class="sticky-cta">
+  <a href="#reserve" class="btn btn-primary">立即订位</a>
+  <a href="tel:0212345678" class="btn btn-ghost" aria-label="拨打电话 02-1234-5678">来电</a>
+</div>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// 页眉卷动背景
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 20);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// 汉堡菜单
+const toggle = document.querySelector('.nav-toggle'), menu = document.getElementById('menu-links');
+const setMenu = open => { menu.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单'); };
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+// 首屏进场（只有首屏使用 .reveal）
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// 手机底部固定按钮：首屏的订位按钮离开画面后才出现；卷到订位区时收起，避免和「送出订位」同时出现
+const sticky = document.querySelector('.sticky-cta'), seen = new Map();
+const so = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); sticky.classList.toggle('show', ![...seen.values()].some(Boolean)); });
+['.hero-cta', '#reserve'].forEach(q => so.observe(document.querySelector(q)));
+
+// 菜单分页（支持方向键）
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const select = (t, focus = true) => {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(t));
+  t.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length]); }
+    if (e.key === 'Home') { e.preventDefault(); select(tabs[0]); }
+    if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1]); }
+  });
+});
+select(tabs[0], false); // 没有 JS 时三个分页全部显示；有 JS 才收成分页
+
+// 营业中／休息中（以台北时间计算）。格式：星期（0=日）: [开门, 打烊]，null 为公休
+const HOURS = { 0: ['10:00', '21:30'], 1: null, 2: ['11:30', '21:00'], 3: ['11:30', '21:00'], 4: ['11:30', '21:00'], 5: ['11:30', '21:00'], 6: ['10:00', '21:30'] };
+const DAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+const toMin = s => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
+const day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes(), today = HOURS[day];
+const status = document.getElementById('status');
+let text;
+if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) {
+  status.classList.add('is-open');
+  text = `<b>营业中</b>，今天 ${today[1]} 打烊`;
+} else {
+  let d = 0;
+  if (today && mins < toMin(today[0])) d = 0;
+  else do { d++; } while (!HOURS[(day + d) % 7]);
+  const nd = (day + d) % 7, when = d === 0 ? '今天' : d === 1 ? '明天' : DAYS[nd];
+  text = `<b>休息中</b>，${when} ${HOURS[nd][0]} 开门`;
+}
+status.querySelector('span').innerHTML = text;
+const row = document.querySelector(`.hours tr[data-day="${day}"]`); if (row) row.classList.add('today');
+
+// 订位日期不能选过去
+const pad = n => String(n).padStart(2, '0');
+document.getElementById('f-date').min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+<p class="preview-note">本页为模板示意：店名、人物、评价、数据与照片均为虚构，可换成店家自己的资料与照片（模板文件不含照片）。</p>
+</body>
+</html>

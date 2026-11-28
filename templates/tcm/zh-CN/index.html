@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  给买家的提醒：医疗广告法规
+  台湾《医疗法》第 84–87 条对医疗广告有严格限制，中医诊所同样适用。修改文案时请避免：
+  「根治」「保证」「有效」「改善」「第一」「最好」等夸大或宣称疗效的字眼，
+  也不要放病患见证、治疗前后对比或优惠折扣。「常见求诊原因」只列出求诊原因，不要写成疗效。
+  内容以客观、事实描述为主，上线前建议请卫生局或熟悉法规的人员确认。
+-->
+<!-- 范例内容：上线前请换成真实数据（名称、电话、地址、门诊时间） -->
+<title>本草堂中医诊所｜台北大同区 针灸、中药、伤科</title>
+<meta name="description" content="本草堂中医诊所位于台北市大同区，提供针灸、中药、伤科推拿、拔罐与艾灸。看诊时先问诊、把脉，说明调理方向与费用后再开始。可 LINE 或电话预约初诊。">
+<meta property="og:title" content="本草堂中医诊所｜台北大同区 针灸、中药、伤科">
+<meta property="og:description" content="先把脉、听你说，再谈怎么调理。查找看诊流程、门诊时间、医师与交通信息。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7A2E24">
+<!-- 多语版本（SEO）：上线后把 href 换成完整网址，例如 https://www.你的店.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Public+Sans:wght@400;500&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "本草堂中医诊所",
+  "telephone": "02-1234-5678",
+  "url": "https://example.com/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "民乐街 88 号 1 楼",
+    "addressLocality": "大同区",
+    "addressRegion": "台北市",
+    "postalCode": "103",
+    "addressCountry": "TW"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "12:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday","Friday"], "opens": "14:30", "closes": "17:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Friday"], "opens": "18:00", "closes": "21:00" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   主题设置：改这里就能换整站配色与字体
+   ============================================================ */
+:root {
+  --brand: #7A2E24;          /* 品牌主色：深丹砂（按钮、编号、重点文本） */
+  --brand-ink: #FAF9F6;      /* 在品牌色上的文本颜色 */
+  --brand-deep: #5E2119;     /* 品牌深色（按钮 hover） */
+  --bg: #F2F1ED;             /* 页面背景：灰白纸 */
+  --surface: #FAF9F6;        /* 表面颜色：交错区块、表格、菜单 */
+  --text: #1F1D1B;           /* 主要文本：墨色 */
+  --muted: #5C5650;          /* 次要文本（在页面背景与表面色上都达 AA） */
+  --line: #DAD6CE;           /* 1px 细线与边框 */
+  --moss: #8A9379;           /* 艾草灰：只用在占位图 */
+  --wood: #8A6B4F;           /* 占位图用：木头（百子柜、桌面、地板） */
+  --brass: #B39A62;          /* 占位图用：黄铜（抽屉拉环、秤） */
+  --shadow: 0 16px 40px -24px color-mix(in srgb, var(--text) 30%, transparent); /* 全站唯一的淡阴影（下拉列表用） */
+  --radius: 4px;             /* 大组件圆角（表格外框、看板、菜单） */
+  --radius-sm: 3px;          /* 小组件圆角（按钮、标签） */
+  --font-heading: "Libre Caslon Text", "Noto Serif SC", "Songti SC", serif; /* 标题字体（拉丁字 Libre Caslon Text，中文 Noto Serif SC） */
+  --font-body: "Public Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; /* 内文字体 */
+  --fw-heading: 500;         /* 标题字重 */
+  --fs-sm: .875rem;          /* 字级：小字（标签、注解） */
+  --fs-body: 1rem;           /* 字级：内文 */
+  --fs-lg: 1.25rem;          /* 字级：小标题 */
+  --fs-h3: clamp(1.25rem, 1.7vw, 1.4375rem); /* 字级：h3 */
+  --fs-h2: clamp(1.75rem, 3vw, 2.375rem);    /* 字级：h2 */
+  --fs-h1: clamp(2.125rem, 4vw, 3.375rem);  /* 字级：首屏大标 */
+  --header-h: 72px;          /* 页眉高度 */
+  --section-y: clamp(2.75rem, 11vw, 9rem);    /* 区块上下留白 */
+  --max: 1200px;             /* 内容最大宽度 */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: calc(var(--header-h) + 16px); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.8 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--fw-heading); line-height: 1.3; letter-spacing: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
+p, li, dd, figcaption { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: var(--radius-sm); }
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+section { padding-block: var(--section-y); }
+.tint { background: var(--surface); border-block: 1px solid var(--line); }
+h2 { font-size: var(--fs-h2); }
+.lead { color: var(--muted); max-width: 34em; }
+.note { margin-top: 1.5rem; font-size: var(--fs-sm); color: var(--muted); max-width: 44em; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* 跳到主要内容（键盘用户按 Tab 时出现） */
+.skip { position: fixed; left: 1rem; top: .75rem; z-index: 100; padding: .6rem 1rem; border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.skip:hover { background: var(--brand-deep); }
+.skip:active { opacity: .85; }
+main:focus { outline: none; }
+
+/* ---------- 按钮：实心只用在主要动作，次要用细框 ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.5rem; border-radius: var(--radius-sm); font-weight: 500; line-height: 1.3; border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; font-variant-numeric: tabular-nums; text-align: center; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: var(--brand-deep); }
+.btn:active { transform: translateY(1px); }
+a:not(.btn):active { opacity: .7; }
+.btn-ghost { border-color: color-mix(in srgb, var(--brand) 65%, transparent); color: var(--brand); background: transparent; }
+.btn-ghost:hover { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 6%, transparent); }
+.text-link { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- 页眉 ---------- */
+html:not(.js) .site-header { background: var(--bg); border-bottom-color: var(--line); }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
+.site-header.scrolled { background: var(--bg); border-bottom-color: var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1rem; }
+.logo { display: flex; align-items: baseline; gap: .6rem; font: var(--fw-heading) 1.3125rem/1 var(--font-heading); font-synthesis: none; }
+.logo small { font: 400 .875rem/1 var(--font-heading); color: var(--muted); }
+.nav-links { display: flex; align-items: center; gap: 1.6rem; font-size: .9375rem; }
+.nav-links a:not(.btn) { color: var(--muted); transition: color .2s; }
+.nav-links a:not(.btn):hover { color: var(--brand); }
+.nav-links .btn { min-height: 40px; padding: .5rem 1.1rem; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .2s; }
+.menu-btn:hover { border-color: var(--brand); }
+.menu-btn:active { transform: translateY(1px); }
+.menu-btn span { display: block; width: 18px; height: 1.5px; margin: 4px auto; background: currentColor; transition: transform .3s, opacity .3s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+@media (max-width: 760px) {
+  .js .menu-btn { display: block; }
+  .js .nav-links { position: absolute; top: var(--header-h); left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .js .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+  .js .nav-links a:not(.btn) { padding: .75rem 1rem; border-radius: var(--radius-sm); }
+  .js .nav-links .btn { margin-top: .5rem; min-height: 48px; }
+  /* 没有 JS 时：菜单直接展开成可换行的链接列 */
+  html:not(.js) .site-header { position: sticky; top: 0; }
+  html:not(.js) .nav { height: auto; flex-wrap: wrap; padding-block: .75rem; }
+  html:not(.js) { scroll-padding-top: 13rem; }
+  html:not(.js) .nav-links { flex-wrap: wrap; gap: .25rem 1rem; flex-basis: 100%; }
+  html:not(.js) .nav-links a:not(.btn) { padding-block: .5rem; }
+  html:not(.js) .hero { padding-top: 0; }
+}
+@media (max-width: 420px) { .logo small { display: none; } }
+
+/* ---------- 艺术占位图 ----------
+   每个图片位置有自己的 class，换照片只要改那一个 class，并删掉它的 ::before／::after。
+   改用 img 标签时加上 width／height；首屏图加 fetchpriority="high"，其他加 loading="lazy"。 */
+.img { position: relative; overflow: hidden; background-color: var(--p-dish); --p-face: color-mix(in srgb, var(--wood) 74%, var(--text)); --p-gap: color-mix(in srgb, var(--text) 78%, var(--wood)); --p-brd: color-mix(in srgb, var(--brass) 62%, var(--text)); --p-brl: color-mix(in srgb, var(--brass) 62%, var(--surface)); --p-dish: color-mix(in srgb, var(--surface) 90%, var(--moss)); --p-goji: color-mix(in srgb, var(--brand) 74%, var(--brass)); --p-straw: color-mix(in srgb, var(--brass) 46%, var(--surface)); --p-wd: color-mix(in srgb, var(--wood) 78%, var(--text)); --p-sh: color-mix(in srgb, var(--text) 18%, transparent); --p-skin: color-mix(in srgb, var(--wood) 50%, var(--surface)); }
+
+/* 换成照片：.img-hero { background: url(images/cabinet.jpg) center/cover; }
+   建议比例 4:5 直式：百子柜（中药柜抽屉墙）占满画面，前景放铜秤与几味药材 */
+.img-hero {
+  background:
+    /* 抽屉之间的缝 */
+    linear-gradient(90deg, var(--p-gap) 0 2.5%, transparent 0 97.5%, var(--p-gap) 0) 0 0 / calc(100% / 6) 12.5%,
+    linear-gradient(var(--p-gap) 0 3%, transparent 0 97%, var(--p-gap) 0) 0 0 / calc(100% / 6) 12.5%,
+    /* 黄铜拉环 */
+    radial-gradient(6.5% 7% at 50% 69%, var(--brass) 70%, transparent) 0 0 / calc(100% / 6) 12.5%,
+    /* 抽屉上的药名纸签 */
+    linear-gradient(90deg, var(--p-face) 29%, transparent 0 71%, var(--p-face) 0) 0 0 / calc(100% / 6) 12.5%,
+    linear-gradient(transparent 19%, color-mix(in srgb, var(--surface) 72%, var(--wood)) 0 41%, transparent 0) 0 0 / calc(100% / 6) 12.5%,
+    /* 木头底色 */
+    var(--p-face);
+}
+/* 前景：台面上的铜秤、两碟药材与几片散落的药材 */
+.img-hero::before { content: ""; position: absolute; inset: 60% 0 0;
+  background:
+    /* 铜秤：秤杆、两个秤盘、底座 */
+    linear-gradient(var(--p-brd) 0 0) 26.4% 14% / 0.8% 50% no-repeat,
+    linear-gradient(var(--brass) 0 0) 17.1% 6.1% / 30% 2.2% no-repeat,
+    linear-gradient(var(--p-gap) 0 0) 13.4% 10.3% / 0.3% 22% no-repeat,
+    linear-gradient(var(--p-gap) 0 0) 40.5% 10.3% / 0.3% 22% no-repeat,
+    radial-gradient(3.4% 3.4% at 13.5% 28.5%, var(--moss) 94%, transparent),
+    radial-gradient(5.5% 3.5% at 13.5% 31.5%, var(--p-brl) 94%, transparent),
+    radial-gradient(6.6% 5.5% at 13.5% 34%, var(--brass) 94%, transparent),
+    radial-gradient(5.5% 3.5% at 40.5% 31.5%, var(--p-brl) 94%, transparent),
+    radial-gradient(6.6% 5.5% at 40.5% 34%, var(--brass) 94%, transparent),
+    linear-gradient(var(--p-brd) 0 0) 23.8% 57.9% / 10.6% 5% no-repeat,
+    /* 两碟药材与散落的几片 */
+    radial-gradient(8.6% 7.8% at 68% 63.5%, var(--p-goji) 94%, transparent),
+    radial-gradient(11.8% 12% at 68% 66%, var(--p-dish) 94%, transparent),
+    radial-gradient(14% 12% at 69.5% 71%, var(--p-sh) 30%, transparent),
+    radial-gradient(6.6% 7% at 88.5% 80%, color-mix(in srgb, var(--moss) 80%, var(--text)) 94%, transparent),
+    radial-gradient(9.2% 10.5% at 88.5% 82%, var(--p-dish) 94%, transparent),
+    radial-gradient(11% 10% at 89.5% 86%, var(--p-sh) 30%, transparent),
+    /* 台面 */
+    linear-gradient(color-mix(in srgb, var(--text) 26%, transparent), transparent) 0 47% / 100% 9% no-repeat,
+    linear-gradient(transparent 42%, color-mix(in srgb, var(--wood) 34%, var(--surface)) 0);
+}
+/* 侧光：左亮右暗 */
+.img-hero::after { content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--surface) 26%, transparent), transparent 42%, color-mix(in srgb, var(--text) 34%, transparent)),
+    linear-gradient(var(--p-sh), transparent 22%); }
+
+/* 换成照片：.img-doc1 { background: url(images/doctor-1.jpg) center/cover; }（.img-doc2 同理）
+   建议比例 4:5 半身照，人物置中、头顶留一点空间 */
+.img-doc { aspect-ratio: 4 / 5; --hair: color-mix(in srgb, var(--text) 80%, var(--wood)); --bob: linear-gradient(transparent 0 0); }
+/* 头部：发型、脸颊与颈部的色块剪影（微侧身，不画五官） */
+.img-doc::before { content: ""; position: absolute; left: 31%; top: 19%; width: 38%; height: 42%;
+  background:
+    radial-gradient(44% 33% at 46% 35%, var(--hair) 98%, transparent),
+    var(--bob),
+    radial-gradient(29% 30% at 62% 46%, var(--p-skin) 98%, transparent),
+    linear-gradient(color-mix(in srgb, var(--wood) 62%, var(--surface)) 0 0) 58% 100% / 27% 40% no-repeat; }
+/* 白袍：肩线与衣领 */
+.img-doc::after { content: ""; position: absolute; inset: 57% 0 0; clip-path: polygon(31% 0, 66% 0, 93% 13%, 100% 100%, 0 100%, 7% 17%);
+  background: linear-gradient(var(--line) 0 0) 46% 0 / 34% 9% no-repeat, linear-gradient(100deg, var(--surface) 55%, var(--p-dish)); }
+.img-doc1 { --hair: color-mix(in srgb, var(--text) 62%, var(--wood)); --bob: radial-gradient(14% 13% at 23% 61%, var(--hair) 98%, transparent);
+  background: linear-gradient(color-mix(in srgb, var(--wood) 14%, var(--bg)), color-mix(in srgb, var(--wood) 34%, var(--bg))); }
+.img-doc2 { background: linear-gradient(color-mix(in srgb, var(--moss) 16%, var(--bg)), color-mix(in srgb, var(--wood) 30%, var(--bg))); }
+
+/* 换成照片：.img-herbs { background: url(images/herbs.jpg) center/cover; }
+   建议比例 3:2 横式：俯拍几碟药材，放在浅色纸面上 */
+.img-herbs { aspect-ratio: 3 / 2;
+  background:
+    /* 第一碟：枸杞 */
+    radial-gradient(14.4% 21.6% at 27% 44%, var(--p-goji) 97%, transparent),
+    radial-gradient(18% 27% at 27% 44%, var(--p-dish) 97%, transparent),
+    radial-gradient(19.8% 29.7% at 28.2% 46.5%, var(--p-sh) 55%, transparent),
+    /* 第二碟：黄耆 */
+    radial-gradient(13.3% 20% at 60% 64%, var(--p-straw) 97%, transparent),
+    radial-gradient(16.7% 25% at 60% 64%, var(--p-dish) 97%, transparent),
+    radial-gradient(18.3% 27.5% at 61.2% 66.5%, var(--p-sh) 55%, transparent),
+    /* 第三碟：陈皮 */
+    radial-gradient(9.6% 14.4% at 81% 30%, color-mix(in srgb, var(--brass) 58%, var(--brand)) 97%, transparent),
+    radial-gradient(12% 18% at 81% 30%, var(--p-dish) 97%, transparent),
+    radial-gradient(13.2% 19.8% at 82.2% 32.5%, var(--p-sh) 55%, transparent),
+    /* 灰白纸面 */
+    linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--line) 60%, var(--surface)));
+}
+/* 碟子里药材的纹理 */
+.img-herbs::before, .img-herbs::after { content: ""; position: absolute; aspect-ratio: 1; border-radius: 50%; }
+.img-herbs::before { left: 12.6%; top: 22.4%; width: 28.8%;
+  background:
+    radial-gradient(ellipse at 30% 30%, color-mix(in srgb, var(--surface) 30%, transparent) 14%, transparent 18%) 0 0 / 9% 7%,
+    radial-gradient(ellipse at 62% 58%, var(--p-sh) 24%, transparent 30%) 3% 5% / 11% 8%; }
+.img-herbs::after { left: 46.67%; top: 44%; width: 26.67%;
+  background: repeating-linear-gradient(34deg, color-mix(in srgb, var(--wood) 30%, transparent) 0 2px, transparent 0 9px); }
+
+/* 换成照片：.img-room { background: url(images/room.jpg) center/cover; }
+   建议比例 3:2 横式：诊疗室、铺上白布的诊疗床、小茶几，不拍人 */
+.img-room { aspect-ratio: 3 / 2;
+  background:
+    /* 台面 */
+    linear-gradient(var(--wood) 0 0) 12.9% 71.1% / 15% 1.6% no-repeat,
+    linear-gradient(var(--p-wd) 0 0) 12.3% 86.3% / 0.8% 17% no-repeat,
+    linear-gradient(var(--p-wd) 0 0) 24.2% 86.3% / 0.8% 17% no-repeat,
+    /* 诊疗床：枕头、折好的毯子、白布、床脚 */
+    radial-gradient(6% 3.4% at 40% 46.8%, var(--surface) 94%, transparent),
+    linear-gradient(var(--moss) 0 0) 86.4% 46.9% / 12% 3.6% no-repeat,
+    linear-gradient(var(--surface) 0 0) 80% 52.7% / 60% 8% no-repeat,
+    linear-gradient(var(--p-dish) 0 0) 80% 64.2% / 60% 12% no-repeat,
+    linear-gradient(var(--p-wd) 0 0) 35% 80.6% / 1.3% 15% no-repeat,
+    linear-gradient(var(--p-wd) 0 0) 89.7% 80.6% / 1.3% 15% no-repeat,
+    radial-gradient(36% 3.4% at 63% 84.5%, var(--p-sh) 0%, transparent),
+    /* 墙上的挂图 */
+    linear-gradient(var(--surface) 0 0) 67.4% 13.3% / 14% 25% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--wood) 60%, var(--surface)) 0 0) 67.6% 12.5% / 15% 26.6% no-repeat,
+    /* 从窗户落到地上的光 */
+    linear-gradient(108deg, transparent 16%, color-mix(in srgb, var(--surface) 55%, transparent) 26% 44%, transparent 56%) 0 100% / 100% 34% no-repeat,
+    /* 墙面与地板 */
+    linear-gradient(color-mix(in srgb, var(--bg) 88%, var(--wood)) 66%, color-mix(in srgb, var(--wood) 40%, var(--surface)) 0);
+}
+/* 窗户与纱帘 */
+.img-room::before { content: ""; position: absolute; left: 6%; top: 8%; width: 21%; height: 50%; border: clamp(3px, .5vw, 6px) solid var(--surface);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface) 55%, transparent) 0 6%, transparent 6% 12%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, var(--brass)), color-mix(in srgb, var(--moss) 34%, var(--surface))); }
+
+/* 换成地图：建议把整个 .img-map 的 div 换成 Google 地图的 iframe（Google 地图 →「分享」→「嵌入地图」），
+   iframe 加上 style="width:100%;aspect-ratio:3/2;border:0"、loading="lazy" 与 title；或 .img-map { background: url(images/map.jpg) center/cover; }
+   建议比例 3:2（手机显示为 16:9） */
+.img-map { aspect-ratio: 3 / 2;
+  background:
+    /* 街道 */
+    linear-gradient(var(--surface) 0 0) 0% 21.9% / 100% 4% no-repeat,
+    linear-gradient(var(--surface) 0 0) 0% 55% / 100% 5.5% no-repeat,
+    linear-gradient(var(--surface) 0 0) 0% 85% / 100% 3.5% no-repeat,
+    linear-gradient(var(--surface) 0 0) 16.4% 0% / 2.5% 100% no-repeat,
+    linear-gradient(var(--surface) 0 0) 44.6% 0% / 3.5% 100% no-repeat,
+    linear-gradient(var(--surface) 0 0) 72.8% 0% / 2.5% 100% no-repeat,
+    linear-gradient(var(--surface) 0 0) 91.8% 0% / 2% 100% no-repeat,
+    /* 公园 */
+    linear-gradient(color-mix(in srgb, var(--moss) 45%, var(--surface)) 0 0) 88% 76.2% / 16.5% 24.5% no-repeat,
+    /* 街廓底色 */
+    color-mix(in srgb, var(--line) 75%, var(--surface));
+}
+/* 诊所位置的标记 */
+.img-map::after { content: ""; position: absolute; left: 41.5%; top: 36%; width: 6.5%; aspect-ratio: 1; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: radial-gradient(var(--surface) 26%, var(--brand) 28%); }
+
+/* ---------- 主视觉 Hero：左边标题、右边百子柜大图贴齐画面右缘 ---------- */
+.hero { padding: var(--header-h) 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44vw); align-items: center; }
+.hero-text { padding: 3rem clamp(2rem, 5vw, 5rem) 3rem max(1.25rem, calc((100vw - var(--max)) / 2)); }
+.hero h1 { font-size: var(--fs-h1); line-height: 1.3; }
+.hero-sub { color: var(--muted); margin-top: 1.5rem; max-width: 23.2em; font-size: 1.0625rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+.img-hero { width: 100%; aspect-ratio: 4 / 5; max-height: calc(100vh - var(--header-h)); min-height: 520px; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-text { padding: 2rem 1.25rem 2.5rem; }
+  .hero-sub { margin-top: 1rem; font-size: 1rem; }
+  .hero-cta { margin-top: 1.75rem; }
+  .img-hero { min-height: 0; max-height: none; aspect-ratio: 5 / 4; }
+}
+@media (max-width: 560px) { .hero-cta { display: grid; grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 看诊流程：四个步骤（真的有先后顺序才编号） ---------- */
+.flow-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.flow-grid .img-room { order: -1; }
+.flow-grid h2 + p { margin-top: 1rem; }
+.steps { margin-top: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+.step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.step-no { grid-row: span 2; font: 400 2rem/1.2 var(--font-heading); color: var(--brand); font-variant-numeric: tabular-nums; }
+.step h3 { font-size: var(--fs-lg); }
+.step p { color: var(--muted); margin-top: .25rem; font-size: .9375rem; }
+@media (max-width: 860px) { .flow-grid { grid-template-columns: minmax(0, 1fr); } .flow-grid .img-room { order: 0; } }
+
+/* ---------- 诊疗项目：细线清单＋药材照片 ---------- */
+.svc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.svc-grid h2 + p { margin-top: 1rem; }
+.svc-list { margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--text); }
+.svc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1.5rem; align-items: baseline; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+.svc h3 { font-size: var(--fs-h3); }
+.svc p { grid-column: 1 / -1; color: var(--muted); max-width: 34em; font-size: .9375rem; }
+.svc-pay { font-size: var(--fs-sm); color: var(--brand); text-align: right; white-space: nowrap; }
+.svc-side figcaption { margin-top: 1rem; font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 860px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .svc { padding-block: 1rem; } .step { padding-block: .875rem; } .faq summary { min-height: 52px; } .svc-side figcaption { display: none; } }
+
+/* ---------- 常见求诊原因：两栏索引 ---------- */
+.why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.why-grid h2 + p { margin-top: 1rem; }
+.why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 4rem); border-top: 1px solid var(--line); }
+.why-list li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.why-list b { display: block; font: var(--fw-heading) var(--fs-lg)/1.4 var(--font-heading); font-synthesis: none; }
+.why-list span { display: block; color: var(--muted); font-size: .9375rem; }
+@media (max-width: 860px) { .why-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 医师：4:5 直角相框 ---------- */
+.doc-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.doc-grid h2 + p { margin-top: 1rem; }
+.doc-body { padding-top: 1.5rem; }
+.doc h3 { font-size: var(--fs-h3); }
+.doc-role { font-size: var(--fs-sm); color: var(--muted); }
+.doc dl { margin-top: 1rem; font-size: .9375rem; }
+.doc dl > div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--line); }
+.doc dt { color: var(--muted); }
+.doc dd span { display: block; }
+@media (max-width: 960px) {
+  .doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doc-head { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); }
+  .doc { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .doc-body { display: contents; }
+  .doc .img { grid-row: span 2; }
+  .doc h3 { align-self: end; }
+  .doc dl { grid-column: 1 / -1; }
+  .doc dl > div { padding-block: .5rem; }
+}
+
+/* ---------- 门诊时间：门诊表＋今日门诊 ---------- */
+.sched-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.today-is { font: var(--fw-heading) var(--fs-lg)/1.4 var(--font-heading); color: var(--brand); font-synthesis: none; }
+.sched-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.schedule { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.schedule th, .schedule td { padding: 1.1rem .5rem; border-bottom: 1px solid var(--line); }
+.schedule thead th { font: 500 .9375rem var(--font-body); color: var(--muted); }
+.schedule tbody th { text-align: left; padding-left: 1.25rem; white-space: nowrap; font-weight: 500; }
+.schedule tbody th small { display: block; font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.schedule tr > :first-child { position: sticky; left: 0; background: var(--surface); }
+.schedule tbody tr:last-child > * { border-bottom: 0; }
+.schedule .off { color: var(--muted); font-size: .9375rem; }
+.schedule .today { background: color-mix(in srgb, var(--brand) 7%, var(--surface)); font-weight: 500; }
+.schedule thead .today { background: var(--brand); color: var(--brand-ink); }
+.schedule thead .today::after { content: "今天"; display: block; font-size: .8125rem; font-weight: 400; }
+.table-note { margin-top: 1.25rem; font-size: var(--fs-sm); color: var(--muted); }
+.scroll-hint { display: none; font-size: var(--fs-sm); color: var(--muted); margin-bottom: .5rem; }
+/* 今日门诊看板 */
+.today-card { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--brand); border-radius: var(--radius); padding: 1.5rem 1.5rem 1rem; }
+.today-card h3 { font-size: var(--fs-lg); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.today-card h3 small { font: 400 var(--fs-sm) var(--font-body); color: var(--muted); }
+.today-card li { display: grid; grid-template-columns: 3.5em minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding-block: .85rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.today-card li + li { border-top: 1px solid var(--line); }
+.today-card li b { font-weight: 500; }
+.today-card li span { color: var(--muted); line-height: 1.5; font-size: var(--fs-sm); }
+.today-card .tag { font-style: normal; white-space: nowrap; font-size: .8125rem; padding: .15rem .55rem; border-radius: var(--radius-sm); border: 1px solid var(--line); color: var(--muted); }
+.today-card li.now .tag { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.today-card li.off b { color: var(--muted); font-weight: 400; }
+/* 手机版：依星期分组的清单（由 JS 从同一张表产生；没有 JS 时维持表格） */
+.sched-list { display: none; border-top: 1px solid var(--line); }
+.sched-list details { border-bottom: 1px solid var(--line); }
+.sched-list summary { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .5rem .25rem; cursor: pointer; list-style: none; font-weight: 500; }
+.sched-list summary::-webkit-details-marker, .faq summary::-webkit-details-marker { display: none; }
+.sched-list summary::after, .faq summary::after { content: ""; flex: none; width: .45em; height: .45em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.sched-list details[open] summary::after, .faq details[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.sched-list summary:hover, .faq summary:hover { color: var(--brand); }
+.sched-list summary:active, .faq summary:active { opacity: .7; }
+.sched-list summary em { font-style: normal; font-size: .8125rem; font-weight: 400; padding: .1rem .5rem; border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); }
+.sched-list summary small { margin-inline-start: auto; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; text-align: end; }
+.sched-list ul { padding: 0 .25rem 1rem; }
+.sched-list li { display: grid; grid-template-columns: 3.5em minmax(0, 1fr) auto; gap: .75rem; padding-block: .35rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.sched-list li span { color: var(--muted); }
+@media (max-width: 960px) { .sched-grid { grid-template-columns: minmax(0, 1fr); } .today-card { order: -1; } }
+@media (max-width: 760px) {
+  html:not(.js) .scroll-hint { display: block; }
+  .js .table-scroll { display: none; }
+  .js .sched-list { display: block; }
+}
+
+/* ---------- 初诊须知＋常见问题 ---------- */
+.first-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+.first-text { margin-top: clamp(1.5rem, 3vw, 2.5rem); max-width: 30em; }
+.first-text p + p { margin-top: 1rem; }
+.faq { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--text); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: .75rem .25rem .75rem 0; cursor: pointer; list-style: none; font-weight: 500; }
+.faq p { color: var(--muted); padding: 0 0 1.25rem; max-width: 36em; }
+@media (max-width: 860px) { .first-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 交通与预约（大字地址开场） ---------- */
+.access-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.access-addr { font: var(--fw-heading) var(--fs-h2)/1.35 var(--font-heading); font-synthesis: none; text-wrap: balance; word-break: keep-all; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.access-info > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.access-info > div:last-child { border-bottom: 1px solid var(--line); }
+.access-info h3 { font: 500 var(--fs-body)/1.8 var(--font-body); color: var(--brand); }
+.access-info p, .access-cta p { color: var(--muted); }
+.access-cta { margin-top: 2rem; }
+.access-cta .row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+@media (max-width: 860px) { .access-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .access-cta .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .access-cta .btn { padding-inline: .5rem; } .img-map { aspect-ratio: 2; } }
+/* 手机：底部固定列已有实心预约按钮，这里改成细框 */
+@media (max-width: 760px) { .access-cta .btn-primary { background: transparent; color: var(--brand); border-color: color-mix(in srgb, var(--brand) 65%, transparent); } .access-cta .btn-primary:hover { background: color-mix(in srgb, var(--brand) 6%, transparent); } }
+
+/* ---------- 页脚 ---------- */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 4rem 2rem; font-size: .9375rem; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, .8fr); gap: 2.5rem; }
+.site-footer .logo { color: var(--text); margin-bottom: 1rem; }
+.site-footer h2 { color: var(--text); font: 500 var(--fs-body)/1.8 var(--font-body); margin-bottom: .6rem; }
+.site-footer a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.social { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .2rem; }
+.social a { text-decoration: underline; text-underline-offset: 3px; }
+.social a, .site-footer p a { display: inline-flex; align-items: center; min-height: 32px; }
+.social a { min-height: 44px; }
+.foot-bottom { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: var(--fs-sm); }
+.foot-hours-short { display: none; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .foot-links, .foot-hours { display: none; } .foot-hours-short { display: block; } .site-footer { padding-block: 2.5rem 1.5rem; } .foot-bottom { margin-top: 1.5rem; } }
+
+/* ---------- 手机底部固定按钮 ---------- */
+.mobile-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .6rem; position: fixed; inset: auto 0 0; z-index: 60; padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .mobile-bar .btn { padding: .6rem .75rem; }
+  /* 首屏按钮还在画面上时先收起底部固定列；没有 JS 时照常显示 */
+  .js .mobile-bar { transform: translateY(110%); transition: transform .3s ease; }
+  .js .mobile-bar.show { transform: none; }
+  body { padding-bottom: 76px; }
+  html { scroll-padding-bottom: 88px; }
+}
+
+/* ---------- 这个语言版本专用的排版微调 ---------- */
+.why-grid h2 { word-break: keep-all; }
+@media (max-width: 560px) { .why-list li { padding-block: .7rem; } .why-list b { font-size: 1.0625rem; } .why-list span { font-size: var(--fs-sm); line-height: 1.6; } }
+
+/* ---------- 首屏进场（全页只有这一个动画） ---------- */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==================== 语言切换（lang-switch） ==================== */
+.nav > .logo { margin-inline-end: auto; flex-shrink: 0; white-space: nowrap; padding-block: .75rem; }
+.lang-switch { position: relative; display: flex; align-items: center; flex: none; margin-inline-end: .5rem; padding-inline-end: .6rem; border-inline-end: 1px solid var(--line); font: 400 .8125rem/1 var(--font-body); letter-spacing: normal; }
+.lang-switch a { border-radius: var(--radius-sm); color: var(--muted); text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 1.5px; transition: color .2s, background-color .2s; }
+.lang-switch a:hover { color: var(--text); background: color-mix(in srgb, var(--brand) 8%, transparent); }
+.lang-switch a:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 500; text-decoration-line: underline; text-decoration-color: var(--brand); }
+@media (max-width: 760px) {
+  .nav > .lang-switch { margin-inline: 0; padding-inline-end: 0; border: 0; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nav > .nav-links { gap: .9rem; font-size: .875rem; }
+  .nav > .nav-links .btn { padding-inline: .9rem; }
+  .nav > .lang-switch { margin-inline-end: 0; padding-inline-end: .3rem; }
+  .logo small { display: none; }
+}
+@media (min-width: 761px) and (max-width: 900px) { .nav > .nav-links { gap: .6rem; font-size: .8125rem; } }
+@media (max-width: 400px) { .nav { gap: .5rem; } }
+/* 页脚语言链接 */
+.foot-lang { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .75rem; font-size: var(--fs-sm); }
+.foot-lang a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: .3rem; color: inherit; text-decoration: none; text-underline-offset: 5px; border-radius: var(--radius-sm); }
+.foot-lang a:hover { text-decoration: underline; }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.foot-lang a[aria-current="page"] { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--brand); }
+
+/* ==================== 语言菜单（页眉下拉） ====================
+   页眉显示目前语言，点开可以选其他语言。用 details 制作，没有 JS 也能用 */
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: var(--radius-sm); color: inherit; font-weight: 500; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+/* 桌机：语言菜单在导览列左侧，下拉往右展开，不盖住首屏标题 */
+@media (min-width: 861px) { .site-header .lang-list { inset-inline-start: 0; inset-inline-end: auto; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../_preview/photos.css">
+<link rel="stylesheet" href="../_preview/preview-note.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<!-- ==================== 区块：页眉导览 ==================== -->
+<!-- 范例内容：上线前请换成真实数据（店名为虚构） -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="本草堂中医诊所 回到顶端">本草堂中医 <small lang="en" translate="no">Bencao</small></a>
+    <!-- lang-switch：语言切换。要添加语言时，在这里加一个链接，并添加对应的文件夹 -->
+    <nav class="lang-switch" aria-label="Language 语言">
+      <details class="lang-menu">
+        <summary lang="zh-Hans">简</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="主菜单">
+      <a href="#flow">看诊流程</a>
+      <a href="#services">诊疗项目</a>
+      <a href="#doctors">医师</a>
+      <a href="#hours">门诊时间</a>
+      <a href="#first">初诊须知</a>
+      <a href="#access">交通</a>
+      <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-ghost" target="_blank" rel="noopener">预约初诊</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ==================== 区块：主视觉 Hero ==================== -->
+<!-- 范例内容：上线前请换成真实数据（标题、说明与电话皆为范例） -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-text reveal">
+      <h1>先把脉、听你说，<br>再谈怎么调理</h1>
+      <p class="hero-sub">本草堂中医诊所在台北大同区。针灸、中药与伤科，看诊时先说明方向与费用，你同意再开始。</p>
+      <div class="hero-cta">
+        <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-primary" target="_blank" rel="noopener">LINE 预约初诊</a>
+        <a href="tel:02-1234-5678" class="btn btn-ghost">拨打 02-1234-5678</a>
+      </div>
+    </div>
+    <div class="img img-hero" role="img" aria-label="百子柜示意图：整面中药柜抽屉，前方台面放着铜秤与几碟药材"></div>
+  </div>
+</section>
+
+<!-- ==================== 区块：看诊流程 ==================== -->
+<!-- 范例内容：上线前请换成真实数据（步骤与「40 到 60 分钟」为范例，请依实际看诊方式修改） -->
+<section id="flow">
+  <div class="wrap flow-grid">
+    <div>
+      <h2>看诊流程</h2>
+      <p class="lead">初诊全程大约 40 到 60 分钟。每一步都可以停下来问。</p>
+      <ol class="steps">
+        <li class="step"><span class="step-no" aria-hidden="true">1</span><h3>问诊</h3><p>先聊哪里不舒服、作息与目前在吃的药。</p></li>
+        <li class="step"><span class="step-no" aria-hidden="true">2</span><h3>把脉与望舌</h3><p>医师把脉、看舌头，必要时做触诊。</p></li>
+        <li class="step"><span class="step-no" aria-hidden="true">3</span><h3>说明调理方向</h3><p>说明状况、建议方式、大约次数与费用。</p></li>
+        <li class="step"><span class="step-no" aria-hidden="true">4</span><h3>开始治疗</h3><p>确认后才针灸、开立中药或伤科处置。</p></li>
+      </ol>
+    </div>
+    <div class="img img-room" role="img" aria-label="诊疗室示意图：铺上白布的诊疗床、小茶几与窗边的光"></div>
+  </div>
+</section>
+
+<!-- ==================== 区块：诊疗项目 ==================== -->
+<!-- 范例内容：上线前请换成真实数据（项目、健保特约与健保／自费标示皆为范例，请依实际情况修改） -->
+<section class="tint" id="services">
+  <div class="wrap svc-grid">
+    <div>
+      <h2>诊疗项目</h2>
+      <p class="lead">本院为健保特约。需要自费时，医师会先说明原因与费用，由你决定。</p>
+      <ul class="svc-list">
+        <li class="svc"><h3>针灸</h3><span class="svc-pay">健保</span><p>一次性针具，留针约 20 分钟，施针前先说明过程。</p></li>
+        <li class="svc"><h3>中药</h3><span class="svc-pay">健保／部分自费</span><p>科学中药（药粉）健保给付；水煎药为自费，可代煎分包。</p></li>
+        <li class="svc"><h3>伤科推拿</h3><span class="svc-pay">健保</span><p>由医师亲自进行，处置前先评估并说明。</p></li>
+        <li class="svc"><h3>拔罐与艾灸</h3><span class="svc-pay">自费</span><p>依医师评估搭配进行，罐印通常几天内消退。</p></li>
+      </ul>
+      <p class="note">＊ 给付范围依健保规定与个人状况而定，看诊时会再说明。</p>
+    </div>
+    <figure class="svc-side">
+      <div class="img img-herbs" role="img" aria-label="药材示意图：俯拍三碟药材，枸杞、黄耆与陈皮，放在灰白纸面上"></div>
+      <figcaption>药材由药师调剂，药袋上会标示品项与服用方式。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== 区块：常见求诊原因 ==================== -->
+<!-- 这一区只列出常见的求诊原因，请不要改写成疗效或保证（医疗法） -->
+<section id="reasons">
+  <div class="wrap why-grid">
+    <div>
+      <h2>许多人因为<wbr>这些原因来看诊</h2>
+      <p class="lead">不确定自己的状况适不适合看中医，可以先打电话或用 LINE 询问。</p>
+    </div>
+    <div>
+      <ul class="why-list">
+        <li><b>肩颈与腰背酸痛</b><span>久坐、姿势或劳动后的酸紧</span></li>
+        <li><b>睡眠困扰</b><span>不容易入睡、浅眠、早醒</span></li>
+        <li><b>过敏与鼻子不适</b><span>换季时的鼻塞、打喷嚏</span></li>
+        <li><b>肠胃不适</b><span>胀气、食欲与排便的变化</span></li>
+        <li><b>经期不适</b><span>周期与经期前后的不舒服</span></li>
+        <li><b>体质调理</b><span>容易疲倦、手脚冰冷</span></li>
+        <li><b>扭伤与拉伤</b><span>运动或日常活动后的不适</span></li>
+        <li><b>头痛与压力</b><span>长时间紧绷、压力大的时候</span></li>
+      </ul>
+      <p class="note">＊ 以上是常见的求诊原因，不代表治疗效果，实际状况由医师看诊后说明。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 区块：医师 ==================== -->
+<!-- 范例内容：上线前请换成真实数据（医师姓名、学经历、照片皆为虚构）。「看诊时段」请和下方门诊时间表保持一致 -->
+<section class="tint" id="doctors">
+  <div class="wrap doc-grid">
+    <div class="doc-head">
+      <h2>医师</h2>
+      <p class="lead">两位医师轮流看诊。想找同一位医师，可以对照下方门诊时间预约。</p>
+    </div>
+    <article class="doc">
+      <div class="img img-doc img-doc1" role="img" aria-label="沈淑华院长的照片位置"></div>
+      <div class="doc-body">
+        <h3>沈淑华 医师</h3>
+        <p class="doc-role">院长</p>
+        <dl>
+          <div><dt>专长</dt><dd>针灸、内科、妇科</dd></div>
+          <div><dt>学经历</dt><dd>中医学系毕业，执业 25 年</dd></div>
+          <div><dt>看诊时段</dt><dd><span>周一、二、四、六 早诊</span><span>周三、五 午诊</span><span>周一、五 晚诊</span></dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="doc">
+      <div class="img img-doc img-doc2" role="img" aria-label="方柏翰医师的照片位置"></div>
+      <div class="doc-body">
+        <h3>方柏翰 医师</h3>
+        <p class="doc-role">主治医师</p>
+        <dl>
+          <div><dt>专长</dt><dd>伤科推拿、针灸</dd></div>
+          <div><dt>学经历</dt><dd>中医学系毕业，曾任医院中医部医师</dd></div>
+          <div><dt>看诊时段</dt><dd><span>周三、五 早诊</span><span>周一、四 午诊</span><span>周二、三 晚诊</span></dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== 区块：门诊时间 ==================== -->
+<!-- 修改方式：直接改表格内的医师名字或「休诊」，「今日门诊」看板与手机版的星期清单会自动跟着变。
+     每列的 data-time="开始-结束"（24 小时制）用来判断「看诊中」，结束前 30 分钟显示「挂号已截止」；<small> 里的文本是画面上显示的时间，两者请一起改。 -->
+<!-- 范例内容：上线前请换成真实数据 -->
+<section id="hours">
+  <div class="wrap">
+    <div class="sched-head">
+      <h2>门诊时间</h2>
+      <p class="today-is" id="today-is" aria-live="polite">周一至周六看诊，周日休诊</p>
+    </div>
+    <div class="sched-grid">
+      <div>
+        <p class="scroll-hint">左右滑动可查看完整时间表</p>
+        <div class="table-scroll">
+          <table class="schedule" id="schedule-table">
+            <thead>
+              <tr><th scope="col">时段</th><th scope="col">周一</th><th scope="col">周二</th><th scope="col">周三</th><th scope="col">周四</th><th scope="col">周五</th><th scope="col">周六</th><th scope="col">周日</th></tr>
+            </thead>
+            <tbody>
+              <tr data-name="早诊" data-time="09:00-12:00"><th scope="row">早诊<small>09:00–12:00</small></th><td>沈淑华</td><td>沈淑华</td><td>方柏翰</td><td>沈淑华</td><td>方柏翰</td><td>沈淑华</td><td class="off">休诊</td></tr>
+              <tr data-name="午诊" data-time="14:30-17:30"><th scope="row">午诊<small>14:30–17:30</small></th><td>方柏翰</td><td class="off">休诊</td><td>沈淑华</td><td>方柏翰</td><td>沈淑华</td><td class="off">休诊</td><td class="off">休诊</td></tr>
+              <tr data-name="晚诊" data-time="18:00-21:00"><th scope="row">晚诊<small>18:00–21:00</small></th><td>沈淑华</td><td>方柏翰</td><td>方柏翰</td><td class="off">休诊</td><td>沈淑华</td><td class="off">休诊</td><td class="off">休诊</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">＊ 挂号至各时段结束前 30 分钟。国定假日与医师异动，以诊所公告为准。</p>
+      </div>
+      <!-- 今日门诊看板：由 JS 读取左边的门诊表自动产生，改表格即可 -->
+      <aside class="today-card" aria-live="polite">
+        <h3>今日门诊 <small id="today-label">请见门诊时间表</small></h3>
+        <ul id="today-list"><li><b>门诊</b><span>请参考门诊时间表</span></li></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 区块：初诊须知与常见问题 ==================== -->
+<section class="tint" id="first">
+  <div class="wrap first-grid">
+    <div>
+      <h2>初诊须知</h2>
+      <div class="first-text">
+        <p>请带健保卡，正在吃的药与近期检查报告也一起带来。初诊要填写基本信息，请提早 10 分钟到。</p>
+        <p>针灸前不要空腹，请穿宽松的衣物。看诊前先不刮舌苔，也避免吃会染色的食物，方便医师看舌。</p>
+      </div>
+    </div>
+    <div>
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details><summary>可以用健保吗？</summary><p>可以。针灸、伤科与科学中药依健保规定给付，需自付挂号费与部分负担。自费项目会先说明费用。</p></details>
+        <details><summary>针灸会不会痛？</summary><p>每个人的感受不同，常见的是酸、胀或麻的感觉。会怕的话请先告诉医师，可以减少针数，或改用其他方式。</p></details>
+        <details><summary>中药怎么吃？</summary><p>科学中药通常以温水服用，次数与时间依药袋标示。同时在吃西药或保健食品，请先告诉医师。</p></details>
+        <details><summary>怀孕可以看诊吗？</summary><p>请在挂号与看诊时先告知医师怀孕周数，由医师评估是否适合，以及需要调整的地方。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 区块：交通与预约 ==================== -->
+<!-- 范例内容：上线前请换成真实数据（地址为虚构） -->
+<section id="access">
+  <div class="wrap">
+    <h2 class="sr-only">交通与预约</h2>
+    <div class="access-grid">
+      <div>
+        <p class="access-addr">台北市大同区<wbr>民乐街 88 号 1 楼</p>
+        <div class="access-info">
+        <div><h3>捷运</h3><p>松山新店线「北门站」3 号出口，步行约 8 分钟。</p></div>
+        <div><h3>停车</h3><p>附近有收费停车场，步行约 3 分钟；机车可停门口指定区。</p></div>
+        <div><h3>无障碍</h3><p>一楼平面进出，门口有斜坡，轮椅可直接进入。</p></div>
+        </div>
+        <div class="access-cta">
+          <p>电话 02-1234-5678，看诊时段内有专人接听；也可以用 LINE 留言预约。</p>
+          <div class="row">
+            <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-primary" target="_blank" rel="noopener">LINE 预约初诊</a>
+            <a href="https://maps.google.com/?q=台北市大同区民乐街88号" class="btn btn-ghost" target="_blank" rel="noopener">打开 Google 地图</a>
+          </div>
+        </div>
+      </div>
+      <!-- 地图占位图：上线时换成 Google 地图的 iframe，做法见 CSS 里 .img-map 上方的注解 -->
+      <div class="img img-map" role="img" aria-label="地图示意图：街廓与诊所位置标记"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== 区块：页脚 ==================== -->
+<!-- 范例内容：上线前请换成真实数据（店名、地址、电话皆为虚构） -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">本草堂中医诊所</div>
+        <p>台北市大同区民乐街 88 号 1 楼<br>电话：<a href="tel:02-1234-5678">02-1234-5678</a></p>
+        <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener">LINE</a></div>
+      </div>
+      <div>
+        <h2>门诊时间</h2>
+        <p class="foot-hours-short">周一至周六看诊，周日休诊</p>
+        <p class="foot-hours">周一至周六 早诊 09:00–12:00<br>周一、三、四、五 午诊 14:30–17:30<br>周一、二、三、五 晚诊 18:00–21:00<br>周日休诊</p>
+      </div>
+      <div class="foot-links">
+        <h2>快速链接</h2>
+        <p><a href="#flow">看诊流程</a><br><a href="#services">诊疗项目</a><br><a href="#hours">门诊时间</a><br><a href="#access">交通</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="y">2026</span> <span>本草堂中医诊所</span></span>
+      <span>本网站内容仅供参考，实际诊疗请依医师评估</span>
+    </div>
+    <!-- 页脚语言链接：和页眉的 lang-switch 同一组 -->
+    <p class="foot-lang">
+      <a href="../en/" hreflang="en" lang="en">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简</a>
+      <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ==================== 区块：手机底部固定按钮 ==================== -->
+<div class="mobile-bar">
+  <a href="tel:02-1234-5678" class="btn btn-ghost">拨打电话</a>
+  <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-primary" target="_blank" rel="noopener">LINE 预约初诊</a>
+</div>
+
+<script>
+// 界面文字（换语言时只改这里）
+const T = { today: '今天', closed: '休诊', noSession: '本时段休诊', dayOff: '全日休诊', later: '尚未开始', open: '看诊中', cutoff: '挂号已截止', ended: '已结束', sep: '、',
+  menuOpen: '打开菜单', menuClose: '关闭菜单', who: n => `${n} 医师`, todayIs: d => `今天是${d}` };
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// 页眉卷动背景
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+// 汉堡菜单（点链接或按 Esc 会关闭）
+const menuBtn = document.querySelector('.menu-btn');
+const links = document.getElementById('nav-links');
+const setMenu = open => {
+  links.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
+};
+menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+// 诊所所在地的时区：「今天」与「看诊中」都依这个时区判断。请改成你诊所的时区（例如 'Asia/Taipei'、'America/New_York'）
+const TZ = 'Asia/Taipei';
+// 门诊表：标示今天栏位，产生「今日门诊」看板与手机版的星期清单（每分钟重算一次）
+const toMin = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const table = document.getElementById('schedule-table');
+const rows = [...table.tBodies[0].rows];
+const day = d => table.tHead.rows[0].cells[d].textContent.trim();
+const time = tr => tr.cells[0].querySelector('small').textContent;
+const isOff = (tr, d) => tr.cells[d].classList.contains('off');
+const fmt = o => new Intl.DateTimeFormat(document.documentElement.lang, { timeZone: TZ, ...o }).format(new Date());
+const list = document.createElement('div');
+list.className = 'sched-list';
+table.parentElement.after(list);
+let shown = 0, last = '';
+const render = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const col = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) + 1, nowMin = p.hour * 60 + +p.minute; // 周一 = 1 … 周日 = 7
+  const html = rows.map(tr => {
+    const off = isOff(tr, col), [s, e] = tr.dataset.time.split('-').map(toMin);
+    const tag = off ? T.closed : nowMin < s ? T.later : nowMin < e - 30 ? T.open : nowMin < e ? T.cutoff : T.ended;
+    const who = off ? T.noSession : T.who(tr.cells[col].textContent.trim());
+    return `<li class="${off ? 'off' : tag === T.open ? 'now' : ''}"><b>${tr.dataset.name}</b><span>${time(tr)}<br>${who}</span><em class="tag">${tag}</em></li>`;
+  }).join('');
+  if (html !== last) document.getElementById('today-list').innerHTML = last = html; // 内容有变才写入，避免屏幕阅读器每分钟重复朗读
+  if (col === shown) return; // 换日时才重画表格标示与星期清单
+  shown = col;
+  table.querySelectorAll('.today').forEach(c => c.classList.remove('today'));
+  table.querySelectorAll('tr').forEach(tr => tr.children[col] && tr.children[col].classList.add('today'));
+  document.getElementById('today-label').textContent = fmt({ month: 'numeric', day: 'numeric', weekday: 'short' });
+  document.getElementById('today-is').textContent = T.todayIs(day(col), fmt({ weekday: 'long' }));
+  const was = [...list.children].map(d => d.open); // 保留用户已展开的星期
+  list.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(d => {
+    const on = rows.filter(tr => !isOff(tr, d)).map(tr => tr.dataset.name);
+    const li = rows.map(tr => `<li${isOff(tr, d) ? ' class="off"' : ''}><b>${tr.dataset.name}</b><span>${time(tr)}</span><span>${isOff(tr, d) ? T.closed : T.who(tr.cells[d].textContent.trim())}</span></li>`);
+    return `<details${was[d - 1] ? ' open' : ''}><summary>${day(d)}${d === col ? `<em>${T.today}</em>` : ''}<small>${on.length ? on.join(T.sep) : T.dayOff}</small></summary><ul>${li.join('')}</ul></details>`;
+  }).join('');
+};
+render(); setInterval(render, 60000);
+
+// 首屏进场（只有这一处）＋底部固定列在首屏按钮离开画面后才出现
+const reveals = document.querySelectorAll('.reveal');
+const bar = document.querySelector('.mobile-bar');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }));
+  reveals.forEach(el => io.observe(el));
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting)).observe(document.querySelector('.hero-cta'));
+} else { reveals.forEach(el => el.classList.add('in')); bar.classList.add('show'); }
+</script>
+<script>
+/* 语言菜单：在菜单外点一下或按 Esc 时关闭 */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* 哪一边有空间就往哪一边展开 */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+<p class="preview-note">本页为模板示意：店名、人物、评价、数据与照片均为虚构，可换成店家自己的资料与照片（模板文件不含照片）。</p>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行業網站模板集</title>
+<meta name="description" content="三十款適合各行各業的一頁式網站模板：餐廳、手搖飲、美業、健身、瑜珈、診所、事務所、民宿、露營、房仲、婚禮、攝影、寵物、補習班、室內設計、烘焙、花店、汽車、清潔、個人品牌、軟體產品。純 HTML，附中英文版。">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --muted: #66645e;
+    --line: rgba(29, 29, 27, .12);
+    --brand: #2f5d50;
+    --brand-ink: #ffffff;
+    --radius: 18px;
+    --font: "Inter", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+    --pad: clamp(1rem, 5vw, 4rem);
+    --shadow: rgba(0, 0, 0, .35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141513; --surface: #1d1e1b; --text: #ecebe6; --muted: #a3a19a;
+      --line: rgba(236, 235, 230, .12); --brand: #7fc3ae; --brand-ink: #10231d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141513; --surface: #1d1e1b; --text: #ecebe6; --muted: #a3a19a;
+    --line: rgba(236, 235, 230, .12); --brand: #7fc3ae; --brand-ink: #10231d;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  body { background: var(--bg); color: var(--text); font: 400 1rem/1.7 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 6px; }
+
+  header { padding: clamp(3rem, 9vw, 7rem) var(--pad) clamp(2rem, 5vw, 3.5rem); max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: clamp(2rem, 5.4vw, 3.8rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 700; max-width: 16em; text-wrap: balance; }
+  .lead { color: var(--muted); max-width: 38em; margin-top: 1.1rem; font-size: clamp(1rem, 1.6vw, 1.12rem); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; list-style: none; }
+  .chips li { font-size: .85rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+
+  .lang { display: inline-block; margin-top: 1.4rem; font-size: .9rem; color: var(--brand); text-underline-offset: 3px; }
+  .lang:hover { color: var(--text); }
+  main { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad) 5rem; }
+  .grid { display: grid; gap: clamp(1rem, 2.5vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .35s, box-shadow .35s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px var(--shadow); }
+  .card:active { transform: translateY(-1px); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { filter: brightness(.94); }
+  @media (prefers-reduced-motion: reduce) { .card, .card:hover, .card:active { transition: none; transform: none; } }
+  .preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .preview iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+  .body h2 { font-size: 1.15rem; font-weight: 600; text-wrap: balance; }
+  .features > h2 { grid-column: 1 / -1; font-size: 1.3rem; font-weight: 600; }
+  .body p { color: var(--muted); font-size: .93rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .2rem; }
+  .tags span { font-size: .75rem; color: var(--muted); background: var(--bg); border-radius: 6px; padding: .15rem .5rem; }
+  .actions { margin-top: auto; padding-top: .8rem; display: flex; gap: .6rem; }
+  .btn { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; font-size: .9rem; font-weight: 500; padding: .55rem 1rem; border-radius: 10px; background: var(--brand); color: var(--brand-ink); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+  .features { margin-top: clamp(3rem, 7vw, 5rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .features div { border-top: 2px solid var(--brand); padding-top: .9rem; }
+  .features h3 { font-size: 1rem; font-weight: 600; }
+  .features p { color: var(--muted); font-size: .92rem; margin-top: .3rem; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem var(--pad) 3rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>三十款行業網站模板，換上你的文字就能上線。</h1>
+  <p class="lead">純 HTML 一頁式網站，不用安裝任何軟體、不需要後台。改文字、換照片、調顏色，就能交給店家使用，也能免費部署到 GitHub Pages 或 Netlify。</p>
+  <ul class="chips">
+    <li>手機版完整適配</li><li>一處改色，全站換色</li><li>內建 SEO 結構化資料</li><li>LINE／電話／地圖按鈕</li><li>無圖片授權問題</li>
+  </ul>
+  <a class="lang" href="en/" hreflang="en">English version</a>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+
+  <section class="features" aria-labelledby="feat-h">
+    <h2 id="feat-h">每一款都有的功能</h2>
+    <div><h3>好改</h3><p>顏色和字型都集中在檔案開頭的「主題設定」，每個區塊都有中文註解標示。</p></div>
+    <div><h3>好上線</h3><p>只有一個 HTML 檔，丟到任何主機都能跑，附逐步部署說明。</p></div>
+    <div><h3>會帶客人</h3><p>每個模板都有預約或聯絡表單、手機版底部行動按鈕，以及 Google 看得懂的商家資料。</p></div>
+    <div><h3>可商用</h3><p>購買後可以用在自己的網站或客戶的網站上，詳見授權條款。</p></div>
+  </section>
+</main>
+
+<footer>© <span id="y"></span> 行業網站模板集</footer>
+
+<script>
+  const items = [
+    { slug: 'motion/saas', href: 'motion/saas/zh-TW/', name: '排排 Motion', type: 'Motion｜SaaS 產品發表', desc: 'WebGL 背景、捲動故事、價格動畫。', tags: ['Motion','動畫'] },
+    { slug: 'motion/portfolio', href: 'motion/portfolio/zh-TW/', name: '沈墨 Motion', type: 'Motion｜創意作品集', desc: '名字逐字組合、游標預覽卡、流線背景。', tags: ['Motion','動畫'] },
+    { slug: 'motion/restaurant', href: 'motion/restaurant/zh-TW/', name: '焰 Homura', type: 'Motion｜高級餐廳', desc: '炭火粒子、六道菜捲動故事、圓形展開。', tags: ['Motion','動畫'] },
+    { slug: 'motion/wedding', href: 'motion/wedding/zh-TW/', name: '語彤 & 承恩', type: 'Motion｜婚禮', desc: '信封開場、自動描繪的故事路徑、翻牌倒數。', tags: ['Motion','動畫'] },
+    { slug: 'motion/realestate', href: 'motion/realestate/zh-TW/', name: '森之境', type: 'Motion｜豪宅建案', desc: '建築自動描繪、固定平面圖導覽、地圖標記。', tags: ['Motion','動畫'] },
+    { slug: 'restaurant', href: 'restaurant/zh-TW/', name: '日和食堂', type: '餐廳／咖啡廳', desc: '分頁菜單、即時「營業中」標示、線上訂位表單。', tags: ['餐飲', '咖啡廳', '早午餐'] },
+    { slug: 'beauty', href: 'beauty/zh-TW/', name: '霧光 Mist', type: '美容美髮／美甲', desc: '價目表、設計師介紹、可篩選的作品集、LINE 預約。', tags: ['美髮', '美甲', '美容'] },
+    { slug: 'fitness', href: 'fitness/zh-TW/', name: 'CORE 52', type: '健身房／私人教練', desc: '每週課表、月繳／年繳切換的方案價格、免費體驗表單。', tags: ['健身', '瑜珈', '教練'] },
+    { slug: 'clinic', href: 'clinic/zh-TW/', name: '安和牙醫', type: '診所', desc: '門診時間表（自動標示今天）、診療項目、就診須知。', tags: ['牙醫', '診所', '醫療'] },
+    { slug: 'dental', href: 'dental/zh-TW/', name: '青窗牙醫', type: '牙醫診所', desc: '滿版診間首屏、第一次看診三步驟、拱形醫師相框、今日門診看板。', tags: ['牙醫', '診所', '醫療'] },
+    { slug: 'tcm', href: 'tcm/zh-TW/', name: '本草堂中醫診所', type: '中醫／針灸診所', desc: '百子櫃首屏、看診流程四步、健保與自費一目了然、今日門診看板。', tags: ['中醫', '針灸', '診所'] },
+    { slug: 'canton', href: 'canton/zh-TW/', name: '瑞記粵菜', type: '粵菜館／茶樓', desc: '直書「今日菜牌」首屏、青花藍配印章紅、宴席與包廂、營業狀態。', tags: ['餐廳', '粵菜', '茶樓'] },
+    { slug: 'hair', href: 'hair/zh-TW/', name: 'SOU 髮藝', type: '美髮沙龍', desc: '大字價目表當主角、三位設計師各自預約、橫向滑動的 Lookbook。', tags: ['美髮', '沙龍', '美業'] },
+    { slug: 'tutor', href: 'tutor/zh-TW/', name: '學行教室', type: '補習班／家教', desc: '首屏先選年級、只列適合的課程與費用、學期行事曆、評估預約表單。', tags: ['補習班', '教育', '家教'] },
+    { slug: 'consulting', href: 'consulting/zh-TW/', name: '恆信聯合事務所', type: '會計師／律師／顧問', desc: '服務流程、專業團隊、常見問題、預約諮詢表單。', tags: ['會計', '法律', '顧問'] },
+    { slug: 'studio', href: 'studio/zh-TW/', name: 'Lumen Studio', type: '設計工作室／作品集', desc: '編輯風格排版、作品展示、捲動動畫、自動深色模式。', tags: ['設計', '作品集', '工作室'] },
+    { slug: 'bnb', href: 'bnb/zh-TW/', name: '山嵐民宿', type: '民宿／B&B', desc: '房型與價格、周邊景點、自動計算住宿晚數的訂房表單。', tags: ['民宿', '旅宿', '觀光'] },
+    { slug: 'realestate', href: 'realestate/zh-TW/', name: '安居不動產', type: '房仲／不動產', desc: '可篩選的物件列表、經紀人介紹、預約看屋。', tags: ['房仲', '不動產', '租屋'] },
+    { slug: 'wedding', href: 'wedding/zh-TW/', name: '子晴 & 立恆', type: '婚禮／活動', desc: '倒數計時、婚禮資訊、RSVP 出席回覆表單。', tags: ['婚禮', '活動', '邀請函'] },
+    { slug: 'photographer', href: 'photographer/zh-TW/', name: '林曜攝影', type: '攝影師', desc: '可篩選作品集、燈箱看大圖、拍攝方案與預約。', tags: ['攝影', '作品集', '接案'] },
+    { slug: 'pet', href: 'pet/zh-TW/', name: '毛日子', type: '寵物美容／旅館', desc: '依體型分類的價目表、美容前後對比、預約表單。', tags: ['寵物', '美容', '安親'] },
+    { slug: 'education', href: 'education/zh-TW/', name: '青禾學苑', type: '補習班／才藝教室', desc: '分年級課程、每週課表、師資介紹、免費試聽預約。', tags: ['補習班', '教育', '才藝'] },
+    { slug: 'interior', href: 'interior/zh-TW/', name: '木與光', type: '室內設計', desc: '可篩選案例、裝修前後對比滑桿、收費方式與流程。', tags: ['室內設計', '裝修', '統包'] },
+    { slug: 'bakery', href: 'bakery/zh-TW/', name: '小麥日常', type: '烘焙／甜點店', desc: '本週出爐表、商品分頁、自動計算金額的預訂表單。', tags: ['烘焙', '甜點', '預購'] },
+    { slug: 'tea', href: 'tea/zh-TW/', name: '沐茶', type: '手搖飲／茶飲店', desc: '分頁菜單、甜度冰塊客製試算、多門市據點、加盟洽詢。', tags: ['手搖飲','茶飲','飲料'] },
+    { slug: 'auto', href: 'auto/zh-TW/', name: '極光車研', type: '汽車美容／保養廠', desc: '依車型分頁的價目表、保養里程提醒、施工前後對比、線上預約。', tags: ['汽車','保養','美容'] },
+    { slug: 'cleaning', href: 'cleaning/zh-TW/', name: '淨日', type: '居家清潔', desc: '即時估價計算機、各空間清潔項目、服務區域、預約表單。', tags: ['清潔','打掃','到府'] },
+    { slug: 'florist', href: 'florist/zh-TW/', name: '野花小舍', type: '花店', desc: '花束分頁、配送日期判斷、每月訂花、花卡字數提示。', tags: ['花店','花束','訂花'] },
+    { slug: 'yoga', href: 'yoga/zh-TW/', name: '息 Breathe', type: '瑜珈／皮拉提斯', desc: '依星期切換的課表、課程方案、老師介紹、體驗課預約。', tags: ['瑜珈','皮拉提斯','身心'] },
+    { slug: 'camping', href: 'camping/zh-TW/', name: '星野營地', type: '露營區／豪華露營', desc: '營位與價格、可點選的營地地圖、住宿費用試算、營地規範。', tags: ['露營','豪華露營','戶外'] },
+    { slug: 'freelancer', href: 'freelancer/zh-TW/', name: '陳以恩', type: '個人品牌／自由工作者', desc: '作品集、技能與經歷、合作流程、深淺色模式切換。', tags: ['接案','履歷','作品集'] },
+    { slug: 'saas', href: 'saas/zh-TW/', name: '排排', type: 'App／軟體產品', desc: '產品介面展示、功能介紹、月繳／年繳切換的方案價格、比較表。', tags: ['軟體','App','新創'] },
+    { slug: 'coach', href: 'coach/zh-TW/', name: '林予安', type: '心理諮商／教練', desc: '服務與費用、初談流程、保密說明、預約表單，附危機專線提醒。', tags: ['諮商','教練','身心'] },
+    { slug: 'contractor', href: 'contractor/zh-TW/', name: '穩固水電', type: '水電修繕／工程行', desc: '急修／預約切換、參考價目、服務區域、估價表單。', tags: ['水電','修繕','到府'] },
+    { slug: 'nonprofit', href: 'nonprofit/zh-TW/', name: '暖光協會', type: '非營利／教會', desc: '捐款小工具（單次／定期）、志工招募、活動行事曆、財務透明。', tags: ['公益','社福','教會'] },
+    { slug: 'linkinbio', href: 'linkinbio/zh-TW/', name: '小島日記', type: 'Link-in-bio 個人連結頁', desc: '三種主題切換、社群連結、精選商品、分享按鈕。', tags: ['創作者','連結頁','社群'] },
+    { slug: 'barber', href: 'barber/zh-TW/', name: '老派 Oldboy', type: '男士理髮廳', desc: '價目表、指定理髮師預約、營業中標示、作品集。', tags: ['理髮','男士','油頭'] },
+    { slug: 'conference', href: 'conference/zh-TW/', name: '數位轉型論壇', type: '研討會／講座活動', desc: '倒數計時、講者介紹、分軌議程、加入行事曆、早鳥票自動截止。', tags: ['研討會','講座','活動'] },
+    { slug: 'tattoo', href: 'tattoo/zh-TW/', name: '墨島', type: '刺青工作室', desc: '依刺青師與風格篩選作品、現貨 Flash 圖、照護須知、預約。', tags: ['刺青','藝術','工作室'] },
+    { slug: 'coworking', href: 'coworking/zh-TW/', name: '方格 Grid', type: '共享辦公室', desc: '日租／月租切換、會議室即時估價、設施介紹、預約參觀。', tags: ['共享辦公','會議室','商登'] },
+  ];
+  const grid = document.getElementById('grid');
+  grid.innerHTML = items.map(i => `
+    <article class="card">
+      <div class="preview"><iframe src="${i.href}" title="${i.name} 預覽" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <h2>${i.type}</h2>
+        <p>${i.name} — ${i.desc}</p>
+        <div class="tags">${i.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <div class="actions"><a class="btn" href="${i.href}">查看 Demo</a></div>
+      </div>
+    </article>`).join('');
+  const fit = () => document.querySelectorAll('.preview').forEach(p => {
+    p.querySelector('iframe').style.transform = `scale(${p.clientWidth / 1440})`;
+  });
+  new ResizeObserver(fit).observe(grid);
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

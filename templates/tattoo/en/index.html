@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink Isle Tattoo | Appointment-Only Tattoo Studio in Port Calder, OR</title>
+<meta name="description" content="Ink Isle Tattoo is an appointment-only studio in Port Calder, Oregon. Three artists working in fine line, American traditional, Japanese and black and grey. Custom work, ready-to-go flash and online consult booking.">
+<meta property="og:title" content="Ink Isle Tattoo | Port Calder Tattoo Studio">
+<meta property="og:description" content="Appointment-only tattoo studio in Port Calder. Fine line to Japanese large-scale, every piece drawn from your story.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ece5d6">
+<!-- Language versions (SEO): after launch, replace each href with the full URL, e.g. https://www.yourshop.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   THEME SETTINGS: change these to restyle the whole site
+   ============================================================ */
+:root {
+  --brand: #b9301b;          /* Brand color: vermilion, the only accent on the site */
+  --brand-ink: #f6f1e6;      /* Text color on top of the brand color (AA contrast) */
+  --bg: #ece5d6;             /* Page background: bone-white paper */
+  --surface: #e2dac8;        /* Alternate section background (pricing, aftercare) */
+  --paper: #f6f1e6;          /* Cards, artwork and inputs: a warm off-white */
+  --text: #16130f;           /* Main text and line-art color: ink black */
+  --muted: #514b42;          /* Secondary text color */
+  --line: var(--text);       /* Heavy border color (the black frames of a flash sheet) */
+  --line-soft: color-mix(in srgb, var(--text) 22%, transparent); /* Thin divider lines */
+  --shadow: var(--text);     /* Hard offset shadow color for buttons and cards */
+  --border: 2px;             /* Heavy border width */
+  --radius: 0;               /* Corner radius (0 suits the flash-sheet look) */
+  --font-logo: "UnifrakturCook", "Archivo Narrow", serif; /* Blackletter for the logo only, used just for the studio name */
+  --font-heading: "Archivo Narrow", "Arial Narrow", system-ui, sans-serif; /* Heading and number font */
+  --font-body: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif; /* Body text font */
+  --pad: clamp(1rem, 4.5vw, 4.5rem); /* Side padding */
+  --gap: clamp(1rem, 2.2vw, 1.75rem); /* Gap between cards */
+  --ease: cubic-bezier(.2, .7, .1, 1); /* Animation easing curve */
+  --header-h: 4.25rem;       /* Header height (the mobile menu opens from here) */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: var(--header-h); }
+html:has(.lightbox[open]) { overflow: hidden; }
+body { background: var(--bg); color: var(--text); font: 400 1rem/1.75 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-family: var(--font-heading); font-weight: 700; line-height: 1.1; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 120; background: var(--text); color: var(--paper); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; }
+
+/* ---------- Buttons: black frame and hard shadow, like a sticker ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .7rem 1.35rem;
+  border: var(--border) solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--text);
+  font: 700 1rem/1.2 var(--font-body); text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--shadow);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease);
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-brand { background: var(--brand); color: var(--brand-ink); }
+.btn-brand:hover { background: color-mix(in srgb, var(--brand) 88%, var(--text)); }
+.text-link { font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; transition: color .2s var(--ease); }
+.text-link:hover { color: var(--brand); }
+.text-link:active { opacity: .7; }
+
+/* ==================== Header ==================== */
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  min-height: var(--header-h); padding: 0 var(--pad); border-bottom: var(--border) solid transparent;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease);
+}
+.site-header.scrolled { background: var(--bg); border-color: var(--line); }
+.logo { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; white-space: nowrap; }
+.logo b { font: 700 1.6rem/1 var(--font-logo); }
+.logo small { font: 700 .95rem/1 var(--font-body); }
+.logo:hover b { color: var(--brand); }
+.logo:active { opacity: .7; }
+.menu { display: flex; align-items: center; gap: clamp(.9rem, 2vw, 1.75rem); font-size: .95rem; font-weight: 500; }
+.menu a:not(.btn) { padding-block: .3rem; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color .2s var(--ease), color .2s var(--ease); }
+.menu a:not(.btn):hover { border-color: var(--brand); color: var(--brand); }
+.menu a:not(.btn):active { opacity: .7; }
+.menu .btn { min-height: 42px; padding: .45rem 1rem; box-shadow: 3px 3px 0 var(--shadow); }
+.burger { display: none; width: 46px; height: 46px; background: var(--paper); border: var(--border) solid var(--line); color: inherit; cursor: pointer; }
+.burger:hover { background: var(--surface); }
+.burger:active { transform: scale(.94); }
+.burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; background: currentColor; margin: auto; position: relative; transition: transform .3s var(--ease), background-color .3s; }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -6px; } .burger span::after { top: 6px; }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.burger[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 760px) {
+  /* Without JavaScript the menu wraps below the logo; with JS it collapses into the burger */
+  html:not(.js) .site-header { position: sticky; top: 0; flex-wrap: wrap; padding-block: .9rem; background: var(--bg); border-color: var(--line); }
+  html:not(.js) .menu { flex: 1 1 100%; flex-wrap: wrap; gap: .25rem 1.1rem; }
+  html:not(.js) .menu .btn { display: none; }
+  .js .burger { display: block; }
+  .js .menu {
+    position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg); padding: .25rem var(--pad) 1.5rem; border-bottom: var(--border) solid var(--line);
+    transform: translateY(-.75rem); opacity: 0; visibility: hidden;
+    transition: transform .3s var(--ease), opacity .3s var(--ease), visibility .3s;
+  }
+  .js .menu.open { transform: none; opacity: 1; visibility: visible; }
+  .js .menu a:not(.btn) { padding: .9rem 0; border-bottom: 1px solid var(--line-soft); font-size: 1.1rem; }
+  .js .menu .btn { margin-top: 1.25rem; min-height: 48px; }
+}
+/* Language switcher: beside the main button on desktop; at the top of the open menu on mobile (with JS); wraps with the menu without JS */
+.lang-switch { display: flex; align-items: center; gap: .1rem; padding-left: clamp(.4rem, 1vw, .9rem); border-left: 1px solid var(--line-soft); font-size: .8rem; line-height: 1; white-space: nowrap; }
+.menu .lang-switch a[hreflang] { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 0 .3rem; border: 0; color: var(--muted); font-weight: 400; text-decoration: underline 1px transparent; text-underline-offset: .35em; transition: color .2s, text-decoration-color .2s; }
+.menu .lang-switch a[hreflang]:hover { color: var(--brand); text-decoration-color: currentColor; }
+.menu .lang-switch a[hreflang]:active { opacity: .7; }
+.menu .lang-switch a[hreflang]:focus-visible { outline-offset: 0; }
+.menu .lang-switch a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration-color: var(--brand); text-decoration-thickness: 2px; }
+@media (max-width: 760px) {
+  html:not(.js) .lang-switch { border-left: 0; padding-left: 0; margin-left: -.3rem; }
+  .js .menu .lang-switch { order: -1; align-self: flex-start; border-left: 0; padding: 0 0 .4rem; margin-left: -.3rem; font-size: .92rem; }
+  .js .menu .lang-switch a[hreflang] { padding: 0 .3rem; border-bottom: 0; min-width: 40px; min-height: 40px; }
+}
+/* Tablet widths: tighten the menu so the switcher fits without wrapping the header */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .menu { gap: clamp(.55rem, 1.1vw, .9rem); font-size: .88rem; }
+  .menu a { white-space: nowrap; }
+  .lang-switch { padding-left: .25rem; }
+  .menu .lang-switch a[hreflang] { padding: 0; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  /* Not enough room at tablet widths: hide the secondary link (class="opt"); it still shows on desktop and in the mobile menu */
+  .menu .opt { display: none; }
+}
+
+/* ==================== Hero ==================== */
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap) clamp(2rem, 5vw, 5rem); align-items: center; padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 3.5rem)) var(--pad) clamp(2.5rem, 7vh, 4.5rem); }
+.hero h1 { font-size: clamp(2.9rem, 7.4vw, 6.6rem); line-height: 1; letter-spacing: -.02em; font-weight: 900; }
+.hero p { margin-top: 1.25rem; max-width: 32rem; font-size: clamp(1.02rem, 1.5vw, 1.18rem); color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.9rem; }
+.hero-inner { animation: rise .9s .1s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+/* Hero right side: a 2x2 flash sheet */
+.sheet { border: var(--border) solid var(--line); background: var(--paper); box-shadow: 8px 8px 0 var(--shadow); animation: rise .9s .25s var(--ease) both; }
+.sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sheet-cell { position: relative; border-right: var(--border) solid var(--line); border-bottom: var(--border) solid var(--line); }
+.sheet-cell:nth-child(2n) { border-right: 0; }
+.sheet-cell span { position: absolute; left: .6rem; top: .45rem; font: 600 .8rem/1 var(--font-heading); z-index: 1; }
+.sheet-foot { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; font: 600 .9rem/1.3 var(--font-heading); }
+.sheet-foot span:last-child { color: var(--brand); }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .sheet { max-width: 26rem; }
+}
+
+/* ==================== Shared section styles ==================== */
+section { padding: clamp(4rem, 10vh, 7rem) var(--pad); border-top: var(--border) solid var(--line); }
+.alt { background: var(--surface); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem var(--gap); align-items: end; margin-bottom: clamp(2rem, 5vh, 3.25rem); }
+.sec-head h2 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); letter-spacing: -.02em; font-weight: 900; }
+.sec-head p { color: var(--muted); max-width: 34rem; }
+@media (max-width: 760px) { .sec-head { grid-template-columns: minmax(0, 1fr); } }
+.js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+.tag { display: inline-block; padding: .15rem .55rem; border: var(--border) solid var(--line); font: 700 .85rem/1.5 var(--font-body); background: var(--paper); }
+.tag.open { background: var(--text); color: var(--paper); }
+.tag.wait { color: var(--muted); border-style: dashed; }
+
+/* ---------- Art placeholders: flash line art (inline SVG) plus CSS paper textures ---------- */
+/* Line-art colors come from these variables: --fk fill, --fa accent fill, --sw stroke width.
+   To use real photos: delete the <svg> inside .img and give the matching class a background image, as in the comments below. */
+.img { position: relative; overflow: hidden; aspect-ratio: 1; background-color: var(--paper); background-size: cover; background-position: center;
+  --fk: var(--paper); --fa: var(--brand); --sw: 2.6; }
+.img svg { position: absolute; inset: 9%; width: 82%; height: 82%; overflow: visible; }
+.r-45 { aspect-ratio: 4 / 5; } .r-54 { aspect-ratio: 5 / 4; }
+/* Style variants: fine line (thinner strokes, no color) and black and grey (greyscale shading) */
+.v-fine { --sw: 1.3; --fa: var(--paper); }
+.v-bg { --fa: color-mix(in srgb, var(--text) 62%, var(--paper)); --fk: color-mix(in srgb, var(--text) 10%, var(--paper)); }
+/* Shared SVG line-art styles */
+.k { fill: var(--fk); stroke: var(--text); stroke-width: var(--sw); stroke-linejoin: round; stroke-linecap: round; }
+.a { fill: var(--fa); stroke: var(--text); stroke-width: var(--sw); stroke-linejoin: round; }
+.b { fill: var(--text); }
+.s { fill: none; stroke: var(--text); stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; }
+.sn-o { fill: none; stroke: var(--text); stroke-width: 15; stroke-linecap: round; }
+.sn-i { fill: none; stroke: var(--fk); stroke-width: 10; stroke-linecap: round; }
+.sn-d { fill: none; stroke: var(--fa); stroke-width: 3.5; stroke-dasharray: 3 7; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Replace with a photo: .img-dots { background: url(images/work-01.jpg) center/cover; } */
+.img-dots { background-image: radial-gradient(color-mix(in srgb, var(--text) 14%, transparent) 1.2px, transparent 1.6px); background-size: 12px 12px; }
+/* Replace with a photo: .img-hatch { background: url(images/work-02.jpg) center/cover; } */
+.img-hatch { background-image: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--text) 9%, transparent) 9px 10px); }
+/* Replace with a photo: .img-sun { background: url(images/work-03.jpg) center/cover; } */
+.img-sun { background-image: radial-gradient(circle at 74% 24%, color-mix(in srgb, var(--brand) 22%, transparent) 0 20%, transparent 20.5%); }
+/* Replace with a photo: .img-plain { background: url(images/work-04.jpg) center/cover; } */
+.img-plain { background-image: linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--text) 6%, transparent) 82%); }
+/* Replace with a photo: .img-smoke { background: url(images/work-05.jpg) center/cover; } */
+.img-smoke { background-image: radial-gradient(ellipse at 50% 55%, transparent 30%, color-mix(in srgb, var(--text) 22%, transparent) 100%); }
+
+/* ==================== Artists ==================== */
+.artists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.artist { display: flex; flex-direction: column; border: var(--border) solid var(--line); background: var(--paper); min-width: 0; }
+.artist .img { border-bottom: var(--border) solid var(--line); }
+.artist-body { display: flex; flex-direction: column; gap: .9rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); flex: 1; }
+.artist-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.artist h3 { font-size: 1.7rem; }
+.artist h3 small { font: 600 1rem/1 var(--font-heading); color: var(--muted); margin-left: .4rem; }
+.specs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.specs li { padding: .1rem .6rem; border: 1px solid var(--line); font-size: .88rem; }
+.artist p { color: var(--muted); font-size: .96rem; }
+.artist .text-link { margin-top: auto; align-self: flex-start; }
+@media (max-width: 900px) { .artists { grid-template-columns: minmax(0, 1fr); max-width: 34rem; } .artist { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } .artist .img { border-bottom: 0; border-right: var(--border) solid var(--line); aspect-ratio: auto; min-height: 100%; } }
+@media (max-width: 520px) { .artist { display: flex; } .artist .img { aspect-ratio: 5 / 4; min-height: 0; border-right: 0; border-bottom: var(--border) solid var(--line); } }
+
+/* ==================== Portfolio ==================== */
+.filters { display: grid; gap: .9rem; margin-bottom: 1.75rem; }
+html:not(.js) .filters, html:not(.js) .count { display: none; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.filter-row b { font-weight: 700; font-size: .95rem; min-width: 4.5rem; }
+.chip { min-height: 44px; padding: .45rem 1rem; border: var(--border) solid var(--line); background: var(--paper); color: var(--text); font: 500 .95rem/1 var(--font-body); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.chip:hover { background: var(--surface); }
+.chip:active { transform: translateY(1px); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--paper); }
+.count { font-size: .92rem; color: var(--muted); margin-bottom: 1rem; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--border) solid var(--line); border-left: var(--border) solid var(--line); }
+.work { position: relative; border-right: var(--border) solid var(--line); border-bottom: var(--border) solid var(--line); background: var(--paper); min-width: 0; }
+.work[hidden] { display: none; }
+.work-btn { position: absolute; inset: 0; z-index: 2; width: 100%; background: none; border: 0; cursor: zoom-in; }
+.work-btn:focus-visible { outline-offset: -5px; }
+.work:hover { background: var(--surface); }
+.work:hover .img { background-color: var(--surface); --fk: var(--surface); }
+.work-btn:active ~ figcaption { color: var(--brand); }
+.work figcaption { display: flex; justify-content: space-between; gap: .25rem .75rem; flex-wrap: wrap; padding: .55rem .8rem .7rem; border-top: 1px solid var(--line-soft); font-size: .9rem; }
+.work figcaption b { font-weight: 700; }
+.work figcaption span { color: var(--muted); }
+.empty { padding: 2rem 0; color: var(--muted); }
+@media (max-width: 1000px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filter-row b { flex-basis: 100%; } }
+
+/* ---------- Lightbox ---------- */
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 4.5rem var(--pad) 1.5rem; background: var(--bg); color: var(--text); }
+.lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; animation: lbin .25s var(--ease); }
+.lightbox::backdrop { background: transparent; }
+@keyframes lbin { from { opacity: 0; } to { opacity: 1; } }
+.lb-stage { display: grid; place-items: center; min-height: 0; }
+.lb-stage .img { width: min(100%, calc(100svh - 10rem)); border: var(--border) solid var(--line); box-shadow: 8px 8px 0 var(--shadow); }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.lb-cap b { font: 700 1.25rem/1.3 var(--font-body); margin-right: .75rem; }
+.lb-cap span { color: var(--muted); }
+.lb-nav { display: flex; gap: .6rem; }
+.lb-btn { display: grid; place-items: center; width: 48px; height: 48px; border: var(--border) solid var(--line); background: var(--paper); color: var(--text); cursor: pointer; box-shadow: 3px 3px 0 var(--shadow); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.lb-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.lb-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.lb-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.lb-close { position: absolute; top: 1rem; right: var(--pad); }
+
+/* ==================== Flash ==================== */
+.flashes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.flash { display: flex; flex-direction: column; border: var(--border) solid var(--line); background: var(--paper); min-width: 0; }
+.flash .img { border-bottom: var(--border) solid var(--line); aspect-ratio: 5 / 4; }
+.flash-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: end; padding: 1rem 1.15rem 1.25rem; flex: 1; }
+.flash h3 { font-size: 1.3rem; }
+.flash .meta { grid-column: 1; font-size: .9rem; color: var(--muted); }
+.flash .price { grid-column: 2; grid-row: 1 / 3; font: 700 1.6rem/1 var(--font-heading); color: var(--brand); font-variant-numeric: tabular-nums; }
+.flash .btn { grid-column: 1 / -1; margin-top: .75rem; }
+.flash-note { margin-top: 1.75rem; color: var(--muted); font-size: .95rem; }
+@media (max-width: 900px) { .flashes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .flashes { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== Pricing ==================== */
+.prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--border) solid var(--line); background: var(--paper); }
+.price-cell { padding: clamp(1.25rem, 2.5vw, 2rem); border-right: var(--border) solid var(--line); display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.price-cell:last-child { border-right: 0; }
+.price-cell h3 { font: 700 1.05rem/1.4 var(--font-body); }
+.price-cell .num { font: 700 clamp(2rem, 3.6vw, 2.9rem)/1 var(--font-heading); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.price-cell .num small { font: 500 .9rem var(--font-body); color: var(--muted); margin-left: .3rem; }
+.price-cell p { color: var(--muted); font-size: .93rem; }
+.price-cell.hl .num { color: var(--brand); }
+.price-foot { margin-top: 1.5rem; color: var(--muted); font-size: .95rem; max-width: 52rem; }
+@media (max-width: 900px) { .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); } .price-cell:nth-child(2) { border-right: 0; } .price-cell:nth-child(-n+2) { border-bottom: var(--border) solid var(--line); } }
+@media (max-width: 480px) { .prices { grid-template-columns: minmax(0, 1fr); } .price-cell { border-right: 0; border-bottom: var(--border) solid var(--line); } .price-cell:last-child { border-bottom: 0; } }
+
+/* ==================== Process ==================== */
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); counter-reset: step; }
+.step { border-top: 6px solid var(--line); padding-top: 1.1rem; min-width: 0; }
+.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font: 700 2.4rem/1 var(--font-heading); color: var(--brand); margin-bottom: .6rem; }
+.step h3 { font-size: 1.25rem; margin-bottom: .45rem; }
+.step p { color: var(--muted); font-size: .94rem; }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== Aftercare and health rules ==================== */
+.care-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap) clamp(2rem, 5vw, 4rem); align-items: start; }
+.care-wrap h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 900; margin-bottom: 1.5rem; }
+.care { border-top: var(--border) solid var(--line); }
+.care details { border-bottom: var(--border) solid var(--line); }
+.care summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.05rem .25rem; font-weight: 700; font-size: 1.08rem; cursor: pointer; list-style: none; transition: color .2s var(--ease); }
+.care summary::-webkit-details-marker { display: none; }
+.care summary::after { content: "+"; font: 700 1.6rem/1 var(--font-heading); transition: transform .25s var(--ease); }
+.care details[open] summary::after { transform: rotate(45deg); }
+.care summary:hover { color: var(--brand); }
+.care summary:active { opacity: .7; }
+.care details ul { padding: 0 .25rem 1.25rem; display: grid; gap: .45rem; color: var(--muted); }
+.care details li { padding-left: 1.1rem; position: relative; }
+.care details li::before { content: ""; position: absolute; left: 0; top: .78em; width: .55rem; height: 2px; background: var(--text); }
+.rules { border: var(--border) solid var(--line); background: var(--paper); padding: clamp(1.5rem, 3vw, 2.25rem); box-shadow: 8px 8px 0 var(--shadow); }
+.rules h3 { font-size: 1.6rem; margin-bottom: 1rem; }
+.age { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.age strong { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; flex: none; border: 3px solid var(--brand); color: var(--brand); border-radius: 50%; font: 700 1.6rem/1 var(--font-heading); transform: rotate(-8deg); }
+.age p { font-weight: 500; }
+.rules ul { display: grid; gap: .6rem; border-top: 1px solid var(--line-soft); padding-top: 1rem; }
+.rules li { color: var(--muted); font-size: .95rem; padding-left: 1.1rem; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 0; top: .75em; width: .55rem; height: 2px; background: var(--brand); }
+@media (max-width: 900px) { .care-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== Reviews ==================== */
+.reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.review { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: clamp(1.4rem, 2.6vw, 2rem); border: var(--border) solid var(--line); background: var(--paper); min-width: 0; }
+.review blockquote { font-size: 1.04rem; line-height: 1.85; }
+.review blockquote::before { content: "\201C"; display: block; font: 700 3.2rem/.7 var(--font-heading); color: var(--brand); margin-bottom: .4rem; }
+.review figcaption { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line-soft); padding-top: .9rem; }
+.review figcaption b { display: block; color: var(--text); }
+@media (max-width: 900px) { .reviews { grid-template-columns: minmax(0, 1fr); max-width: 38rem; } }
+
+/* ==================== Booking form ==================== */
+.booking { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap) clamp(2rem, 5vw, 5rem); }
+.booking h2 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); font-weight: 900; margin-bottom: 1.25rem; }
+.booking .intro { color: var(--muted); max-width: 28rem; }
+.deposit { margin-top: 1.5rem; padding: 1rem 1.15rem; border: var(--border) solid var(--brand); background: var(--paper); font-size: .95rem; max-width: 28rem; }
+.deposit b { color: var(--brand); }
+.contact-btns { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.75rem; }
+.contact-info { margin-top: 2rem; font-style: normal; display: grid; gap: .4rem; font-size: .95rem; color: var(--muted); }
+.contact-info a:hover { color: var(--brand); }
+.contact-info a:active { opacity: .7; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; align-content: start; padding: clamp(1.25rem, 3vw, 2rem); border: var(--border) solid var(--line); background: var(--paper); box-shadow: 8px 8px 0 var(--shadow); }
+.form .full { grid-column: 1 / -1; }
+.field { display: grid; gap: .35rem; min-width: 0; }
+.field label { font-size: .92rem; font-weight: 700; }
+.field label small { font-weight: 400; color: var(--muted); margin-left: .3rem; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; font: 400 1rem/1.5 var(--font-body); color: var(--text); background: var(--bg);
+  border: var(--border) solid var(--line); border-radius: var(--radius); padding: .6rem .8rem; transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.field input:hover, .field select:hover, .field textarea:hover { background: var(--surface); }
+.field textarea { min-height: 7rem; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); background: var(--paper); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { box-shadow: 0 0 0 2px var(--brand); }
+.field.flash-picked select { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+.check { display: flex; gap: .65rem; align-items: flex-start; font-size: .95rem; }
+.check input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--brand); flex: none; }
+.form .btn { justify-self: start; }
+.form-note { font-size: .86rem; color: var(--muted); }
+@media (max-width: 900px) { .booking { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .form { grid-template-columns: minmax(0, 1fr); box-shadow: 5px 5px 0 var(--shadow); } .form .btn { justify-self: stretch; } }
+
+/* ==================== Footer ==================== */
+/* Footer language links */
+.f-lang { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding-top: .6rem; font-size: .86rem; }
+.f-lang a { display: inline-flex; align-items: center; min-height: 32px; color: color-mix(in srgb, var(--paper) 78%, var(--text)); text-decoration: underline 1px transparent; text-underline-offset: .3em; transition: color .2s, text-decoration-color .2s; }
+.f-lang a:hover { color: var(--paper); text-decoration-color: currentColor; }
+.f-lang a:active { opacity: .7; }
+.f-lang a[aria-current="page"] { color: var(--paper); font-weight: 700; text-decoration-color: currentColor; }
+.site-footer { background: var(--text); color: var(--paper); padding: 3.5rem var(--pad) 2rem; font-size: .95rem; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: var(--gap) clamp(2rem, 5vw, 4rem); padding-bottom: 2rem; border-bottom: 1px solid color-mix(in srgb, var(--paper) 25%, transparent); }
+.site-footer .logo b { font-size: 2.2rem; }
+.site-footer .logo { margin-bottom: .9rem; }
+.site-footer .logo:hover b { color: var(--paper); text-decoration: underline; }
+.site-footer p, .site-footer address { color: color-mix(in srgb, var(--paper) 78%, var(--text)); font-style: normal; }
+.site-footer h2 { font: 700 1.05rem/1.4 var(--font-body); margin-bottom: .5rem; }
+.site-footer a:not(.logo):hover { color: var(--paper); text-decoration-color: var(--paper); }
+.site-footer a:active { opacity: .7; }
+.social { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; }
+.social a { text-decoration: underline; text-underline-offset: .25em; }
+.copy { padding-top: 1.5rem; font-size: .86rem; color: color-mix(in srgb, var(--paper) 70%, var(--text)); }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } .site-footer { padding-bottom: 6.5rem; } }
+
+/* ---------- Sticky mobile button ---------- */
+.sticky-cta { position: fixed; inset: auto 0 0; z-index: 45; padding: .7rem var(--pad) calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: var(--border) solid var(--line); }
+.sticky-cta .btn { width: 100%; box-shadow: 3px 3px 0 var(--shadow); }
+@media (min-width: 761px) { .sticky-cta { display: none; } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { transform: none; opacity: 1; }
+}
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: 10px; color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<!-- JSON-LD structured data: a tattoo studio uses TattooParlor (a LocalBusiness subtype). Replace these values with your real details -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TattooParlor",
+  "name": "Ink Isle Tattoo",
+  "description": "Appointment-only tattoo studio in Port Calder, Oregon, specializing in fine line, American traditional, Japanese and black and grey.",
+  "telephone": "+1-555-012-3456",
+  "email": "hello@inkisle.example",
+  "url": "https://www.example.com/",
+  "priceRange": "$120 minimum",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2140 Harbor Avenue, Suite 2",
+    "addressLocality": "Port Calder",
+    "addressRegion": "OR",
+    "postalCode": "97365",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "12:00", "closes": "21:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Flash line-art library: each <symbol> is one design, reused with <use href="#t-xxx">. Add or delete freely -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="t-swallow" viewBox="0 0 100 100">
+    <path class="k" d="M62 42 C52 28 38 18 14 12 C24 22 30 28 36 36 C28 33 20 33 12 36 C26 42 40 48 52 52 Z"/>
+    <path class="s" d="M24 20 C34 26 42 32 50 42 M20 36 C32 38 42 42 50 48"/>
+    <path class="k" d="M44 58 L12 66 L28 60 L16 80 L48 62 Z"/>
+    <path class="k" d="M70 34 C60 42 52 52 40 58 C52 62 62 56 68 50 C74 44 80 40 84 36 C82 30 76 30 70 34 Z"/>
+    <path class="a" d="M70 42 C64 50 56 56 46 58 C56 60 64 54 69 48 Z"/>
+    <path class="k" d="M58 52 C62 64 64 76 60 90 C54 78 50 68 48 58 Z"/>
+    <path class="s" d="M56 60 C58 68 58 76 58 82"/>
+    <path class="k" d="M83 33 L94 31 L84 38 Z"/>
+    <circle class="b" cx="78" cy="34" r="2"/>
+  </symbol>
+  <symbol id="t-dagger" viewBox="0 0 100 100">
+    <path class="k" d="M43 44 L57 44 L50 96 Z"/>
+    <path class="s" d="M50 48 L50 86"/>
+    <path class="a" d="M22 70 C34 62 40 66 50 62 C60 58 66 62 78 54 L80 64 C68 72 62 68 50 72 C40 76 34 72 24 80 Z"/>
+    <path class="s" d="M24 80 L18 84 L22 70 M78 54 L84 50 L80 64"/>
+    <path class="k" d="M26 38 C26 33 32 33 34 36 L66 36 C68 33 74 33 74 38 C74 43 68 43 66 41 L34 41 C32 43 26 43 26 38 Z"/>
+    <rect class="k" x="45" y="16" width="10" height="20"/>
+    <path class="s" d="M45 21 L55 24 M45 27 L55 30"/>
+    <circle class="a" cx="50" cy="11" r="5.5"/>
+  </symbol>
+  <symbol id="t-rose" viewBox="0 0 100 100">
+    <path class="s" d="M50 70 C50 78 52 86 50 96"/>
+    <path class="k" d="M49 74 C38 82 26 84 14 80 C22 72 36 70 49 74 Z"/>
+    <path class="s" d="M18 79 C28 77 38 76 46 75"/>
+    <path class="k" d="M52 78 C62 84 74 86 86 80 C78 72 64 72 52 78 Z"/>
+    <path class="s" d="M84 80 C74 79 62 79 56 78"/>
+    <path class="a" d="M50 20 C68 18 80 32 77 48 C74 63 62 71 50 71 C35 71 23 61 23 46 C23 31 35 21 50 20 Z"/>
+    <path class="k" d="M38 32 C44 24 60 24 64 34 C68 44 60 54 50 54 C40 54 34 46 38 38 Z"/>
+    <path class="s" d="M44 36 C48 32 56 33 57 39 C58 45 52 48 48 46 C45 44 46 40 50 40"/>
+    <path class="s" d="M28 44 C34 56 42 62 54 62 C64 62 70 56 74 48 M33 30 C36 28 40 27 43 28"/>
+  </symbol>
+  <symbol id="t-snake" viewBox="0 0 100 100">
+    <path class="sn-o" d="M22 90 C6 76 26 64 48 64 C72 64 88 52 76 38 C66 28 40 40 34 28 C30 20 38 13 48 14"/>
+    <path class="sn-i" d="M22 90 C6 76 26 64 48 64 C72 64 88 52 76 38 C66 28 40 40 34 28 C30 20 38 13 48 14"/>
+    <path class="sn-d" d="M22 90 C6 76 26 64 48 64 C72 64 88 52 76 38 C66 28 40 40 34 28 C30 20 38 13 48 14"/>
+    <path class="k" d="M46 8 C56 6 66 9 68 14 C66 20 56 22 46 20 C42 16 42 11 46 8 Z"/>
+    <circle class="b" cx="58" cy="12" r="2"/>
+    <path class="s" d="M68 14 L78 12 M68 14 L78 18"/>
+  </symbol>
+  <symbol id="t-wave" viewBox="0 0 100 100">
+    <circle class="a" cx="76" cy="24" r="12"/>
+    <path class="k" d="M8 84 C10 52 36 28 62 32 C82 36 90 56 78 66 C68 74 54 68 56 58 C58 50 68 52 68 58 C60 58 50 60 46 70 C44 76 46 82 48 84 Z"/>
+    <path class="s" d="M18 78 C22 58 38 42 58 40 M26 80 C30 66 40 56 52 52"/>
+    <path class="k" d="M62 32 L58 24 L66 30 L66 22 L72 32 Z"/>
+    <path class="s" d="M4 88 H96 M12 94 H88"/>
+  </symbol>
+  <symbol id="t-moth" viewBox="0 0 100 100">
+    <path class="k" d="M49 40 C36 22 14 24 10 40 C9 54 30 58 48 52 Z"/>
+    <path class="k" d="M51 40 C64 22 86 24 90 40 C91 54 70 58 52 52 Z"/>
+    <path class="k" d="M48 54 C36 60 26 72 32 80 C40 84 47 70 49 60 Z"/>
+    <path class="k" d="M52 54 C64 60 74 72 68 80 C60 84 53 70 51 60 Z"/>
+    <circle class="a" cx="30" cy="40" r="5"/>
+    <circle class="a" cx="70" cy="40" r="5"/>
+    <path class="s" d="M20 46 C28 50 38 50 46 48 M80 46 C72 50 62 50 54 48"/>
+    <ellipse class="k" cx="50" cy="52" rx="3.5" ry="17"/>
+    <path class="s" d="M48 36 C44 26 40 22 34 20 M52 36 C56 26 60 22 66 20"/>
+  </symbol>
+  <symbol id="t-moon" viewBox="0 0 100 100">
+    <path class="k" d="M58 14 A36 36 0 1 0 58 86 A28 28 0 1 1 58 14 Z"/>
+    <path class="a" d="M74 30 L77 40 L87 42 L77 45 L74 56 L71 45 L61 42 L71 40 Z"/>
+    <path class="s" d="M84 66 L84 74 M80 70 L88 70 M64 76 L64 80 M62 78 L66 78"/>
+    <path class="s" d="M30 30 C26 40 26 58 34 70"/>
+  </symbol>
+  <symbol id="t-heart" viewBox="0 0 100 100">
+    <path class="a" d="M50 86 C20 64 12 46 22 32 C32 20 46 26 50 38 C54 26 68 20 78 32 C88 46 80 64 50 86 Z"/>
+    <path class="s" d="M30 34 C26 38 26 44 28 48"/>
+    <path class="k" d="M8 52 L22 48 L22 64 L8 68 L14 60 Z"/>
+    <path class="k" d="M92 52 L78 48 L78 64 L92 68 L86 60 Z"/>
+    <path class="k" d="M20 46 C38 50 62 50 80 46 L80 62 C62 66 38 66 20 62 Z"/>
+    <path class="s" d="M50 10 L50 22 M36 14 L40 24 M64 14 L60 24"/>
+  </symbol>
+</svg>
+
+<!-- ==================== Section: Header and navigation ==================== -->
+<header class="site-header">
+  <a href="#top" class="logo" aria-label="Ink Isle Tattoo, back to top"><b>Ink Isle</b><small>Tattoo</small></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+  <nav class="menu" id="menu" aria-label="Main menu">
+    <a href="#artists">Artists</a>
+    <a href="#work">Portfolio</a>
+    <a href="#flash">Flash</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#process">Process</a>
+    <a class="opt" href="#care">Aftercare</a>
+    <a href="#booking" class="btn btn-brand">Book a consult</a>
+    <!-- lang-switch: language switcher. To add a language, add a link here and create the matching folder -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="en">EN</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ==================== Section: Hero ==================== -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <h1>Drawn slow.<br>Worn forever.</h1>
+    <p>An appointment-only tattoo studio in Port Calder. Three artists, fine line to Japanese large-scale, and every piece starts with your story.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-brand">Book a consult</a>
+      <a href="#work" class="text-link">See the work</a>
+    </div>
+  </div>
+  <div class="sheet" role="img" aria-label="A flash sheet with four classic line drawings: a swallow, a rose, a dagger and a snake">
+    <div class="sheet-grid">
+      <div class="sheet-cell"><span>No.01</span><div class="img img-dots"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-swallow"/></svg></div></div>
+      <div class="sheet-cell"><span>No.02</span><div class="img img-plain"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-rose"/></svg></div></div>
+      <div class="sheet-cell"><span>No.03</span><div class="img img-hatch"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-dagger"/></svg></div></div>
+      <div class="sheet-cell"><span>No.04</span><div class="img img-sun"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-snake"/></svg></div></div>
+    </div>
+    <div class="sheet-foot"><span>Flash Sheet Vol.07</span><span>Each one tattooed once</span></div>
+  </div>
+</section>
+
+<!-- ==================== Section: Artists ==================== -->
+<!-- Sample content: replace with real details before going live -->
+<section id="artists">
+  <div class="sec-head reveal">
+    <h2>The artists</h2>
+    <p>Three people, three very different hands. Not sure who fits? Pick "No preference" when you book and we'll match you based on your idea.</p>
+  </div>
+  <div class="artists">
+    <article class="artist reveal">
+      <div class="img img-sun" role="img" aria-label="Mo's signature piece: a wave and red sun"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-wave"/></svg></div>
+      <div class="artist-body">
+        <div class="artist-top"><h3>Mo<small>Founder</small></h3><span class="tag open">Books open</span></div>
+        <ul class="specs" aria-label="Specialties"><li>Traditional</li><li>Japanese</li></ul>
+        <p>Founded the studio after 14 years behind the machine. Bold lines, saturated color, tattoos built to stay readable for thirty years.</p>
+        <a href="#work" class="text-link" data-show-artist="mo">See his work</a>
+      </div>
+    </article>
+    <article class="artist reveal">
+      <div class="img img-dots v-fine" role="img" aria-label="Lu's signature piece: a fine line moth"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-moth"/></svg></div>
+      <div class="artist-body">
+        <div class="artist-top"><h3>Lu<small>Fine line</small></h3><span class="tag wait">Waitlist</span></div>
+        <ul class="specs" aria-label="Specialties"><li>Fine line</li><li>Small work</li></ul>
+        <p>Illustrator turned tattooer, known for single-needle botanicals and insects. Next books open in March, and you can join the waitlist now.</p>
+        <a href="#work" class="text-link" data-show-artist="lu">See her work</a>
+      </div>
+    </article>
+    <article class="artist reveal">
+      <div class="img img-smoke v-bg" role="img" aria-label="Kane's signature piece: a black and grey snake"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-snake"/></svg></div>
+      <div class="artist-body">
+        <div class="artist-top"><h3>Kane<small>Large-scale</small></h3><span class="tag open">Books open</span></div>
+        <ul class="specs" aria-label="Specialties"><li>Black and grey</li><li>Japanese</li></ul>
+        <p>Smooth grey shading and big pieces, from half sleeves to full backs. He'll map out sessions and budget with you before the first line.</p>
+        <a href="#work" class="text-link" data-show-artist="k">See his work</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== Section: Portfolio ==================== -->
+<!-- Sample content: replace with your own work and captions before going live -->
+<section class="alt" id="work">
+  <div class="sec-head reveal">
+    <h2>Portfolio</h2>
+    <p>Filter by artist or style. Click any piece to enlarge it, then use the arrow keys to browse.</p>
+  </div>
+  <div class="filters">
+    <div class="filter-row" role="group" aria-label="Filter by artist">
+      <b>Artist</b>
+      <button type="button" class="chip" data-g="artist" data-v="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-g="artist" data-v="mo" aria-pressed="false">Mo</button>
+      <button type="button" class="chip" data-g="artist" data-v="lu" aria-pressed="false">Lu</button>
+      <button type="button" class="chip" data-g="artist" data-v="k" aria-pressed="false">Kane</button>
+    </div>
+    <div class="filter-row" role="group" aria-label="Filter by style">
+      <b>Style</b>
+      <button type="button" class="chip" data-g="style" data-v="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-g="style" data-v="fine" aria-pressed="false">Fine line</button>
+      <button type="button" class="chip" data-g="style" data-v="trad" aria-pressed="false">Traditional</button>
+      <button type="button" class="chip" data-g="style" data-v="jp" aria-pressed="false">Japanese</button>
+      <button type="button" class="chip" data-g="style" data-v="bg" aria-pressed="false">Black and grey</button>
+    </div>
+  </div>
+  <p class="count" aria-live="polite">Showing <span id="count">12</span> pieces</p>
+  <div class="gallery">
+    <figure class="work" data-artist="mo" data-style="trad">
+      <button type="button" class="work-btn" aria-label="Enlarge: Homebound Swallow"></button>
+      <div class="img img-dots" role="img" aria-label="Traditional swallow with a red belly"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-swallow"/></svg></div>
+      <figcaption><b>Homebound Swallow</b><span>Mo, Traditional</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="lu" data-style="fine">
+      <button type="button" class="work-btn" aria-label="Enlarge: Night Moth"></button>
+      <div class="img img-plain v-fine" role="img" aria-label="Fine line moth with symmetrical wings"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-moth"/></svg></div>
+      <figcaption><b>Night Moth</b><span>Lu, Fine line</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="k" data-style="bg">
+      <button type="button" class="work-btn" aria-label="Enlarge: Black Rose"></button>
+      <div class="img img-smoke v-bg" role="img" aria-label="Black and grey rose with leaves"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-rose"/></svg></div>
+      <figcaption><b>Black Rose</b><span>Kane, Black and grey</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="mo" data-style="jp">
+      <button type="button" class="work-btn" aria-label="Enlarge: Wave and Sun"></button>
+      <div class="img img-sun" role="img" aria-label="Japanese wave under a red sun"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-wave"/></svg></div>
+      <figcaption><b>Wave and Sun</b><span>Mo, Japanese</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="lu" data-style="fine">
+      <button type="button" class="work-btn" aria-label="Enlarge: New Moon"></button>
+      <div class="img img-dots v-fine" role="img" aria-label="Fine line crescent moon and stars"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-moon"/></svg></div>
+      <figcaption><b>New Moon</b><span>Lu, Fine line</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="k" data-style="jp">
+      <button type="button" class="work-btn" aria-label="Enlarge: Coiled Snake"></button>
+      <div class="img img-hatch" role="img" aria-label="Japanese coiled snake with red belly scales"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-snake"/></svg></div>
+      <figcaption><b>Coiled Snake</b><span>Kane, Japanese</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="mo" data-style="trad">
+      <button type="button" class="work-btn" aria-label="Enlarge: Banner Dagger"></button>
+      <div class="img img-plain" role="img" aria-label="Traditional dagger through a red banner"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-dagger"/></svg></div>
+      <figcaption><b>Banner Dagger</b><span>Mo, Traditional</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="lu" data-style="fine">
+      <button type="button" class="work-btn" aria-label="Enlarge: Single Stem Rose"></button>
+      <div class="img img-hatch v-fine" role="img" aria-label="Fine line single stem rose"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-rose"/></svg></div>
+      <figcaption><b>Single Stem Rose</b><span>Lu, Fine line</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="k" data-style="bg">
+      <button type="button" class="work-btn" aria-label="Enlarge: Grey Moth"></button>
+      <div class="img img-smoke v-bg" role="img" aria-label="Black and grey moth"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-moth"/></svg></div>
+      <figcaption><b>Grey Moth</b><span>Kane, Black and grey</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="mo" data-style="trad">
+      <button type="button" class="work-btn" aria-label="Enlarge: Heart and Banner"></button>
+      <div class="img img-sun" role="img" aria-label="Traditional red heart with a blank banner"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-heart"/></svg></div>
+      <figcaption><b>Heart and Banner</b><span>Mo, Traditional</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="lu" data-style="fine">
+      <button type="button" class="work-btn" aria-label="Enlarge: Little Swallow"></button>
+      <div class="img img-plain v-fine" role="img" aria-label="Fine line little swallow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-swallow"/></svg></div>
+      <figcaption><b>Little Swallow</b><span>Lu, Fine line</span></figcaption>
+    </figure>
+    <figure class="work" data-artist="k" data-style="bg">
+      <button type="button" class="work-btn" aria-label="Enlarge: Dark Tide"></button>
+      <div class="img img-smoke v-bg" role="img" aria-label="Black and grey wave with a grey sun"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-wave"/></svg></div>
+      <figcaption><b>Dark Tide</b><span>Kane, Black and grey</span></figcaption>
+    </figure>
+  </div>
+  <p class="empty" id="empty" hidden>Nothing matches that combo yet. Try another filter, or book a consult and ask the artist directly.</p>
+</section>
+
+<!-- Lightbox: opens when a piece is clicked; Esc closes it, arrow keys switch pieces -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged view">
+  <button type="button" class="lb-btn lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-stage"></div>
+  <div class="lb-bar">
+    <p class="lb-cap" aria-live="polite"></p>
+    <div class="lb-nav">
+      <button type="button" class="lb-btn lb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="lb-btn lb-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ==================== Section: Flash ==================== -->
+<!-- Sample content: replace with real details before going live -->
+<section id="flash">
+  <div class="sec-head reveal">
+    <h2>Available flash</h2>
+    <p>Designs that are already drawn, at a fixed price, with a little wiggle room on size. Each one gets tattooed once, then it comes off the wall.</p>
+  </div>
+  <div class="flashes">
+    <article class="flash reveal">
+      <div class="img img-dots" role="img" aria-label="Flash design: Homebound Swallow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-swallow"/></svg></div>
+      <div class="flash-body">
+        <h3>Homebound Swallow</h3><p class="price">$180</p>
+        <p class="meta">About 3 in, by Mo</p>
+        <a href="#booking" class="btn" data-flash="Homebound Swallow" data-artist="Mo">Claim this one</a>
+      </div>
+    </article>
+    <article class="flash reveal">
+      <div class="img img-plain v-fine" role="img" aria-label="Flash design: Fine Line Moth"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-moth"/></svg></div>
+      <div class="flash-body">
+        <h3>Fine Line Moth</h3><p class="price">$150</p>
+        <p class="meta">About 2.5 in, by Lu</p>
+        <a href="#booking" class="btn" data-flash="Fine Line Moth" data-artist="Lu">Claim this one</a>
+      </div>
+    </article>
+    <article class="flash reveal">
+      <div class="img img-hatch" role="img" aria-label="Flash design: Banner Dagger"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-dagger"/></svg></div>
+      <div class="flash-body">
+        <h3>Banner Dagger</h3><p class="price">$220</p>
+        <p class="meta">About 4 in, by Mo</p>
+        <a href="#booking" class="btn" data-flash="Banner Dagger" data-artist="Mo">Claim this one</a>
+      </div>
+    </article>
+    <article class="flash reveal">
+      <div class="img img-smoke v-bg" role="img" aria-label="Flash design: Black and Grey Snake"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-snake"/></svg></div>
+      <div class="flash-body">
+        <h3>Black and Grey Snake</h3><p class="price">$300</p>
+        <p class="meta">About 5 in, by Kane</p>
+        <a href="#booking" class="btn" data-flash="Black and Grey Snake" data-artist="Kane">Claim this one</a>
+      </div>
+    </article>
+    <article class="flash reveal">
+      <div class="img img-sun" role="img" aria-label="Flash design: Little Wave"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-wave"/></svg></div>
+      <div class="flash-body">
+        <h3>Little Wave</h3><p class="price">$170</p>
+        <p class="meta">About 3 in, by Mo</p>
+        <a href="#booking" class="btn" data-flash="Little Wave" data-artist="Mo">Claim this one</a>
+      </div>
+    </article>
+    <article class="flash reveal">
+      <div class="img img-dots v-fine" role="img" aria-label="Flash design: Moon and Star"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-moon"/></svg></div>
+      <div class="flash-body">
+        <h3>Moon and Star</h3><p class="price">$120</p>
+        <p class="meta">About 1.5 in, by Lu</p>
+        <a href="#booking" class="btn" data-flash="Moon and Star" data-artist="Lu">Claim this one</a>
+      </div>
+    </article>
+  </div>
+  <p class="flash-note reveal">Flash prices include the design, and small color tweaks are fine. Reworking the composition makes it a custom piece, quoted at the hourly rate.</p>
+</section>
+
+<!-- ==================== Section: Pricing ==================== -->
+<section class="alt" id="pricing">
+  <div class="sec-head reveal">
+    <h2>Pricing</h2>
+    <p>Every piece is priced on size, placement and detail. You get a clear quote after your consult, and it never goes up mid-session.</p>
+  </div>
+  <!-- Sample content: replace with real details before going live -->
+  <div class="prices reveal">
+    <div class="price-cell"><h3>Shop minimum</h3><p class="num">$120</p><p>Covers small pieces up to 2 in, setup and supplies included.</p></div>
+    <div class="price-cell"><h3>Hourly rate</h3><p class="num">$180<small>per hour</small></p><p>Medium and large work is billed on actual tattoo time.</p></div>
+    <div class="price-cell"><h3>Full day</h3><p class="num">$1,000<small>about 6 hrs</small></p><p>Best for sleeves, backs and other multi-session pieces.</p></div>
+    <div class="price-cell hl"><h3>Deposit</h3><p class="num">$100</p><p>Paid when you lock in a date, then taken off your final total.</p></div>
+  </div>
+  <p class="price-foot reveal">Deposits hold your time and cover drawing prep. Cancel or no-show within 72 hours and the deposit is forfeited; give us notice and you can reschedule once. Touch-ups are free within three months.</p>
+</section>
+
+<!-- ==================== Section: Process ==================== -->
+<section id="process">
+  <div class="sec-head reveal">
+    <h2>How it works</h2>
+    <p>First tattoo nerves usually come from not knowing what happens next. Here is the whole thing, start to finish.</p>
+  </div>
+  <ol class="steps">
+    <li class="step reveal"><h3>Consult</h3><p>Send the form or a DM with your idea, placement and rough size. We reply within two days.</p></li>
+    <li class="step reveal"><h3>Design</h3><p>Your artist sketches it up and revises until you love it, then you settle on final size.</p></li>
+    <li class="step reveal"><h3>Deposit and date</h3><p>Pay the deposit to hold your slot. We'll send prep notes: sleep well, eat first.</p></li>
+    <li class="step reveal"><h3>Tattoo day</h3><p>We place the stencil and only start once you're happy. Single-use needles, breaks whenever you want.</p></li>
+    <li class="step reveal"><h3>Heal and touch up</h3><p>Leave with aftercare instructions, message us anytime, and get a free touch-up within three months.</p></li>
+  </ol>
+</section>
+
+<!-- ==================== Section: Aftercare and age and health rules ==================== -->
+<section class="alt" id="care">
+  <div class="care-wrap">
+    <div class="reveal">
+      <h2>Aftercare</h2>
+      <div class="care">
+        <details open>
+          <summary>Days 1 to 3</summary>
+          <ul>
+            <li>Remove the wrap when your artist says to, then wash gently with warm water and fragrance-free soap.</li>
+            <li>Pat dry with a clean paper towel. No rubbing with a cloth towel.</li>
+            <li>Apply a thin layer of aftercare balm and let the skin breathe.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Days 4 to 14</summary>
+          <ul>
+            <li>Peeling and itching are normal. Don't scratch or pick.</li>
+            <li>Skip baths, pools, hot tubs, saunas and long hours in the sun.</li>
+            <li>Wear loose clothing to cut down on friction.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>After the first month</summary>
+          <ul>
+            <li>Use sunscreen outdoors so lines and color stay crisp for longer.</li>
+            <li>See patchy spots or uneven lines? Book your free touch-up within three months.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>When to contact us</summary>
+          <ul>
+            <li>Spreading redness, heat or pus: see a doctor first, then let us know.</li>
+            <li>Anything else you're unsure about, just send your artist a photo.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    <!-- Age and health rules: adjust these to follow your local laws (minimum age, parental consent, ID requirements) and confirm before going live -->
+    <aside class="rules reveal" aria-labelledby="rules-title">
+      <h3 id="rules-title">Age and health</h3>
+      <div class="age"><strong>18+</strong><p>We only tattoo clients 18 and over. Bring a valid photo ID to your appointment.</p></div>
+      <ul>
+        <li>We don't tattoo during pregnancy or while breastfeeding.</li>
+        <li>Tell us at your consult about diabetes, blood clotting issues, heart conditions or a history of keloids.</li>
+        <li>No alcohol in the 24 hours before your session. We can't tattoo anyone who is intoxicated.</li>
+        <li>Sunburn, cuts or rashes on the area need to heal fully before we start.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== Section: Reviews ==================== -->
+<section id="reviews">
+  <div class="sec-head reveal">
+    <h2>Word of mouth</h2>
+    <p>A few notes from Google reviews and Instagram DMs.</p>
+  </div>
+  <!-- Sample content: replace with real client reviews before going live -->
+  <div class="reviews">
+    <figure class="review reveal">
+      <blockquote>I was a nervous wreck for my first tattoo. Mo kept me talking about old diners in town and suddenly it was done. A year later the swallow still looks razor sharp.</blockquote>
+      <figcaption><b>Jordan P.</b>Traditional swallow, forearm</figcaption>
+    </figure>
+    <figure class="review reveal">
+      <blockquote>Two months on Lu's waitlist and worth every day. She tried the stencil at a few angles first, and the final placement looks better than what I had in mind.</blockquote>
+      <figcaption><b>Ana R.</b>Fine line botanical, collarbone</figcaption>
+    </figure>
+    <figure class="review reveal">
+      <blockquote>My half sleeve took four sessions and Kane laid out the plan and cost up front every time. No surprises. The grey shading looks even better in person.</blockquote>
+      <figcaption><b>Marcus T.</b>Black and grey, half sleeve</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== Section: Booking form ==================== -->
+<section class="alt" id="booking">
+  <div class="booking">
+    <div class="reveal">
+      <h2>Book a consult</h2>
+      <p class="intro">Tell us what you have in mind. Your artist will reply within two business days with a quote and open dates. In a hurry? Call or message us.</p>
+      <p class="deposit"><b>About deposits:</b> once the design and date are set, a $100 deposit confirms your booking. It comes off your total on the day.</p>
+      <div class="contact-btns">
+        <a href="tel:+15550123456" class="btn btn-brand">Call (555) 012-3456</a>
+        <!-- The WhatsApp button can be swapped for LINE, Messenger or Instagram: just change the link and label -->
+        <a href="https://wa.me/15550123456" class="btn" target="_blank" rel="noopener">WhatsApp us</a>
+        <a href="https://maps.google.com/?q=2140+Harbor+Avenue+Suite+2+Port+Calder+OR+97365" class="btn" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <address class="contact-info">
+        <span>2140 Harbor Avenue, Suite 2, Port Calder, OR 97365</span>
+        <a href="mailto:hello@inkisle.example">hello@inkisle.example</a>
+        <span>By appointment, Tuesday to Sunday 12 pm–9 pm</span>
+      </address>
+    </div>
+    <!--
+      This form uses Formspree (the free plan includes 50 submissions a month):
+      1. Sign up at https://formspree.io and create a new form
+      2. Replace your-form-id in the action below with your form ID
+      3. Formspree emails you to confirm your address after the first submission
+      The free plan doesn't support file uploads, so clients describe or link their references; they can send images once you reply.
+    -->
+    <form class="form reveal" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-contact">How to reach you<small>Phone, email or Instagram</small></label><input id="f-contact" name="contact" required></div>
+      <div class="field">
+        <label for="f-artist">Artist</label>
+        <select id="f-artist" name="artist">
+          <option>No preference</option>
+          <option>Mo</option>
+          <option>Lu</option>
+          <option>Kane</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-style">Style</label>
+        <select id="f-style" name="style">
+          <option value="">Choose one</option>
+          <option>Fine line</option>
+          <option>Traditional</option>
+          <option>Japanese</option>
+          <option>Black and grey</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field full" id="flash-field">
+        <label for="f-flash">Flash design<small>Pick one and you can skip the idea box</small></label>
+        <select id="f-flash" name="flash">
+          <option value="">None, I want something custom</option>
+          <option>Homebound Swallow</option>
+          <option>Fine Line Moth</option>
+          <option>Banner Dagger</option>
+          <option>Black and Grey Snake</option>
+          <option>Little Wave</option>
+          <option>Moon and Star</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-place">Placement</label><input id="f-place" name="placement" placeholder="e.g. inner left forearm"></div>
+      <div class="field">
+        <label for="f-size">Size</label>
+        <select id="f-size" name="size">
+          <option value="">Choose one</option>
+          <option>Under 2 in</option>
+          <option>2 to 4 in</option>
+          <option>4 to 8 in</option>
+          <option>Over 8 in or large-scale</option>
+        </select>
+      </div>
+      <div class="field full"><label for="f-idea">Your idea</label><textarea id="f-idea" name="idea" placeholder="What you want, what it means to you, the mood you're after"></textarea></div>
+      <div class="field full"><label for="f-ref">Reference notes</label><textarea id="f-ref" name="references" placeholder="Paste links to reference images, or describe the linework and colors you like"></textarea></div>
+      <label class="check full"><input type="checkbox" name="age_confirmed" value="yes" required>I'm 18 or older and I agree to the deposit policy</label>
+      <button type="submit" class="btn btn-brand">Send request</button>
+      <p class="form-note full">Sending this form doesn't lock in a date. Your slot is held once your artist replies and the deposit is paid. We only use your details to get back to you.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ==================== Section: Footer ==================== -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a href="#top" class="logo"><b>Ink Isle</b><small>Tattoo</small></a>
+      <p>Appointment-only tattoo studio in Port Calder, Oregon. Fine line, traditional, Japanese, and black and grey.</p>
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Threads</a>
+      </div>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <address>
+        <a href="https://maps.google.com/?q=2140+Harbor+Avenue+Suite+2+Port+Calder+OR+97365" target="_blank" rel="noopener">2140 Harbor Avenue, Suite 2<br>Port Calder, OR 97365</a><br>
+        Phone <a href="tel:+15550123456">(555) 012-3456</a><br>
+        <a href="mailto:hello@inkisle.example">hello@inkisle.example</a>
+      </address>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <p>Tuesday to Sunday 12 pm–9 pm<br>Closed Mondays, appointment only</p>
+    </div>
+  </div>
+  <p class="copy">© <span id="y"></span> Ink Isle Tattoo</p>
+  <p class="f-lang"><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+</footer>
+
+<!-- Sticky mobile call-to-action bar -->
+<div class="sticky-cta"><a href="#booking" class="btn btn-brand">Book a consult</a></div>
+
+<script>
+(function () {
+  var d = document, header = d.querySelector('.site-header'), burger = d.querySelector('.burger'), menu = d.getElementById('menu');
+
+  // Header background on scroll
+  function onScroll() { header.classList.toggle('scrolled', scrollY > 30 || menu.classList.contains('open')); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Burger menu
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    onScroll();
+  }
+  burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  // Fade in on scroll
+  var targets = d.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) targets.forEach(function (el) { el.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  // Portfolio filters: artist and style combine
+  var works = [].slice.call(d.querySelectorAll('.work')), chips = d.querySelectorAll('.chip'), sel = { artist: 'all', style: 'all' };
+  function apply() {
+    var n = 0;
+    works.forEach(function (w) {
+      w.hidden = (sel.artist !== 'all' && w.dataset.artist !== sel.artist) || (sel.style !== 'all' && w.dataset.style !== sel.style);
+      if (!w.hidden) n++;
+    });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', sel[c.dataset.g] === c.dataset.v); });
+    d.getElementById('count').textContent = n; d.getElementById('empty').hidden = n > 0;
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { sel[c.dataset.g] = c.dataset.v; apply(); }); });
+  d.querySelectorAll('[data-show-artist]').forEach(function (a) {
+    a.addEventListener('click', function () { sel.artist = a.dataset.showArtist; sel.style = 'all'; apply(); });
+  });
+
+  // Lightbox: click to open, arrow keys to switch, Esc to close, Tab stays inside
+  var lb = d.getElementById('lightbox'), stage = lb.querySelector('.lb-stage'), cap = lb.querySelector('.lb-cap'), list = [], cur = 0, opener = null;
+  function show(i) {
+    cur = (i + list.length) % list.length;
+    stage.replaceChildren(list[cur].querySelector('.img').cloneNode(true));
+    var b = d.createElement('b'), s = d.createElement('span');
+    b.textContent = list[cur].querySelector('figcaption b').textContent;
+    s.textContent = list[cur].querySelector('figcaption span').textContent + ', ' + (cur + 1) + ' / ' + list.length;
+    cap.replaceChildren(b, s);
+  }
+  works.forEach(function (w) {
+    w.querySelector('.work-btn').addEventListener('click', function () {
+      list = works.filter(function (x) { return !x.hidden; }); opener = this;
+      show(list.indexOf(w)); lb.showModal(); lb.querySelector('.lb-close').focus();
+    });
+  });
+  lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+  lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) lb.close(); });
+  lb.addEventListener('close', function () { if (opener) opener.focus(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+    else if (e.key === 'Tab') {
+      var f = lb.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // "Claim this one": preselect the flash design and artist in the form
+  var fFlash = d.getElementById('f-flash'), fArtist = d.getElementById('f-artist');
+  d.querySelectorAll('[data-flash]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      fFlash.value = a.dataset.flash; fArtist.value = a.dataset.artist;
+      d.getElementById('flash-field').classList.add('flash-picked');
+    });
+  });
+  fFlash.addEventListener('change', function () { d.getElementById('flash-field').classList.remove('flash-picked'); });
+
+  d.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+</body>
+</html>

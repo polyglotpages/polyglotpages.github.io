@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ⚠ NOTE FOR BUYERS: healthcare advertising rules
+  Dental and medical advertising is regulated in most places (for example by the FTC and
+  your state dental board in the US, or the GDC and ASA in the UK). When you edit the copy, avoid
+  words such as "best", "No. 1", "guaranteed", "painless", "permanent cure" or "100%",
+  and leave out before/after photos, patient testimonials and discount offers unless your local
+  rules allow them. Keep the content objective and factual, and ask someone familiar with your
+  local healthcare advertising rules to review it before going live.
+-->
+<title>Harbor Dental | Family Dental Care in Portland, OR</title>
+<meta name="description" content="Harbor Dental is a family dental practice in Portland, OR, offering general dentistry, pediatric dentistry, gum care, implants, orthodontics and whitening. Book online or by phone.">
+<meta property="og:title" content="Harbor Dental | Family Dental Care in Portland, OR">
+<meta property="og:description" content="General, pediatric and gum care, implants, orthodontics and whitening. See our hours, meet our dentists and find directions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F5E58">
+<!-- Language versions (SEO): after launch, replace each href with the full URL, e.g. https://www.yourbusiness.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Harbor Dental",
+  "telephone": "+1-555-012-3456",
+  "url": "https://example.com/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "128 Maple Street, Suite 100",
+    "addressLocality": "Portland",
+    "addressRegion": "OR",
+    "postalCode": "97205",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "12:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "14:00", "closes": "17:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "18:30", "closes": "21:00" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   THEME SETTINGS: change these to restyle the whole site
+   ============================================================ */
+:root {
+  --brand: #0F5E58;          /* Brand color: deep teal (buttons, key text); for another specialty try medical blue #1E4F8A */
+  --brand-ink: #F4F8F7;      /* Text color on top of the brand color */
+  --brand-deep: #0B403C;     /* Deep brand shade (hover states, dark panel) */
+  --brand-soft: #E4EEEC;     /* Light brand tint (pale backgrounds, placeholder art) */
+  --bg: #F5F7F6;             /* Page background (porcelain white) */
+  --surface: #FBFCFB;        /* Surfaces (table, menus, alternating sections) */
+  --text: #17252A;           /* Main text (deep ink with a teal cast) */
+  --muted: #4E5D63;          /* Secondary text */
+  --line: #DCE3E1;           /* 1px dividers and borders */
+  --closed: #8A5A12;         /* Color of the "Closed" label (passes AA on light backgrounds) */
+  --shadow: 0 12px 32px -16px color-mix(in srgb, var(--text) 8%, transparent); /* The one soft shadow used site-wide (dropdowns) */
+  --radius: 10px;            /* Corner radius for large elements (images, table frame, dark panel) */
+  --radius-sm: 6px;          /* Corner radius for small elements (tags, menu items) */
+  --radius-btn: 8px;         /* Button corner radius (no pill shapes) */
+  --font-heading: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* Heading font */
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; /* Body font (humanist, easy to read at small sizes) */
+  --section-y: clamp(5rem, 11vw, 8.5rem); /* Vertical padding for each section */
+  --max: 1160px;             /* Maximum content width */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
+p, li, dd { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: var(--radius-sm); }
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+section { padding-block: var(--section-y); }
+.sec-head { max-width: 36em; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.sec-head h2, .sched-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); font-weight: 500; }
+.sec-head p { color: var(--muted); margin-top: .75rem; }
+
+/* Screen-reader-only text (hidden on screen; the heading and anchor stay) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Skip to main content (appears when keyboard users press Tab) */
+.skip { position: fixed; left: 1rem; top: .75rem; z-index: 100; padding: .6rem 1rem; border-radius: var(--radius-btn); background: var(--brand); color: var(--brand-ink); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+main:focus { outline: none; }
+.skip:hover { background: var(--brand-deep); }
+.skip:active { opacity: .85; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.4rem; border-radius: var(--radius-btn); font-weight: 500; line-height: 1.3; border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; }
+.btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: var(--brand-deep); }
+.btn:active { transform: translateY(1px); }
+a:not(.btn):active { opacity: .7; }
+.btn-ghost { border-color: color-mix(in srgb, var(--brand) 45%, transparent); color: var(--brand); background: transparent; }
+.btn-ghost:hover { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 6%, transparent); }
+
+/* ---------- Header ---------- */
+/* Without JS the header always has a background (never transparent over content) */
+html:not(.js) .site-header { background: var(--surface); border-bottom-color: var(--line); }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
+.site-header.scrolled { background: color-mix(in srgb, var(--surface) 96%, transparent); border-bottom-color: var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: .6rem; font: 500 1.0625rem/1 var(--font-heading); }
+.logo-mark { width: 2rem; height: 2rem; border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; }
+.logo-mark svg { width: 1.15rem; height: 1.15rem; }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: .9375rem; }
+.nav-links a:not(.btn) { color: var(--muted); transition: color .2s; }
+.nav-links a:not(.btn):hover { color: var(--brand); }
+.nav-links .btn { min-height: 40px; padding: .5rem 1.1rem; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-btn); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .2s; }
+.menu-btn:hover { border-color: var(--brand); }
+.menu-btn:active { transform: translateY(1px); }
+.menu-btn span { display: block; width: 18px; height: 1.5px; margin: 4px auto; background: currentColor; transition: transform .3s, opacity .3s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+@media (max-width: 760px) {
+  .js .menu-btn { display: block; }
+  .js .nav-links { position: absolute; top: 72px; left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .js .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+  .js .nav-links a:not(.btn) { padding: .75rem 1rem; border-radius: var(--radius-sm); }
+  .js .nav-links .btn { margin-top: .5rem; min-height: 48px; }
+  /* Without JS: the menu opens up as a wrapping row of links */
+  html:not(.js) .site-header { position: sticky; top: 0; }
+  html:not(.js) .nav { height: auto; flex-wrap: wrap; padding-block: .75rem; }
+  html:not(.js) .nav-links { flex-wrap: wrap; gap: .25rem 1rem; }
+  html:not(.js) .nav-links a:not(.btn) { padding-block: .5rem; }
+  html:not(.js) .hero { padding-top: 2.5rem; }
+}
+
+/* ---------- Placeholder art ---------- */
+/* Replace with a photo: .img-hero { background: url(images/clinic.jpg) center/cover; }
+   A 4:5 portrait shot of a treatment room works best. If you switch to an img tag, add width/height and fetchpriority="high", and delete .img-hero::before/::after. */
+/* Replace with a photo: .img-doc1 { background: url(images/doctor-1.jpg) center/cover; } (same for .img-doc2 and .img-doc3)
+   Use 4:5 head-and-shoulders portraits. If you switch to an img tag, add width/height and loading="lazy". */
+.img { position: relative; overflow: hidden; background-color: var(--brand-soft); }
+/* Treatment room sketch: large window (with mullions), slanting light, pendant lamp, side view of the dental chair, low cabinet and floor */
+.img-hero {
+  border-radius: var(--radius); aspect-ratio: 4 / 5;
+  background:
+    /* Pendant lamp: cord, dome shade and soft glow */
+    linear-gradient(var(--brand-deep), var(--brand-deep)) 74% 0 / 1.5px 27% no-repeat,
+    radial-gradient(farthest-side at 50% 100%, var(--brand-deep) 0 97%, transparent 100%) 78.2% 27.9% / 15% 5% no-repeat,
+    radial-gradient(28% 16% at 74% 36%, color-mix(in srgb, var(--surface) 55%, transparent), transparent 100%),
+    /* Window mullions */
+    linear-gradient(color-mix(in srgb, var(--brand) 22%, var(--brand-soft)), color-mix(in srgb, var(--brand) 22%, var(--brand-soft))) 27.6% 12% / 3px 50% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 22%, var(--brand-soft)), color-mix(in srgb, var(--brand) 22%, var(--brand-soft))) 10% 26% / 44% 3px no-repeat,
+    /* Daylight in the window */
+    linear-gradient(165deg, var(--surface), color-mix(in srgb, var(--surface) 70%, var(--brand-soft))) 10% 12% / 44% 50% no-repeat,
+    /* Low cabinet under the window */
+    linear-gradient(color-mix(in srgb, var(--brand) 28%, var(--brand-soft)), color-mix(in srgb, var(--brand) 28%, var(--brand-soft))) 6% 60% / 40% 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 9%, var(--brand-soft)), color-mix(in srgb, var(--brand) 9%, var(--brand-soft))) 6% 71.4% / 40% 16% no-repeat,
+    /* Light falling across the room */
+    linear-gradient(118deg, transparent 38%, color-mix(in srgb, var(--surface) 38%, transparent) 50%, transparent 66%),
+    /* Wall and floor */
+    linear-gradient(180deg, color-mix(in srgb, var(--brand-soft) 70%, var(--surface)) 0 74%, color-mix(in srgb, var(--brand) 16%, var(--brand-soft)) 74%);
+}
+/* Dental chair: reclined backrest */
+.img-hero::before { content: ""; position: absolute; right: 22%; bottom: 33%; width: 9%; height: 26%; border-radius: var(--radius); background: var(--brand-deep); transform: rotate(30deg); transform-origin: 50% 100%; }
+/* Dental chair: seat and base */
+.img-hero::after { content: ""; position: absolute; right: 21%; bottom: 18%; width: 38%; height: 18%; border-radius: var(--radius) var(--radius) 0 0;
+  background:
+    linear-gradient(var(--brand), var(--brand)) 0 0 / 100% 36% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 70%, var(--brand-deep)), color-mix(in srgb, var(--brand) 70%, var(--brand-deep))) 50% 100% / 14% 64% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 70%, var(--brand-deep)), color-mix(in srgb, var(--brand) 70%, var(--brand-deep))) 50% 100% / 46% 9% no-repeat; }
+/* Dentist photo frame: 4:5 frame with soft light and a faint shoulder line marking where a head-and-shoulders photo goes (no figure drawn) */
+.img-doc { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.img-doc::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: radial-gradient(62% 100% at 50% 100%, color-mix(in srgb, var(--brand) 16%, transparent) 0 70%, transparent 100%); }
+.img-doc1 { background: radial-gradient(70% 45% at 28% 22%, color-mix(in srgb, var(--surface) 80%, transparent), transparent 100%), linear-gradient(180deg, var(--brand-soft), color-mix(in srgb, var(--brand) 26%, var(--brand-soft))); }
+.img-doc2 { background: radial-gradient(70% 45% at 74% 20%, color-mix(in srgb, var(--surface) 80%, transparent), transparent 100%), linear-gradient(180deg, color-mix(in srgb, var(--brand-soft) 70%, var(--surface)), color-mix(in srgb, var(--brand) 20%, var(--brand-soft))); }
+.img-doc3 { background: radial-gradient(80% 40% at 50% 14%, color-mix(in srgb, var(--surface) 75%, transparent), transparent 100%), linear-gradient(180deg, var(--brand-soft), color-mix(in srgb, var(--brand) 32%, var(--brand-soft))); }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: calc(72px + clamp(2.5rem, 6vw, 5rem)); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-areas: "copy art" "today art"; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 2.5rem; align-items: start; }
+.hero-copy { grid-area: copy; padding-top: clamp(0rem, 3vw, 2.5rem); }
+.img-hero { grid-area: art; }
+.today-card { grid-area: today; }
+.hero h1 { font-size: clamp(2.125rem, 4.6vw, 3.25rem); font-weight: 500; line-height: 1.22; max-width: 12em; }
+.hero-sub { color: var(--muted); font-size: 1.125rem; max-width: 30em; margin-top: 1.25rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.75rem; color: var(--muted); font-size: .9375rem; }
+.hero-facts li { display: inline-flex; align-items: flex-start; gap: .5rem; min-width: 0; }
+.hero-facts svg { width: 14px; height: 14px; flex: none; margin-top: calc((1lh - 14px) / 2); color: var(--brand); }
+/* Today's hours board */
+.today-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem .75rem; }
+.today-card h2 { font-size: 1rem; font-weight: 500; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.today-card h2 small { font: 400 .875rem var(--font-body); color: var(--muted); }
+.today-card li { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding-block: .75rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.today-card li + li { border-top: 1px solid var(--line); }
+.today-card li b { font-weight: 500; }
+.today-card li span { color: var(--muted); line-height: 1.5; font-size: .875rem; }
+.today-card .tag { font-style: normal; white-space: nowrap; font-size: .8125rem; padding: .15rem .55rem; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--brand-deep); }
+.today-card li.off b, .today-card li.off .tag { color: var(--closed); }
+.today-card li.off .tag { background: color-mix(in srgb, var(--closed) 9%, var(--surface)); }
+.today-card li.now .tag { background: var(--brand); color: var(--brand-ink); }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; row-gap: 2rem; }
+  .hero-copy, .img-hero, .today-card { grid-area: auto; }
+  /* Phones: today's hours sit below the buttons, before the image */
+  .hero-copy { order: 1; padding-top: 0; }
+  .today-card { order: 2; }
+  .img-hero { order: 3; aspect-ratio: auto; height: 220px; }
+  .img-hero::before { height: 38%; width: 6%; }
+  .img-hero::after { width: 34%; }
+}
+@media (max-width: 600px) {
+  /* Phones: both buttons full width, primary on top */
+  .hero-cta { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .4rem 1.5rem; }
+  .today-card { padding-inline: 1.1rem; }
+}
+
+/* ---------- Services (two-column list) ---------- */
+.svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 5rem); }
+.svc { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-content: start; column-gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.svc:nth-child(-n+2) { border-top: 1px solid var(--line); }
+.svc svg { width: 20px; height: 20px; margin-top: .3rem; color: var(--brand); }
+.svc h3 { font-size: 1.125rem; }
+.svc p { grid-column: 2; color: var(--muted); font-size: .9375rem; margin-top: .25rem; }
+@media (max-width: 760px) {
+  .svc-list { grid-template-columns: minmax(0, 1fr); }
+  .svc:nth-child(2) { border-top: 0; }
+  .svc { padding-block: 1.1rem; }
+}
+
+/* ---------- Our dentists ---------- */
+.team { background: var(--surface); border-block: 1px solid var(--line); }
+.doc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.doc-body { padding-top: 1.25rem; }
+.doc h3 { font-size: 1.25rem; font-weight: 500; }
+.doc-role { font-size: .875rem; color: var(--brand); margin-top: .1rem; }
+.doc dl { margin-top: 1rem; font-size: .9375rem; }
+.doc dl > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--line); }
+.doc dt { color: var(--muted); }
+.doc dd span { display: block; }
+@media (max-width: 860px) { .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } .doc { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.25rem; align-items: start; } .doc-body { padding-top: 0; } }
+/* Education: listed below on wider screens; under 400px the photo is hidden and the degree joins the role line */
+.doc-edu { display: none; }
+@media (max-width: 400px) { .doc { display: block; } .doc .img-doc, .doc .edu { display: none; } .doc-edu { display: inline; } .doc dl > div { gap: .75rem; } }
+
+/* ---------- Office hours table ---------- */
+.sched-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; }
+.today-is { font: 500 1.125rem/1.4 var(--font-heading); color: var(--brand); }
+.sched-intro { color: var(--muted); max-width: 36em; margin: .75rem 0 clamp(2rem, 4vw, 3rem); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.schedule { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; text-align: center; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.schedule th, .schedule td { padding: 1.1rem .6rem; border-bottom: 1px solid var(--line); }
+.schedule thead th { font: 500 .9375rem var(--font-body); color: var(--muted); }
+.schedule tbody th { text-align: left; padding-left: 1.5rem; white-space: nowrap; font-weight: 500; }
+.schedule tbody th small { display: block; font-size: .875rem; font-weight: 400; color: var(--muted); }
+/* Sticky first column: when the table scrolls sideways (no JS), session names stay visible */
+.schedule tr > :first-child { position: sticky; left: 0; background: var(--surface); }
+.schedule tbody tr:last-child > * { border-bottom: 0; }
+.schedule .off { color: var(--closed); font-size: .9375rem; }
+.schedule .today { background: color-mix(in srgb, var(--brand) 7%, var(--surface)); font-weight: 500; }
+.schedule thead .today { background: var(--brand); color: var(--brand-ink); }
+.schedule thead .today::after { content: "Today"; display: block; font-size: .8125rem; font-weight: 400; }
+.table-note { margin-top: 1.25rem; font-size: .875rem; color: var(--muted); }
+.scroll-hint { display: none; font-size: .875rem; color: var(--muted); margin-bottom: .5rem; }
+/* Phones: a day-by-day list built by JS from the same table (without JS the table stays) */
+.sched-list { display: none; border-top: 1px solid var(--line); }
+.sched-list details { border-bottom: 1px solid var(--line); }
+.sched-list summary { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem .25rem; cursor: pointer; list-style: none; font-weight: 500; }
+.sched-list summary::-webkit-details-marker { display: none; }
+.sched-list summary::after { content: ""; flex: none; width: .45em; height: .45em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.sched-list details[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.sched-list summary:hover { color: var(--brand); }
+.sched-list summary em { font-style: normal; font-size: .8125rem; font-weight: 400; padding: .1rem .5rem; border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); }
+.sched-list summary small { margin-inline-start: auto; color: var(--muted); font-size: .875rem; font-weight: 400; text-align: end; }
+.sched-list ul { padding: 0 .25rem 1rem; }
+.sched-list li { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: .75rem; padding-block: .4rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.sched-list li span { color: var(--muted); }
+.sched-list li.off, .sched-list li.off span { color: var(--closed); }
+@media (max-width: 760px) {
+  html:not(.js) .scroll-hint { display: block; }
+  .js .table-scroll { display: none; }
+  .js .sched-list { display: block; }
+}
+
+/* ---------- First visit + FAQ ---------- */
+.guide-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+.checklist h3, .faq h3 { font-size: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.checklist li { display: flex; gap: .9rem; padding-block: .9rem; border-bottom: 1px solid var(--line); }
+.checklist li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc((1lh - 6px) / 2); background: var(--brand); }
+.checklist small { display: block; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-weight: 500; }
+.faq summary:hover { color: var(--brand); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 14px; height: 14px; margin-top: .45rem; background: linear-gradient(var(--brand), var(--brand)) center / 100% 1.5px no-repeat, linear-gradient(var(--brand), var(--brand)) center / 1.5px 100% no-repeat; transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 1.25rem; color: var(--muted); max-width: 36em; }
+@media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Directions (opens with the address in large type) ---------- */
+.access { background: var(--surface); border-top: 1px solid var(--line); }
+.access-head { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.access-addr { font: 500 clamp(1.75rem, 4vw, 2.25rem)/1.35 var(--font-heading); max-width: 24em; text-wrap: balance; word-break: keep-all; }
+.access-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.access-info > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.access-info > div:last-child { border-bottom: 1px solid var(--line); }
+.access-info h3 { font: 500 1rem/1.8 var(--font-body); color: var(--brand); }
+.access-info p { color: var(--muted); }
+.access-cta { padding: clamp(1.75rem, 4vw, 2.5rem); background: var(--brand-deep); color: var(--brand-ink); border-radius: var(--radius); display: grid; gap: 1rem; }
+.access-cta h3 { font-size: 1.375rem; }
+.access-cta p { color: color-mix(in srgb, var(--brand-ink) 86%, transparent); }
+.access-cta .btn-primary { background: var(--brand-ink); color: var(--brand-deep); }
+.access-cta .btn-primary:hover { background: var(--brand-soft); }
+.access-cta .btn-ghost { color: var(--brand-ink); border-color: color-mix(in srgb, var(--brand-ink) 45%, transparent); }
+.access-cta .btn-ghost:hover { border-color: var(--brand-ink); background: color-mix(in srgb, var(--brand-ink) 8%, transparent); }
+.access-cta :focus-visible { outline-color: var(--brand-ink); }
+.access-cta .row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+@media (max-width: 860px) { .access-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Phones: the sticky bar already has a solid booking button, so the one in the dark panel becomes an outline */
+@media (max-width: 760px) { .access-cta .btn-primary { background: transparent; color: var(--brand-ink); border-color: color-mix(in srgb, var(--brand-ink) 70%, transparent); } .access-cta .btn-primary:hover { background: color-mix(in srgb, var(--brand-ink) 8%, transparent); } }
+@media (max-width: 400px) { .access-info > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--text); color: color-mix(in srgb, var(--surface) 80%, transparent); padding-block: 4rem 2rem; font-size: .9375rem; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; }
+.site-footer .logo { color: var(--surface); margin-bottom: 1rem; }
+.site-footer h2 { color: var(--surface); font-size: 1rem; margin-bottom: .6rem; }
+.site-footer a:hover { color: var(--surface); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer :focus-visible { outline-color: var(--surface); }
+.social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .8rem; }
+.social a { text-decoration: underline; text-underline-offset: 3px; }
+.foot-bottom { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--surface) 15%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .875rem; }
+.foot-hours-short { display: none; }
+/* Phones: hide quick links and shorten office hours to a one-line summary */
+@media (max-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .foot-links, .foot-hours { display: none; } .foot-hours-short { display: block; } }
+
+/* ---------- Sticky mobile buttons ---------- */
+.mobile-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .6rem; position: fixed; inset: auto 0 0; z-index: 60; padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .mobile-bar .btn { padding: .6rem 1rem; }
+  /* Keep the bottom bar hidden while the hero buttons are on screen (one solid button per screen); always shown without JS */
+  .js .mobile-bar { transform: translateY(110%); transition: transform .3s ease; }
+  .js .mobile-bar.show { transform: none; }
+  body { padding-bottom: 76px; }
+}
+
+/* ---------- Hero entrance (the only animation on the page) ---------- */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==================== Language switcher (lang-switch) ==================== */
+.nav > .logo { margin-inline-end: auto; flex-shrink: 0; white-space: nowrap; }
+.lang-switch { display: flex; align-items: center; gap: .1rem; flex: none; margin-inline-start: .5rem; padding-inline-start: .6rem; border-inline-start: 1px solid var(--line); font: 400 .8rem/1 var(--font-body); letter-spacing: normal; }
+.lang-switch a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: .3rem; border-radius: var(--radius-sm); color: var(--muted); font-weight: 400; text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 1.5px; transition: color .2s, background-color .2s; }
+.lang-switch a:hover { color: var(--text); background: color-mix(in srgb, var(--brand) 8%, transparent); }
+.lang-switch a:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration-line: underline; text-decoration-color: var(--brand); }
+@media (max-width: 760px) {
+  /* Mobile: sits left of the menu button and stays visible; with JS off it stays on the logo row */
+  .nav > .lang-switch { order: 1; margin-inline: 0 0; padding-inline-start: 0; border: 0; }
+  .nav > .menu-btn { order: 2; }
+  .nav > .nav-links { order: 3; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* Tablet widths: tighten the menu so the switcher and logo fit without wrapping the header */
+  .nav > .nav-links { gap: .9rem; font-size: .85rem; }
+  .nav > .nav-links .btn { padding-inline: .9rem; }
+  .nav > .lang-switch { margin-inline-start: 0; padding-inline-start: .3rem; }
+  .lang-switch a { padding-inline: .15rem; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  /* Narrow tablets: tighten one more step */
+  .nav > .nav-links { gap: .6rem; font-size: .8rem; }
+  .nav > .nav-links .btn { padding-inline: .7rem; }
+}
+@media (max-width: 400px) {
+  /* Phones narrower than 400px: tighten spacing so the logo stays on one line */
+  .nav { gap: .5rem; }
+}
+/* Footer language links */
+.foot-lang { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .75rem; font-size: .875rem; }
+.foot-lang a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: .3rem; color: inherit; text-decoration: none; text-underline-offset: 5px; border-radius: var(--radius-sm); }
+.foot-lang a:hover { text-decoration: underline; }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a:focus-visible { outline: 2px solid var(--surface); outline-offset: 1px; }
+.foot-lang a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand-soft); }
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: var(--radius-sm); color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../_preview/photos.css">
+<link rel="stylesheet" href="../_preview/preview-note.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ==================== Section: Header & navigation ==================== -->
+<!-- Booking buttons use WhatsApp (https://wa.me/15550123456). You can swap in LINE (https://line.me/R/ti/p/@yourlineid), Messenger (https://m.me/yourpage), Instagram (https://ig.me/m/yourhandle) or your online booking page. -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Harbor Dental, back to top" translate="no">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s3 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg></span>
+      Harbor Dental
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main menu">
+      <a href="#services">Services</a>
+      <a href="#team">Our dentists</a>
+      <a href="#schedule">Hours</a>
+      <a href="#guide">First visit</a>
+      <a href="#access">Directions</a>
+      <a href="https://wa.me/15550123456" class="btn btn-ghost" target="_blank" rel="noopener">Book a visit</a>
+    </nav>
+    <!-- lang-switch: language switcher. To add a language, add a link here and create a matching folder -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="en">EN</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ==================== Section: Hero ==================== -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid reveal">
+    <div class="hero-copy">
+      <h1>Careful, unhurried care for every tooth</h1>
+      <p class="hero-sub">Harbor Dental is a family practice in downtown Portland. Before any treatment, we walk you through your exam results and options so you can decide with a clear picture.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/15550123456" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book on WhatsApp</a>
+        <a href="tel:+15550123456" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call (555) 012-3456</a>
+      </div>
+      <!-- Sample content: replace with your real details before going live -->
+      <ul class="hero-facts">
+        <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Most dental plans accepted</li>
+        <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Instruments sterilized to protocol</li>
+      </ul>
+    </div>
+    <div class="img img-hero" role="img" aria-label="Illustration of a bright treatment room with a large window, pendant lamp and dental chair"></div>
+    <!-- Today's hours board: built by JS from the office hours table below, so just edit the table -->
+    <aside class="today-card" aria-live="polite">
+      <h2>Today’s hours <small id="today-label">See the schedule</small></h2>
+      <ul id="today-list"><li><b>Hours</b><span>See the office hours table below</span></li></ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== Section: Services ==================== -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Services</h2>
+      <p>After an exam, your dentist explains the treatment options that suit your needs and what they cost.</p>
+    </div>
+    <ul class="svc-list">
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s3 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg>
+        <h3>General Dentistry</h3>
+        <p>Checkups, cleanings, fillings and root canal treatment. Good oral health starts with everyday care.</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+        <h3>Children’s Dentistry</h3>
+        <p>Baby teeth checkups, fluoride varnish and sealants, explained in words kids understand so they get comfortable at the dentist.</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6 2 9-1s6 2 9-1"/><path d="M6 12v5a2 2 0 0 0 4 0v-4M14 13v4a2 2 0 0 0 4 0v-5"/></svg>
+        <h3>Gum Care</h3>
+        <p>If your gums bleed or a tooth feels loose, we check your gum health and plan treatment and follow-up visits to match.</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10c1.5 0 2.5 1.5 2 3l-1 3H6L5 6c-.5-1.5.5-3 2-3Z"/><path d="M9 9v3l1 1v2l2 1 2-1v-2l1-1V9M10 17l2 4 2-4"/></svg>
+        <h3>Dental Implants</h3>
+        <p>We use imaging to assess bone and overall health first, then explain the process, timeline and aftercare before scheduling.</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/><path d="M2 12h20"/></svg>
+        <h3>Orthodontics</h3>
+        <p>Consultations for traditional braces and clear aligners. We discuss the options for your bite and an estimated treatment time.</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+        <h3>Teeth Whitening</h3>
+        <p>We check your teeth and gums first, then explain how in-office and at-home whitening differ and what to keep in mind.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== Section: Our dentists ==================== -->
+<!-- Keep each dentist's "Hours" in line with the office hours table below -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Our dentists</h2>
+      <p>Every dentist on our team is licensed and takes part in ongoing continuing education.</p>
+    </div>
+    <!-- Sample content: replace with your real details before going live -->
+    <div class="doc-grid">
+      <article class="doc">
+        <div class="img img-doc img-doc1" role="img" aria-label="Photo placeholder for Dr. Hart"></div>
+        <div class="doc-body">
+          <h3>Dr. Emily Hart</h3>
+          <p class="doc-role">Practice owner<span class="doc-edu">, DDS</span></p>
+          <dl>
+            <div class="edu"><dt>Education</dt><dd>DDS, Pacific Northwest School of Dentistry</dd></div>
+            <div><dt>Focus</dt><dd>Implants, restorations, root canals</dd></div>
+            <div><dt>Hours</dt><dd><span>Mon, Wed, Fri mornings</span><span>Tue, Thu afternoons</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="doc">
+        <div class="img img-doc img-doc2" role="img" aria-label="Photo placeholder for Dr. Shah"></div>
+        <div class="doc-body">
+          <h3>Dr. Priya Shah</h3>
+          <p class="doc-role">Associate dentist<span class="doc-edu">, DMD</span></p>
+          <dl>
+            <div class="edu"><dt>Education</dt><dd>DMD, Lakeshore University School of Dental Medicine</dd></div>
+            <div><dt>Focus</dt><dd>Children’s dentistry, orthodontics, preventive care</dd></div>
+            <div><dt>Hours</dt><dd><span>Tue, Sat mornings</span><span>Wed afternoons</span><span>Mon, Thu evenings</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="doc">
+        <div class="img img-doc img-doc3" role="img" aria-label="Photo placeholder for Dr. Reyes"></div>
+        <div class="doc-body">
+          <h3>Dr. Daniel Reyes</h3>
+          <p class="doc-role">Associate dentist<span class="doc-edu">, DDS</span></p>
+          <dl>
+            <div class="edu"><dt>Education</dt><dd>DDS, Westbrook College of Dentistry</dd></div>
+            <div><dt>Focus</dt><dd>Gum treatment, whitening, general dentistry</dd></div>
+            <div><dt>Hours</dt><dd><span>Thu mornings</span><span>Mon, Fri afternoons</span><span>Tue, Wed evenings</span></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Office hours ==================== -->
+<!-- How to edit: change the dentist names or "Closed" right in the table, and the "Today's hours" board and the phone day-by-day list update automatically.
+     Each row's data-time="start-end" (24-hour format, e.g. 14:00-17:30) decides "Open now"; the text inside <small> is the time people see. Change both together. -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="sched-head">
+      <h2>Office hours</h2>
+      <p class="today-is" id="today-is">Open Monday to Saturday</p>
+    </div>
+    <p class="sched-intro">We recommend booking ahead. Walk-in patients are seen in order of arrival. Holiday hours are posted separately.</p>
+    <p class="scroll-hint">Swipe sideways to see the full schedule</p>
+    <div class="table-scroll">
+      <table class="schedule" id="schedule-table">
+        <thead>
+          <tr><th scope="col">Session</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr>
+        </thead>
+        <tbody>
+          <tr data-name="Morning" data-time="09:00-12:00"><th scope="row">Morning<small>9:00 AM–12:00 PM</small></th><td>Dr. Hart</td><td>Dr. Shah</td><td>Dr. Hart</td><td>Dr. Reyes</td><td>Dr. Hart</td><td>Dr. Shah</td><td class="off">Closed</td></tr>
+          <tr data-name="Afternoon" data-time="14:00-17:30"><th scope="row">Afternoon<small>2:00 PM–5:30 PM</small></th><td>Dr. Reyes</td><td>Dr. Hart</td><td>Dr. Shah</td><td>Dr. Hart</td><td>Dr. Reyes</td><td class="off">Closed</td><td class="off">Closed</td></tr>
+          <tr data-name="Evening" data-time="18:30-21:00"><th scope="row">Evening<small>6:30 PM–9:00 PM</small></th><td>Dr. Shah</td><td>Dr. Reyes</td><td>Dr. Reyes</td><td>Dr. Shah</td><td class="off">Closed</td><td class="off">Closed</td><td class="off">Closed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">* Check-in closes 30 minutes before the end of each session. If a dentist’s schedule changes, our posted notice applies.</p>
+  </div>
+</section>
+
+<!-- ==================== Section: First visit + FAQ ==================== -->
+<section class="guide" id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Your first visit and FAQ</h2>
+      <p>Coming in for the first time? Here is what helps your visit go smoothly.</p>
+    </div>
+    <div class="guide-grid">
+      <div class="checklist">
+        <h3>What to bring</h3>
+        <ul>
+          <li><div>Insurance card<small>So we can check your coverage. No insurance? Just let us know when you book.</small></div></li>
+          <li><div>Photo ID<small>Used to set up your patient record. A parent or guardian should come with children.</small></div></li>
+          <li><div>A list of current medications<small>Please tell your dentist about blood thinners, osteoporosis medication and similar.</small></div></li>
+          <li><div>Medical history and allergies<small>Heart conditions, diabetes, pregnancy or drug allergies.</small></div></li>
+          <li><div>Arrive 10 minutes early<small>To fill in a new patient form so your dentist understands your needs.</small></div></li>
+        </ul>
+      </div>
+      <div class="faq">
+        <h3>Frequently asked questions</h3>
+        <details open>
+          <summary>Do I need an appointment, or can I walk in?</summary>
+          <p>Walk-ins are welcome, but booking ahead by phone or WhatsApp usually means a shorter wait. Walk-in patients are seen in order of arrival.</p>
+        </details>
+        <details>
+          <summary>How often should I have a cleaning? Does insurance cover it?</summary>
+          <p>Many adults come in every six months, and many dental plans cover two cleanings a year. Your dentist will recommend a schedule based on your exam.</p>
+        </details>
+        <details>
+          <summary>When should my child first see a dentist?</summary>
+          <p>We suggest starting regular checkups once the first baby tooth comes in. Fluoride varnish can be applied at these visits if your dentist recommends it.</p>
+        </details>
+        <details>
+          <summary>How much do implants or braces cost?</summary>
+          <p>Costs depend on your oral health and the treatment you choose. After an exam, your dentist will go over a treatment plan and itemized estimate before anything begins.</p>
+        </details>
+        <details>
+          <summary>What if I can’t make my appointment?</summary>
+          <p>Please call or message us on WhatsApp as early as you can. We will help you reschedule, and the time can go to another patient who needs it.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Directions ==================== -->
+<section class="access" id="access">
+  <div class="wrap">
+    <div class="access-head">
+      <h2 class="sr-only">Getting here</h2>
+      <p class="access-addr">128 Maple Street, Suite 100, Portland, OR 97205</p>
+    </div>
+    <div class="access-grid">
+      <div class="access-info">
+        <div><h3>Light rail</h3><p>Get off at the Maple Street stop. We are about an 8-minute walk away.</p></div>
+        <div><h3>Bus</h3><p>Lines 12, 20 and 44 stop at Maple &amp; 5th, about a 2-minute walk from the office.</p></div>
+        <div><h3>Parking</h3><p>Metered street parking is available on nearby blocks, and the Maple Street public garage is about a 3-minute walk. Bike racks are by the front entrance.</p></div>
+      </div>
+      <div class="access-cta">
+        <h3>Book or ask a question</h3>
+        <p>Phone: (555) 012-3456<br>Our front desk answers during office hours, or you can message us on WhatsApp to book.</p>
+        <div class="row">
+          <a href="https://wa.me/15550123456" class="btn btn-primary" target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a href="https://maps.google.com/?q=128+Maple+Street,+Portland,+OR+97205" class="btn btn-ghost" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== Section: Footer ==================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" translate="no"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s3 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg></span>Harbor Dental</div>
+        <p>128 Maple Street, Suite 100<br>Portland, OR 97205<br>Phone: <a href="tel:+15550123456">(555) 012-3456</a></p>
+        <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="https://wa.me/15550123456" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+      <div>
+        <h2>Office hours</h2>
+        <p class="foot-hours-short">Open Monday to Saturday, closed Sundays</p>
+        <p class="foot-hours">Morning, Mon to Sat: 9:00 AM–12:00 PM<br>Afternoon, Mon to Fri: 2:00 PM–5:30 PM<br>Evening, Mon to Thu: 6:30 PM–9:00 PM<br>Closed Sundays</p>
+      </div>
+      <div class="foot-links">
+        <h2>Quick links</h2>
+        <p><a href="#services">Services</a><br><a href="#team">Our dentists</a><br><a href="#schedule">Office hours</a><br><a href="#access">Getting here</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="y">2026</span> Harbor Dental</span>
+      <span>Information on this site is for general reference only. Treatment depends on your dentist’s assessment.</span>
+    </div>
+    <!-- Footer language links: same set as the header lang-switch -->
+    <p class="foot-lang">
+      <a href="../en/" hreflang="en" lang="en" aria-current="page">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简</a>
+    <a href="../ja/" hreflang="ja" lang="ja">日本語</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Section: Sticky mobile buttons ==================== -->
+<div class="mobile-bar">
+  <a href="tel:+15550123456" class="btn btn-ghost">Call us</a>
+  <a href="https://wa.me/15550123456" class="btn btn-primary" target="_blank" rel="noopener">Book on WhatsApp</a>
+</div>
+
+<script>
+// Interface text (to translate, change only this block)
+const T = { today: 'Today', closed: 'Closed', noSession: 'No session today', dayOff: 'Closed all day', later: 'Later today', open: 'Open now', ended: 'Ended', sep: ', ',
+  who: n => n, todayIs: () => `Today is ${new Date().toLocaleDateString('en-US', { weekday: 'long' })}` };
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// Header background on scroll
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+// Hamburger menu
+const menuBtn = document.querySelector('.menu-btn');
+const links = document.getElementById('nav-links');
+const setMenu = open => {
+  links.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+};
+menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+// Office hours: highlight today's column, build the "Today's hours" board and the phone day-by-day list
+const now = new Date();
+const col = (now.getDay() + 6) % 7 + 1; // Monday = 1 … Sunday = 7
+const toMin = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const nowMin = now.getHours() * 60 + now.getMinutes();
+const table = document.getElementById('schedule-table');
+const rows = [...table.tBodies[0].rows];
+const day = d => table.tHead.rows[0].cells[d].textContent.trim();
+const time = tr => tr.cells[0].querySelector('small').textContent;
+const isOff = (tr, d) => tr.cells[d].classList.contains('off');
+table.querySelectorAll('tr').forEach(tr => tr.children[col] && tr.children[col].classList.add('today'));
+document.getElementById('today-list').innerHTML = rows.map(tr => {
+  const off = isOff(tr, col), [s, e] = tr.dataset.time.split('-');
+  const tag = off ? T.closed : nowMin < toMin(s) ? T.later : nowMin < toMin(e) ? T.open : T.ended;
+  const who = off ? T.noSession : T.who(tr.cells[col].textContent.trim());
+  return `<li class="${off ? 'off' : tag === T.open ? 'now' : ''}"><b>${tr.dataset.name}</b><span>${time(tr)}<br>${who}</span><em class="tag">${tag}</em></li>`;
+}).join('');
+document.getElementById('today-label').textContent = now.toLocaleDateString(document.documentElement.lang, { weekday: 'short', month: 'short', day: 'numeric' });
+document.getElementById('today-is').textContent = T.todayIs(day(col));
+const list = document.createElement('div');
+list.className = 'sched-list';
+list.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(d => {
+  const on = rows.filter(tr => !isOff(tr, d)).map(tr => tr.dataset.name);
+  const li = rows.map(tr => `<li${isOff(tr, d) ? ' class="off"' : ''}><b>${tr.dataset.name}</b><span>${time(tr)}</span><span>${isOff(tr, d) ? T.closed : T.who(tr.cells[d].textContent.trim())}</span></li>`);
+  return `<details${d === col ? ' open' : ''}><summary>${day(d)}${d === col ? `<em>${T.today}</em>` : ''}<small>${on.length ? on.join(T.sep) : T.dayOff}</small></summary><ul>${li.join('')}</ul></details>`;
+}).join('');
+table.parentElement.after(list);
+
+// Hero entrance (the only one on the page)
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }));
+  reveals.forEach(el => io.observe(el));
+  // Bottom bar: show once the hero buttons scroll out of view
+  const bar = document.querySelector('.mobile-bar'), cta = document.querySelector('.hero-cta');
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting)).observe(cta);
+} else { reveals.forEach(el => el.classList.add('in')); document.querySelector('.mobile-bar').classList.add('show'); }
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  if (links.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+<p class="preview-note">Template preview: all business names, people, reviews, figures and photos are fictional. Replace them with your own details and photos (photos are not included in the template files).</p>
+</body>
+</html>

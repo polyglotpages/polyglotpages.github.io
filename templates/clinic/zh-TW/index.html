@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ⚠ 給買家的提醒：醫療廣告法規
+  台灣《醫療法》第 84–87 條對醫療廣告有嚴格限制。修改文案時請避免：
+  「最好」「第一」「保證」「無痛」「根治」「百分百」等誇大或保證療效的字眼，
+  也不要放療程前後對比、病患見證或優惠折扣。內容以客觀、事實描述為主，
+  上線前建議請衛生局或熟悉法規的人員確認。
+-->
+<title>安和牙醫診所｜高雄苓雅區 牙科門診</title>
+<meta name="description" content="安和牙醫診所位於高雄市苓雅區，提供一般治療、兒童牙科、牙周病、植牙、矯正與美白等診療項目，可線上或電話預約掛號。">
+<meta property="og:title" content="安和牙醫診所｜高雄苓雅區 牙科門診">
+<meta property="og:description" content="一般治療、兒童牙科、牙周病、植牙、矯正與美白。查詢門診時間、醫師團隊與交通資訊。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F5E58">
+<!-- 多語版本（SEO）：上線後把 href 換成完整網址，例如 https://www.你的店.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "安和牙醫診所",
+  "telephone": "07-1234-5678",
+  "url": "https://example.com/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "安和路 123 號 1 樓",
+    "addressLocality": "苓雅區",
+    "addressRegion": "高雄市",
+    "postalCode": "802",
+    "addressCountry": "TW"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "12:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "14:00", "closes": "17:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "18:30", "closes": "21:00" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   主題設定：改這裡就能換整站配色與字型
+   ============================================================ */
+:root {
+  --brand: #0F5E58;          /* 品牌主色：深藍綠（按鈕、重點文字），換科別可改成醫療藍 #1E4F8A */
+  --brand-ink: #F4F8F7;      /* 在品牌色上的文字顏色 */
+  --brand-deep: #0B403C;     /* 品牌深色（hover、深色區塊背景） */
+  --brand-soft: #E4EEEC;     /* 品牌淺色（淺底、佔位圖底色） */
+  --bg: #F5F7F6;             /* 頁面背景（瓷白） */
+  --surface: #FBFCFB;        /* 表面顏色（表格、選單、交錯區塊） */
+  --text: #17252A;           /* 主要文字（帶藍綠調的深墨色） */
+  --muted: #4E5D63;          /* 次要文字 */
+  --line: #DCE3E1;           /* 1px 分隔線與邊框 */
+  --closed: #8A5A12;         /* 「休診」文字顏色（在淺底上達 AA） */
+  --shadow: 0 12px 32px -16px color-mix(in srgb, var(--text) 8%, transparent); /* 全站唯一的淡陰影（下拉選單用） */
+  --radius: 10px;            /* 大元件圓角（圖片、表格外框、深色區塊） */
+  --radius-sm: 6px;          /* 小元件圓角（標籤、選單項目） */
+  --radius-btn: 8px;         /* 按鈕圓角（不用膠囊形） */
+  --font-heading: "Instrument Sans", "Noto Sans TC", system-ui, sans-serif; /* 標題字型（拉丁字用 Instrument Sans，中文用 Noto Sans TC） */
+  --font-body: "Noto Sans TC", system-ui, sans-serif;                     /* 內文字型 */
+  --section-y: clamp(5rem, 11vw, 8.5rem); /* 區塊上下留白 */
+  --max: 1160px;             /* 內容最大寬度 */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 1rem/1.8 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; line-height: 1.3; letter-spacing: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
+p, li, dd { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: var(--radius-sm); }
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+section { padding-block: var(--section-y); }
+.sec-head { max-width: 36em; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.sec-head h2, .sched-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); font-weight: 500; }
+.sec-head p { color: var(--muted); margin-top: .75rem; }
+
+/* 只給報讀軟體的文字（畫面上隱藏，標題與錨點仍保留） */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* 跳到主要內容（鍵盤使用者按 Tab 時出現） */
+.skip { position: fixed; left: 1rem; top: .75rem; z-index: 100; padding: .6rem 1rem; border-radius: var(--radius-btn); background: var(--brand); color: var(--brand-ink); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+main:focus { outline: none; }
+.skip:hover { background: var(--brand-deep); }
+.skip:active { opacity: .85; }
+
+/* ---------- 按鈕 ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.4rem; border-radius: var(--radius-btn); font-weight: 500; line-height: 1.3; border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; }
+.btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: var(--brand-deep); }
+.btn:active { transform: translateY(1px); }
+a:not(.btn):active { opacity: .7; }
+.btn-ghost { border-color: color-mix(in srgb, var(--brand) 45%, transparent); color: var(--brand); background: transparent; }
+.btn-ghost:hover { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 6%, transparent); }
+
+/* ---------- 頁首 ---------- */
+/* 沒有 JS 時頁首一律有底色（不會透明疊在內容上） */
+html:not(.js) .site-header { background: var(--surface); border-bottom-color: var(--line); }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
+.site-header.scrolled { background: color-mix(in srgb, var(--surface) 96%, transparent); border-bottom-color: var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: .6rem; font: 500 1.0625rem/1 var(--font-heading); }
+.logo-mark { width: 2rem; height: 2rem; border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; }
+.logo-mark svg { width: 1.15rem; height: 1.15rem; }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: .9375rem; }
+.nav-links a:not(.btn) { color: var(--muted); transition: color .2s; }
+.nav-links a:not(.btn):hover { color: var(--brand); }
+.nav-links .btn { min-height: 40px; padding: .5rem 1.1rem; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-btn); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .2s; }
+.menu-btn:hover { border-color: var(--brand); }
+.menu-btn:active { transform: translateY(1px); }
+.menu-btn span { display: block; width: 18px; height: 1.5px; margin: 4px auto; background: currentColor; transition: transform .3s, opacity .3s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+@media (max-width: 760px) {
+  .js .menu-btn { display: block; }
+  .js .nav-links { position: absolute; top: 72px; left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .js .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+  .js .nav-links a:not(.btn) { padding: .75rem 1rem; border-radius: var(--radius-sm); }
+  .js .nav-links .btn { margin-top: .5rem; min-height: 48px; }
+  /* 沒有 JS 時：選單直接展開成可換行的連結列 */
+  html:not(.js) .site-header { position: sticky; top: 0; }
+  html:not(.js) .nav { height: auto; flex-wrap: wrap; padding-block: .75rem; }
+  html:not(.js) .nav-links { flex-wrap: wrap; gap: .25rem 1rem; }
+  html:not(.js) .nav-links a:not(.btn) { padding-block: .5rem; }
+  html:not(.js) .hero { padding-top: 2.5rem; }
+}
+
+/* ---------- 藝術佔位圖 ---------- */
+/* 換成照片：.img-hero { background: url(images/clinic.jpg) center/cover; }
+   建議用 4:5 直式的診間照片；改用 img 標籤時加上 width／height 與 fetchpriority="high"，並刪掉 .img-hero::before／::after。 */
+/* 換成照片：.img-doc1 { background: url(images/doctor-1.jpg) center/cover; }（.img-doc2、.img-doc3 同理）
+   醫師照建議 4:5 半身照；改用 img 標籤時加上 width／height 與 loading="lazy"。 */
+.img { position: relative; overflow: hidden; background-color: var(--brand-soft); }
+/* 診間示意：大窗（窗框十字）、斜射的光、吊燈、診療椅側面、窗下矮櫃與地板 */
+.img-hero {
+  border-radius: var(--radius); aspect-ratio: 4 / 5;
+  background:
+    /* 吊燈：燈線＋半圓燈罩＋柔光 */
+    linear-gradient(var(--brand-deep), var(--brand-deep)) 74% 0 / 1.5px 27% no-repeat,
+    radial-gradient(farthest-side at 50% 100%, var(--brand-deep) 0 97%, transparent 100%) 78.2% 27.9% / 15% 5% no-repeat,
+    radial-gradient(28% 16% at 74% 36%, color-mix(in srgb, var(--surface) 55%, transparent), transparent 100%),
+    /* 窗框：直線與橫線 */
+    linear-gradient(color-mix(in srgb, var(--brand) 22%, var(--brand-soft)), color-mix(in srgb, var(--brand) 22%, var(--brand-soft))) 27.6% 12% / 3px 50% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 22%, var(--brand-soft)), color-mix(in srgb, var(--brand) 22%, var(--brand-soft))) 10% 26% / 44% 3px no-repeat,
+    /* 窗外的光 */
+    linear-gradient(165deg, var(--surface), color-mix(in srgb, var(--surface) 70%, var(--brand-soft))) 10% 12% / 44% 50% no-repeat,
+    /* 窗下矮櫃 */
+    linear-gradient(color-mix(in srgb, var(--brand) 28%, var(--brand-soft)), color-mix(in srgb, var(--brand) 28%, var(--brand-soft))) 6% 60% / 40% 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 9%, var(--brand-soft)), color-mix(in srgb, var(--brand) 9%, var(--brand-soft))) 6% 71.4% / 40% 16% no-repeat,
+    /* 落在地上的斜光 */
+    linear-gradient(118deg, transparent 38%, color-mix(in srgb, var(--surface) 38%, transparent) 50%, transparent 66%),
+    /* 牆面與地板 */
+    linear-gradient(180deg, color-mix(in srgb, var(--brand-soft) 70%, var(--surface)) 0 74%, color-mix(in srgb, var(--brand) 16%, var(--brand-soft)) 74%);
+}
+/* 診療椅：椅背（斜放的圓角矩形） */
+.img-hero::before { content: ""; position: absolute; right: 22%; bottom: 33%; width: 9%; height: 26%; border-radius: var(--radius); background: var(--brand-deep); transform: rotate(30deg); transform-origin: 50% 100%; }
+/* 診療椅：座墊＋底座 */
+.img-hero::after { content: ""; position: absolute; right: 21%; bottom: 18%; width: 38%; height: 18%; border-radius: var(--radius) var(--radius) 0 0;
+  background:
+    linear-gradient(var(--brand), var(--brand)) 0 0 / 100% 36% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 70%, var(--brand-deep)), color-mix(in srgb, var(--brand) 70%, var(--brand-deep))) 50% 100% / 14% 64% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand) 70%, var(--brand-deep)), color-mix(in srgb, var(--brand) 70%, var(--brand-deep))) 50% 100% / 46% 9% no-repeat; }
+/* 醫師照片框：4:5 直角框＋柔光，底部一道淡淡的肩線，標出半身照的位置（不畫人形） */
+.img-doc { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.img-doc::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: radial-gradient(62% 100% at 50% 100%, color-mix(in srgb, var(--brand) 16%, transparent) 0 70%, transparent 100%); }
+.img-doc1 { background: radial-gradient(70% 45% at 28% 22%, color-mix(in srgb, var(--surface) 80%, transparent), transparent 100%), linear-gradient(180deg, var(--brand-soft), color-mix(in srgb, var(--brand) 26%, var(--brand-soft))); }
+.img-doc2 { background: radial-gradient(70% 45% at 74% 20%, color-mix(in srgb, var(--surface) 80%, transparent), transparent 100%), linear-gradient(180deg, color-mix(in srgb, var(--brand-soft) 70%, var(--surface)), color-mix(in srgb, var(--brand) 20%, var(--brand-soft))); }
+.img-doc3 { background: radial-gradient(80% 40% at 50% 14%, color-mix(in srgb, var(--surface) 75%, transparent), transparent 100%), linear-gradient(180deg, var(--brand-soft), color-mix(in srgb, var(--brand) 32%, var(--brand-soft))); }
+
+/* ---------- 主視覺 Hero ---------- */
+.hero { padding-top: calc(72px + clamp(2.5rem, 6vw, 5rem)); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-areas: "copy art" "today art"; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 2.5rem; align-items: start; }
+.hero-copy { grid-area: copy; padding-top: clamp(0rem, 3vw, 2.5rem); }
+.img-hero { grid-area: art; }
+.today-card { grid-area: today; }
+.hero h1 { font-size: clamp(2.125rem, 4.6vw, 3.25rem); font-weight: 500; line-height: 1.22; max-width: 12em; }
+.hero-sub { color: var(--muted); font-size: 1.125rem; max-width: 30em; margin-top: 1.25rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.75rem; color: var(--muted); font-size: .9375rem; }
+.hero-facts li { display: inline-flex; align-items: flex-start; gap: .5rem; min-width: 0; }
+.hero-facts svg { width: 14px; height: 14px; flex: none; margin-top: calc((1lh - 14px) / 2); color: var(--brand); }
+/* 今日門診看板 */
+.today-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem .75rem; }
+.today-card h2 { font-size: 1rem; font-weight: 500; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.today-card h2 small { font: 400 .875rem var(--font-body); color: var(--muted); }
+.today-card li { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding-block: .75rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.today-card li + li { border-top: 1px solid var(--line); }
+.today-card li b { font-weight: 500; }
+.today-card li span { color: var(--muted); line-height: 1.5; font-size: .875rem; }
+.today-card .tag { font-style: normal; white-space: nowrap; font-size: .8125rem; padding: .15rem .55rem; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--brand-deep); }
+.today-card li.off b, .today-card li.off .tag { color: var(--closed); }
+.today-card li.off .tag { background: color-mix(in srgb, var(--closed) 9%, var(--surface)); }
+.today-card li.now .tag { background: var(--brand); color: var(--brand-ink); }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; row-gap: 2rem; }
+  .hero-copy, .img-hero, .today-card { grid-area: auto; }
+  /* 手機：今日門診排在按鈕下方、圖片之前 */
+  .hero-copy { order: 1; padding-top: 0; }
+  .today-card { order: 2; }
+  .img-hero { order: 3; aspect-ratio: auto; height: 220px; }
+  .img-hero::before { height: 38%; width: 6%; }
+  .img-hero::after { width: 34%; }
+}
+@media (max-width: 600px) {
+  /* 手機：兩顆按鈕等寬滿版，主要按鈕在上 */
+  .hero-cta { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .4rem 1.5rem; }
+  .today-card { padding-inline: 1.1rem; }
+}
+
+/* ---------- 診療項目（兩欄清單） ---------- */
+.svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 5rem); }
+.svc { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-content: start; column-gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.svc:nth-child(-n+2) { border-top: 1px solid var(--line); }
+.svc svg { width: 20px; height: 20px; margin-top: .3rem; color: var(--brand); }
+.svc h3 { font-size: 1.125rem; }
+.svc p { grid-column: 2; color: var(--muted); font-size: .9375rem; margin-top: .25rem; }
+@media (max-width: 760px) {
+  .svc-list { grid-template-columns: minmax(0, 1fr); }
+  .svc:nth-child(2) { border-top: 0; }
+  .svc { padding-block: 1.1rem; }
+}
+
+/* ---------- 醫師團隊 ---------- */
+.team { background: var(--surface); border-block: 1px solid var(--line); }
+.doc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.doc-body { padding-top: 1.25rem; }
+.doc h3 { font-size: 1.25rem; font-weight: 500; }
+.doc-role { font-size: .875rem; color: var(--brand); margin-top: .1rem; }
+.doc dl { margin-top: 1rem; font-size: .9375rem; }
+.doc dl > div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--line); }
+.doc dt { color: var(--muted); }
+.doc dd span { display: block; }
+@media (max-width: 860px) { .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } .doc { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.25rem; align-items: start; } .doc-body { padding-top: 0; } }
+/* 學歷：桌機放在下方清單；400px 以下拿掉照片，學歷併進職稱那一行 */
+.doc-edu { display: none; }
+@media (max-width: 400px) { .doc { display: block; } .doc .img-doc, .doc .edu { display: none; } .doc-edu { display: inline; } .doc dl > div { gap: .75rem; } }
+
+/* ---------- 門診時間表 ---------- */
+.sched-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; }
+.today-is { font: 500 1.125rem/1.4 var(--font-heading); color: var(--brand); }
+.sched-intro { color: var(--muted); max-width: 36em; margin: .75rem 0 clamp(2rem, 4vw, 3rem); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.schedule { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; text-align: center; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.schedule th, .schedule td { padding: 1.1rem .6rem; border-bottom: 1px solid var(--line); }
+.schedule thead th { font: 500 .9375rem var(--font-body); color: var(--muted); }
+.schedule tbody th { text-align: left; padding-left: 1.5rem; white-space: nowrap; font-weight: 500; }
+.schedule tbody th small { display: block; font-size: .875rem; font-weight: 400; color: var(--muted); }
+/* 第一欄固定：沒有 JS、需要橫向捲動時，時段名稱一直看得到 */
+.schedule tr > :first-child { position: sticky; left: 0; background: var(--surface); }
+.schedule tbody tr:last-child > * { border-bottom: 0; }
+.schedule .off { color: var(--closed); font-size: .9375rem; }
+.schedule .today { background: color-mix(in srgb, var(--brand) 7%, var(--surface)); font-weight: 500; }
+.schedule thead .today { background: var(--brand); color: var(--brand-ink); }
+.schedule thead .today::after { content: "今天"; display: block; font-size: .8125rem; font-weight: 400; }
+.table-note { margin-top: 1.25rem; font-size: .875rem; color: var(--muted); }
+.scroll-hint { display: none; font-size: .875rem; color: var(--muted); margin-bottom: .5rem; }
+/* 手機版：依星期分組的清單（由 JS 從同一張表產生；沒有 JS 時維持表格） */
+.sched-list { display: none; border-top: 1px solid var(--line); }
+.sched-list details { border-bottom: 1px solid var(--line); }
+.sched-list summary { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem .25rem; cursor: pointer; list-style: none; font-weight: 500; }
+.sched-list summary::-webkit-details-marker { display: none; }
+.sched-list summary::after { content: ""; flex: none; width: .45em; height: .45em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.sched-list details[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.sched-list summary:hover { color: var(--brand); }
+.sched-list summary em { font-style: normal; font-size: .8125rem; font-weight: 400; padding: .1rem .5rem; border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); }
+.sched-list summary small { margin-inline-start: auto; color: var(--muted); font-size: .875rem; font-weight: 400; text-align: end; }
+.sched-list ul { padding: 0 .25rem 1rem; }
+.sched-list li { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) auto; gap: .75rem; padding-block: .4rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.sched-list li span { color: var(--muted); }
+.sched-list li.off, .sched-list li.off span { color: var(--closed); }
+@media (max-width: 760px) {
+  html:not(.js) .scroll-hint { display: block; }
+  .js .table-scroll { display: none; }
+  .js .sched-list { display: block; }
+}
+
+/* ---------- 就診須知 + 常見問題 ---------- */
+.guide-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+.checklist h3, .faq h3 { font-size: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.checklist li { display: flex; gap: .9rem; padding-block: .9rem; border-bottom: 1px solid var(--line); }
+.checklist li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc((1lh - 6px) / 2); background: var(--brand); }
+.checklist small { display: block; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-weight: 500; }
+.faq summary:hover { color: var(--brand); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 14px; height: 14px; margin-top: .45rem; background: linear-gradient(var(--brand), var(--brand)) center / 100% 1.5px no-repeat, linear-gradient(var(--brand), var(--brand)) center / 1.5px 100% no-repeat; transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 1.25rem; color: var(--muted); max-width: 36em; }
+@media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 交通資訊（大字地址開場） ---------- */
+.access { background: var(--surface); border-top: 1px solid var(--line); }
+.access-head { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.access-addr { font: 500 clamp(1.75rem, 4vw, 2.25rem)/1.35 var(--font-heading); max-width: 24em; text-wrap: balance; word-break: keep-all; }
+.access-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.access-info > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.access-info > div:last-child { border-bottom: 1px solid var(--line); }
+.access-info h3 { font: 500 1rem/1.8 var(--font-body); color: var(--brand); }
+.access-info p { color: var(--muted); }
+.access-cta { padding: clamp(1.75rem, 4vw, 2.5rem); background: var(--brand-deep); color: var(--brand-ink); border-radius: var(--radius); display: grid; gap: 1rem; }
+.access-cta h3 { font-size: 1.375rem; }
+.access-cta p { color: color-mix(in srgb, var(--brand-ink) 86%, transparent); }
+.access-cta .btn-primary { background: var(--brand-ink); color: var(--brand-deep); }
+.access-cta .btn-primary:hover { background: var(--brand-soft); }
+.access-cta .btn-ghost { color: var(--brand-ink); border-color: color-mix(in srgb, var(--brand-ink) 45%, transparent); }
+.access-cta .btn-ghost:hover { border-color: var(--brand-ink); background: color-mix(in srgb, var(--brand-ink) 8%, transparent); }
+.access-cta :focus-visible { outline-color: var(--brand-ink); }
+.access-cta .row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+@media (max-width: 860px) { .access-grid { grid-template-columns: minmax(0, 1fr); } }
+/* 手機：底部固定列已有實心預約按鈕，深色卡片裡的改成細框 */
+@media (max-width: 760px) { .access-cta .btn-primary { background: transparent; color: var(--brand-ink); border-color: color-mix(in srgb, var(--brand-ink) 70%, transparent); } .access-cta .btn-primary:hover { background: color-mix(in srgb, var(--brand-ink) 8%, transparent); } }
+@media (max-width: 400px) { .access-info > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+
+/* ---------- 頁尾 ---------- */
+.site-footer { background: var(--text); color: color-mix(in srgb, var(--surface) 80%, transparent); padding-block: 4rem 2rem; font-size: .9375rem; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; }
+.site-footer .logo { color: var(--surface); margin-bottom: 1rem; }
+.site-footer h2 { color: var(--surface); font-size: 1rem; margin-bottom: .6rem; }
+.site-footer a:hover { color: var(--surface); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer :focus-visible { outline-color: var(--surface); }
+.social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .8rem; }
+.social a { text-decoration: underline; text-underline-offset: 3px; }
+.foot-bottom { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--surface) 15%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .875rem; }
+.foot-hours-short { display: none; }
+/* 手機：隱藏快速連結，門診時間收成一行摘要 */
+@media (max-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .foot-links, .foot-hours { display: none; } .foot-hours-short { display: block; } }
+
+/* ---------- 手機底部固定按鈕 ---------- */
+.mobile-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .6rem; position: fixed; inset: auto 0 0; z-index: 60; padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .mobile-bar .btn { padding: .6rem 1rem; }
+  /* 首屏按鈕還在畫面上時先收起底部固定列，避免同一畫面兩顆實心按鈕；沒有 JS 時照常顯示 */
+  .js .mobile-bar { transform: translateY(110%); transition: transform .3s ease; }
+  .js .mobile-bar.show { transform: none; }
+  body { padding-bottom: 76px; }
+}
+
+/* ---------- 首屏進場（全頁只有這一個動畫） ---------- */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==================== 語言切換（lang-switch） ==================== */
+.nav > .logo { margin-inline-end: auto; flex-shrink: 0; white-space: nowrap; }
+.lang-switch { display: flex; align-items: center; gap: .1rem; flex: none; margin-inline-start: .5rem; padding-inline-start: .6rem; border-inline-start: 1px solid var(--line); font: 400 .8rem/1 var(--font-body); letter-spacing: normal; }
+.lang-switch a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: .3rem; border-radius: var(--radius-sm); color: var(--muted); font-weight: 400; text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 1.5px; transition: color .2s, background-color .2s; }
+.lang-switch a:hover { color: var(--text); background: color-mix(in srgb, var(--brand) 8%, transparent); }
+.lang-switch a:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration-line: underline; text-decoration-color: var(--brand); }
+@media (max-width: 760px) {
+  /* 手機版：放在漢堡按鈕左邊，一直看得到；沒有 JS 時也留在 logo 同一列 */
+  .nav > .lang-switch { order: 1; margin-inline: 0 0; padding-inline-start: 0; border: 0; }
+  .nav > .menu-btn { order: 2; }
+  .nav > .nav-links { order: 3; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* 平板寬度：選單間距收緊一點，讓語言切換和 logo 都放得下，頁首不換行 */
+  .nav > .nav-links { gap: .9rem; font-size: .85rem; }
+  .nav > .nav-links .btn { padding-inline: .9rem; }
+  .nav > .lang-switch { margin-inline-start: 0; padding-inline-start: .3rem; }
+  .lang-switch a { padding-inline: .15rem; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  /* 窄平板：再收緊一階 */
+  .nav > .nav-links { gap: .6rem; font-size: .8rem; }
+  .nav > .nav-links .btn { padding-inline: .7rem; }
+}
+@media (max-width: 400px) {
+  /* 400px 以下的窄手機：稍微收緊間距，logo 才不會換行 */
+  .nav { gap: .5rem; }
+}
+/* 頁尾語言連結 */
+.foot-lang { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .75rem; font-size: .875rem; }
+.foot-lang a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: .3rem; color: inherit; text-decoration: none; text-underline-offset: 5px; border-radius: var(--radius-sm); }
+.foot-lang a:hover { text-decoration: underline; }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a:focus-visible { outline: 2px solid var(--surface); outline-offset: 1px; }
+.foot-lang a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand-soft); }
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: var(--radius-sm); color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../_preview/photos.css">
+<link rel="stylesheet" href="../_preview/preview-note.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<!-- ==================== 區塊：頁首導覽 ==================== -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="安和牙醫診所 回到頂端">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s3 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg></span>
+      安和牙醫診所
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="主選單">
+      <a href="#services">診療項目</a>
+      <a href="#team">醫師團隊</a>
+      <a href="#schedule">門診時間</a>
+      <a href="#guide">就診須知</a>
+      <a href="#access">交通資訊</a>
+      <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-ghost" target="_blank" rel="noopener">預約掛號</a>
+    </nav>
+    <!-- lang-switch：語言切換。要新增語言時，在這裡加一個連結，並新增對應的資料夾 -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="zh-Hant">繁</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ==================== 區塊：主視覺 Hero ==================== -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid reveal">
+    <div class="hero-copy">
+      <h1>陪你好好照顧每一顆牙齒</h1>
+      <p class="hero-sub">安和牙醫位於高雄苓雅區，看診前先說明檢查結果與治療選項，讓你清楚了解再決定。</p>
+      <div class="hero-cta">
+        <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>LINE 預約掛號</a>
+        <a href="tel:07-1234-5678" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>撥打電話 07-1234-5678</a>
+      </div>
+      <!-- 範例內容：上線前請換成真實資料 -->
+      <ul class="hero-facts">
+        <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>健保特約</li>
+        <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>器械依規範消毒</li>
+      </ul>
+    </div>
+    <div class="img img-hero" role="img" aria-label="診所明亮診間的示意圖：大窗、吊燈與診療椅"></div>
+    <!-- 今日門診看板：由 JS 讀取下方「門診時間表」自動產生，改表格即可 -->
+    <aside class="today-card" aria-live="polite">
+      <h2>今日門診 <small id="today-label">請見門診時間表</small></h2>
+      <ul id="today-list"><li><b>門診</b><span>請參考下方門診時間表</span></li></ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== 區塊：診療項目 ==================== -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>診療項目</h2>
+      <p>依照你的口腔狀況與需求，由醫師評估後說明適合的治療方式與費用。</p>
+    </div>
+    <ul class="svc-list">
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s3 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg>
+        <h3>一般治療</h3>
+        <p>定期檢查、洗牙、蛀牙填補與根管治療，從日常保健開始維護口腔健康。</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+        <h3>兒童牙科</h3>
+        <p>乳牙檢查、塗氟與窩溝封填，用孩子聽得懂的方式說明，慢慢熟悉看牙環境。</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6 2 9-1s6 2 9-1"/><path d="M6 12v5a2 2 0 0 0 4 0v-4M14 13v4a2 2 0 0 0 4 0v-5"/></svg>
+        <h3>牙周病</h3>
+        <p>牙齦出血、牙齒鬆動時可安排牙周檢查，依程度進行牙周治療與後續追蹤。</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10c1.5 0 2.5 1.5 2 3l-1 3H6L5 6c-.5-1.5.5-3 2-3Z"/><path d="M9 9v3l1 1v2l2 1 2-1v-2l1-1V9M10 17l2 4 2-4"/></svg>
+        <h3>植牙</h3>
+        <p>術前以影像檢查評估骨量與健康狀況，說明流程、時程與照護方式後再安排。</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/><path d="M2 12h20"/></svg>
+        <h3>矯正</h3>
+        <p>提供傳統矯正與透明牙套諮詢，依齒列狀況討論可行方案與預估療程。</p>
+      </li>
+      <li class="svc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+        <h3>美白</h3>
+        <p>先檢查牙齒與牙齦狀況，再說明診間美白與居家美白的差異及注意事項。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 區塊：醫師團隊 ==================== -->
+<!-- 「看診時段」請和下方門診時間表保持一致 -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>醫師團隊</h2>
+      <p>每位醫師皆領有牙醫師證書，並持續參與專業進修課程。</p>
+    </div>
+    <!-- 範例內容：上線前請換成真實資料 -->
+    <div class="doc-grid">
+      <article class="doc">
+        <div class="img img-doc img-doc1" role="img" aria-label="林醫師照片佔位圖"></div>
+        <div class="doc-body">
+          <h3>林安和 醫師</h3>
+          <p class="doc-role">院長<span class="doc-edu">｜高雄醫學大學 牙醫學系</span></p>
+          <dl>
+            <div class="edu"><dt>學歷</dt><dd>高雄醫學大學 牙醫學系</dd></div>
+            <div><dt>專長</dt><dd>植牙、假牙重建、根管治療</dd></div>
+            <div><dt>看診時段</dt><dd><span>週一、三、五 早診</span><span>週二、四 午診</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="doc">
+        <div class="img img-doc img-doc2" role="img" aria-label="陳醫師照片佔位圖"></div>
+        <div class="doc-body">
+          <h3>陳宜蓁 醫師</h3>
+          <p class="doc-role">主治醫師<span class="doc-edu">｜臺北醫學大學 牙醫學系</span></p>
+          <dl>
+            <div class="edu"><dt>學歷</dt><dd>臺北醫學大學 牙醫學系</dd></div>
+            <div><dt>專長</dt><dd>兒童牙科、齒列矯正、預防保健</dd></div>
+            <div><dt>看診時段</dt><dd><span>週二、六 早診</span><span>週三 午診</span><span>週一、四 晚診</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="doc">
+        <div class="img img-doc img-doc3" role="img" aria-label="王醫師照片佔位圖"></div>
+        <div class="doc-body">
+          <h3>王志遠 醫師</h3>
+          <p class="doc-role">主治醫師<span class="doc-edu">｜中山醫學大學 牙醫學系</span></p>
+          <dl>
+            <div class="edu"><dt>學歷</dt><dd>中山醫學大學 牙醫學系</dd></div>
+            <div><dt>專長</dt><dd>牙周病治療、美白、一般治療</dd></div>
+            <div><dt>看診時段</dt><dd><span>週四 早診</span><span>週一、五 午診</span><span>週二、三 晚診</span></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 區塊：門診時間表 ==================== -->
+<!-- 修改方式：直接改表格內的醫師名字或「休診」，上方的「今日門診」與手機版的星期清單會自動跟著變。
+     每列的 data-time="開始-結束"（24 小時制）用來判斷「看診中」；<small> 裡的文字是畫面上顯示的時間，兩者請一起改。 -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="sched-head">
+      <h2>門診時間表</h2>
+      <p class="today-is" id="today-is">週一至週六看診，週日休診</p>
+    </div>
+    <p class="sched-intro">建議事先預約，現場掛號依序看診。國定假日門診另行公告。</p>
+    <p class="scroll-hint">左右滑動可查看完整時間表</p>
+    <div class="table-scroll">
+      <table class="schedule" id="schedule-table">
+        <thead>
+          <tr><th scope="col">時段</th><th scope="col">週一</th><th scope="col">週二</th><th scope="col">週三</th><th scope="col">週四</th><th scope="col">週五</th><th scope="col">週六</th><th scope="col">週日</th></tr>
+        </thead>
+        <tbody>
+          <tr data-name="早診" data-time="09:00-12:00"><th scope="row">早診<small>09:00–12:00</small></th><td>林安和</td><td>陳宜蓁</td><td>林安和</td><td>王志遠</td><td>林安和</td><td>陳宜蓁</td><td class="off">休診</td></tr>
+          <tr data-name="午診" data-time="14:00-17:30"><th scope="row">午診<small>14:00–17:30</small></th><td>王志遠</td><td>林安和</td><td>陳宜蓁</td><td>林安和</td><td>王志遠</td><td class="off">休診</td><td class="off">休診</td></tr>
+          <tr data-name="晚診" data-time="18:30-21:00"><th scope="row">晚診<small>18:30–21:00</small></th><td>陳宜蓁</td><td>王志遠</td><td>王志遠</td><td>陳宜蓁</td><td class="off">休診</td><td class="off">休診</td><td class="off">休診</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">＊ 掛號時間至各時段結束前 30 分鐘。醫師如有異動，以診所公告為準。</p>
+  </div>
+</section>
+
+<!-- ==================== 區塊：就診須知＋常見問題 ==================== -->
+<section class="guide" id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>就診須知與常見問題</h2>
+      <p>第一次來看診？以下資訊可以讓流程更順利。</p>
+    </div>
+    <div class="guide-grid">
+      <div class="checklist">
+        <h3>初診請準備</h3>
+        <ul>
+          <li><div>健保卡<small>每次看診皆需過卡，未帶需先自費，可於規定期限內退費。</small></div></li>
+          <li><div>身分證件<small>初診建檔使用；兒童可攜帶戶口名簿或健保卡。</small></div></li>
+          <li><div>目前使用的藥物清單<small>如抗凝血劑、骨質疏鬆藥物等，請主動告知醫師。</small></div></li>
+          <li><div>過往病史與過敏紀錄<small>心血管疾病、糖尿病、懷孕或藥物過敏等。</small></div></li>
+          <li><div>提早 10 分鐘報到<small>填寫初診資料表，方便醫師了解你的狀況。</small></div></li>
+        </ul>
+      </div>
+      <div class="faq">
+        <h3>常見問題</h3>
+        <details open>
+          <summary>需要預約嗎？可以現場掛號嗎？</summary>
+          <p>可以現場掛號，但建議先透過電話或 LINE 預約，能縮短等候時間。現場掛號依報到順序看診。</p>
+        </details>
+        <details>
+          <summary>洗牙多久可以做一次？健保有給付嗎？</summary>
+          <p>一般成人健保給付每半年一次洗牙，實際頻率仍依醫師檢查口腔狀況後建議。</p>
+        </details>
+        <details>
+          <summary>小朋友幾歲可以開始看牙？</summary>
+          <p>建議長出第一顆乳牙後就可以開始定期檢查。未滿 6 歲兒童健保提供每半年一次塗氟。</p>
+        </details>
+        <details>
+          <summary>植牙、矯正的費用大概多少？</summary>
+          <p>費用會依個人口腔狀況與治療方式而不同，醫師檢查評估後會說明治療計畫與費用明細，確認後再開始。</p>
+        </details>
+        <details>
+          <summary>無法準時赴約怎麼辦？</summary>
+          <p>請盡早來電或透過 LINE 告知，我們會協助改約，也讓其他需要的患者能夠安排看診。</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 區塊：交通資訊 ==================== -->
+<section class="access" id="access">
+  <div class="wrap">
+    <div class="access-head">
+      <h2 class="sr-only">交通資訊</h2>
+      <p class="access-addr">高雄市苓雅區<wbr>安和路 123 號 1 樓</p>
+    </div>
+    <div class="access-grid">
+      <div class="access-info">
+        <div><h3>捷運</h3><p>高雄捷運紅線「三多商圈站」2 號出口，步行約 8 分鐘。</p></div>
+        <div><h3>公車</h3><p>搭乘 72、100、248 路至「安和路口」站下車，步行約 2 分鐘。</p></div>
+        <div><h3>停車</h3><p>診所旁巷內有路邊停車格；附近「安和公有停車場」步行約 3 分鐘。機車可停放於騎樓指定區。</p></div>
+      </div>
+      <div class="access-cta">
+        <h3>預約或詢問</h3>
+        <p>電話：07-1234-5678<br>看診時段內有專人接聽，也可以透過 LINE 留言預約。</p>
+        <div class="row">
+          <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-primary" target="_blank" rel="noopener">LINE 預約掛號</a>
+          <a href="https://maps.google.com/?q=高雄市苓雅區安和路123號" class="btn btn-ghost" target="_blank" rel="noopener">開啟 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== 區塊：頁尾 ==================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s3 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg></span>安和牙醫診所</div>
+        <p>高雄市苓雅區安和路 123 號 1 樓<br>電話：<a href="tel:07-1234-5678">07-1234-5678</a></p>
+        <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener">LINE</a></div>
+      </div>
+      <div>
+        <h2>門診時間</h2>
+        <p class="foot-hours-short">週一至週六看診，週日休診</p>
+        <p class="foot-hours">週一至週六 早診 09:00–12:00<br>週一至週五 午診 14:00–17:30<br>週一至週四 晚診 18:30–21:00<br>週日休診</p>
+      </div>
+      <div class="foot-links">
+        <h2>快速連結</h2>
+        <p><a href="#services">診療項目</a><br><a href="#team">醫師團隊</a><br><a href="#schedule">門診時間表</a><br><a href="#access">交通資訊</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="y">2026</span> 安和牙醫診所</span>
+      <span>本網站內容僅供參考，實際診療請依醫師評估</span>
+    </div>
+    <!-- 頁尾語言連結：和頁首的 lang-switch 同一組 -->
+    <p class="foot-lang">
+      <a href="../en/" hreflang="en" lang="en">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简</a>
+    <a href="../ja/" hreflang="ja" lang="ja">日本語</a></p>
+  </div>
+</footer>
+
+<!-- ==================== 區塊：手機底部固定按鈕 ==================== -->
+<div class="mobile-bar">
+  <a href="tel:07-1234-5678" class="btn btn-ghost">撥打電話</a>
+  <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-primary" target="_blank" rel="noopener">LINE 預約掛號</a>
+</div>
+
+<script>
+// 介面文字（換語言時只改這裡）
+const T = { today: '今天', closed: '休診', noSession: '本時段休診', dayOff: '全日休診', later: '尚未開始', open: '看診中', ended: '已結束', sep: '、',
+  who: n => `${n} 醫師`, todayIs: d => `今天是${d}` };
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// 頁首捲動背景
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+// 漢堡選單
+const menuBtn = document.querySelector('.menu-btn');
+const links = document.getElementById('nav-links');
+const setMenu = open => {
+  links.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+};
+menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+// 門診表：標示今天欄位，產生「今日門診」看板與手機版的星期清單
+const now = new Date();
+const col = (now.getDay() + 6) % 7 + 1; // 週一 = 1 … 週日 = 7
+const toMin = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const nowMin = now.getHours() * 60 + now.getMinutes();
+const table = document.getElementById('schedule-table');
+const rows = [...table.tBodies[0].rows];
+const day = d => table.tHead.rows[0].cells[d].textContent.trim();
+const time = tr => tr.cells[0].querySelector('small').textContent;
+const isOff = (tr, d) => tr.cells[d].classList.contains('off');
+table.querySelectorAll('tr').forEach(tr => tr.children[col] && tr.children[col].classList.add('today'));
+document.getElementById('today-list').innerHTML = rows.map(tr => {
+  const off = isOff(tr, col), [s, e] = tr.dataset.time.split('-');
+  const tag = off ? T.closed : nowMin < toMin(s) ? T.later : nowMin < toMin(e) ? T.open : T.ended;
+  const who = off ? T.noSession : T.who(tr.cells[col].textContent.trim());
+  return `<li class="${off ? 'off' : tag === T.open ? 'now' : ''}"><b>${tr.dataset.name}</b><span>${time(tr)}<br>${who}</span><em class="tag">${tag}</em></li>`;
+}).join('');
+document.getElementById('today-label').textContent = now.toLocaleDateString(document.documentElement.lang, { month: 'numeric', day: 'numeric', weekday: 'short' });
+document.getElementById('today-is').textContent = T.todayIs(day(col));
+const list = document.createElement('div');
+list.className = 'sched-list';
+list.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(d => {
+  const on = rows.filter(tr => !isOff(tr, d)).map(tr => tr.dataset.name);
+  const li = rows.map(tr => `<li${isOff(tr, d) ? ' class="off"' : ''}><b>${tr.dataset.name}</b><span>${time(tr)}</span><span>${isOff(tr, d) ? T.closed : T.who(tr.cells[d].textContent.trim())}</span></li>`);
+  return `<details${d === col ? ' open' : ''}><summary>${day(d)}${d === col ? `<em>${T.today}</em>` : ''}<small>${on.length ? on.join(T.sep) : T.dayOff}</small></summary><ul>${li.join('')}</ul></details>`;
+}).join('');
+table.parentElement.after(list);
+
+// 首屏進場（只有這一處）
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }));
+  reveals.forEach(el => io.observe(el));
+  // 底部固定列：首屏按鈕離開畫面後才出現
+  const bar = document.querySelector('.mobile-bar'), cta = document.querySelector('.hero-cta');
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting)).observe(cta);
+} else { reveals.forEach(el => el.classList.add('in')); document.querySelector('.mobile-bar').classList.add('show'); }
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  if (links.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+<p class="preview-note">本頁為模板示意：店名、人物、評價、數據與照片皆為虛構，可換成店家自己的資料與照片（模板檔案不含照片）。</p>
+</body>
+</html>

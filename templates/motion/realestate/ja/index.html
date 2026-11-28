@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ザ・グローブ 世田谷砧｜2LDK〜4LDKの新築分譲マンション</title>
+<meta name="description" content="東京・世田谷砧に誕生する2LDK〜4LDKの全168邸。敷地の62%を緑に残し、屋上のスカイガーデンと25mの温水プールを備えます。モデルルームは毎日10:00〜19:00、ご予約制でご案内しています。">
+<meta property="og:title" content="ザ・グローブ 世田谷砧｜残した森のなかで暮らす">
+<meta property="og:description" content="切らずに残した森のなかで暮らす。2LDK〜4LDK、モデルルームはご予約制です。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2e4a3b">
+<!-- 多言語版（SEO）：公開後は href を完全な URL に置き換えてください。例：https://www.your-site.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   テーマ設定：ここを変えるだけで、サイト全体の配色と書体が切り替わります
+   ============================================================ */
+:root {
+  --brand: #2e4a3b;          /* ブランドカラー（森の緑）：ボタン、主要な線 */
+  --brand-ink: #f1eee6;      /* ブランドカラー上の文字色（AA コントラスト） */
+  --brand-deep: #213729;     /* 濃い緑：ボタンのホバー */
+  --accent: #7f5629;         /* ブロンズ：数字と小さな強調（背景上で AA コントラスト） */
+  --accent-soft: #c9a06a;    /* やわらかなブロンズ：暗いセクションでの強調 */
+  --bg: #ebe6dc;             /* ページ背景：石灰岩の色 */
+  --surface: #f4f1ea;        /* カードとフォーム（温かみのある色。純白は使いません） */
+  --stone: #ddd5c6;          /* 濃い石の色：交互に使うセクション背景 */
+  --text: #22241f;           /* メイン文字色：チャコール */
+  --muted: #56574e;          /* 補足文字色 */
+  --line: #c6bcaa;           /* 細い罫線と枠線 */
+  --ink: #1b201c;            /* 暗いセクションの背景 */
+  --ink-2: #262d28;          /* 暗いセクション内のカード */
+  --on-ink: #ebe6dc;         /* 暗いセクションのメイン文字色 */
+  --on-ink-muted: #aeb0a4;   /* 暗いセクションの補足文字色 */
+  --sky-day: #dfe4dc;        /* ファーストビューの絵：昼の空 */
+  --sky-haze: #efe7d8;       /* ファーストビューの絵：地平線のかすみ */
+  --dusk-top: #232a3a;       /* ファーストビューの絵：夕暮れの空（上） */
+  --dusk-mid: #5b4b55;       /* ファーストビューの絵：夕暮れの空（中ほど） */
+  --dusk-low: #c48a5a;       /* ファーストビューの絵：夕暮れの地平線 */
+  --sun: #f3d9a8;            /* 太陽と星 */
+  --glow: #f2c27b;           /* 明かりの灯った窓の温かな光 */
+  --map-land: #efeae0;       /* 地図：陸地 */
+  --map-park: #c3cfb6;       /* 地図：公園 */
+  --map-water: #b4c6c9;      /* 地図：川 */
+  --map-road: #faf8f2;       /* 地図：幹線道路 */
+  --shadow: #1b201c29;       /* 影の色（透明度つき） */
+  --radius: 2px;             /* 角丸（建築的でシャープな印象。やわらかくするなら 8px に） */
+  --font-display: "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;   /* 見出しと数字の書体（繊細な明朝体） */
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; /* 本文の書体 */
+  --maxw: 1240px;            /* コンテンツの最大幅 */
+  --pad: clamp(1rem, 5vw, 3rem); /* 左右の余白 */
+  --head-h: 4.5rem;          /* ヘッダーの高さ */
+
+  /* ---------- アニメーション設定 ---------- */
+  --motion-speed: 1;         /* 速度の倍率：1 が標準、1.5 でゆったり落ち着いた動き、0.7 でキビキビ */
+  --motion-ease: cubic-bezier(.22, .8, .2, 1);   /* メインのイージング（素早く動き出し、やさしく止まる） */
+  --motion-bounce: cubic-bezier(.34, 1.56, .64, 1); /* 地図のピン用の弾むカーブ */
+  --motion-distance: 28px;   /* 表示アニメーションの移動距離 */
+  --dur: calc(900ms * var(--motion-speed)); /* 基本の再生時間（速度の倍率に連動） */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 1rem/1.85 var(--font-body); line-break: strict; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+svg { display: block; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.4; letter-spacing: normal; word-break: auto-phrase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: 0; }
+h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.wrap { width: min(100% - 2 * var(--pad), var(--maxw)); margin-inline: auto; }
+.nw { white-space: nowrap; } /* 金額が途中で改行されないようにします */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--brand); color: var(--brand-ink); padding: .5rem 1rem; z-index: 100; }
+.skip:focus { left: 1rem; }
+section { padding-block: clamp(4.5rem, 10vw, 8rem); }
+.sec-head { display: grid; gap: 1rem; max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+/* ---------- ボタン ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.5rem; border-radius: var(--radius); font: 500 .98rem/1.2 var(--font-body); border: 1px solid transparent; cursor: pointer; transition: background-color .25s, color .25s, border-color .25s, transform .25s var(--motion-ease); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-brand { background: var(--brand); color: var(--brand-ink); }
+.btn-brand:hover { background: var(--brand-deep); transform: translateY(-2px); }
+.btn-line { border-color: var(--text); color: var(--text); }
+.btn-line:hover { background: var(--text); color: var(--bg); }
+.btn-ghost { border-color: color-mix(in srgb, var(--on-ink) 50%, transparent); color: var(--on-ink); }
+.btn-ghost:hover { border-color: var(--on-ink); background: color-mix(in srgb, var(--on-ink) 10%, transparent); }
+.btn-ghost:focus-visible { outline-color: var(--accent-soft); }
+.link { color: var(--brand); border-bottom: 1px solid currentColor; padding-bottom: .1rem; transition: color .2s, border-color .2s; }
+.link:hover { color: var(--accent); }
+.link:active, a:active { opacity: .8; }
+
+/* ---------- ヘッダーとナビゲーション ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; transition: background-color .3s, box-shadow .3s; }
+.site-header.scrolled { background: color-mix(in srgb, var(--bg) 92%, transparent); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(10px); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--head-h); flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: .65rem; }
+.logo svg { width: 30px; height: 30px; stroke: var(--brand); stroke-width: 1.6; fill: none; }
+.logo b { display: block; font: 500 1.25rem/1.1 var(--font-display); letter-spacing: normal; }
+.logo small { display: block; font-size: .78rem; color: var(--muted); line-height: 1.3; }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.4rem; font-size: .95rem; }
+.menu a:not(.btn) { padding-block: .4rem; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; background-size: 0 1px; transition: background-size .35s var(--motion-ease), color .2s; }
+.menu a:not(.btn):hover { background-size: 100% 1px; color: var(--brand); }
+.menu .btn { min-height: 42px; padding: .55rem 1.1rem; }
+.burger { display: none; }
+@media (max-width: 760px) {
+  html.js .burger { display: grid; place-items: center; width: 48px; height: 48px; background: none; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color .2s, background-color .2s; }
+  html.js .burger:hover { border-color: var(--text); }
+  html.js .burger:active { background: var(--stone); }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 1.5px; background: var(--text); transition: transform .3s var(--motion-ease), opacity .2s; }
+  .burger span { position: relative; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { transform: translateY(-6px); }
+  .burger span::after { transform: translateY(6px); }
+  .burger[aria-expanded="true"] span { background: transparent; }
+  .burger[aria-expanded="true"] span::before { transform: rotate(45deg); background: var(--text); }
+  .burger[aria-expanded="true"] span::after { transform: rotate(-45deg); background: var(--text); }
+  html:not(.js) .menu { width: 100%; padding-bottom: .75rem; }
+  html.js .menu { position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem var(--pad) 1.25rem; background: var(--bg); box-shadow: 0 12px 24px var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s, transform .3s var(--motion-ease), visibility 0s .3s; }
+  html.js .menu a:not(.btn) { padding-block: .85rem; border-bottom: 1px solid var(--line); background: none; }
+  html.js .menu .btn { margin-top: 1rem; }
+  html.menu-open .menu { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .3s var(--motion-ease); }
+  html.menu-open .site-header { background: var(--bg); }
+}
+/* ---------- 言語切り替え（ヘッダーの lang-switch とフッターの foot-lang） ---------- */
+.lang-switch { display: flex; align-items: center; flex: none; font: 500 .8rem/1 var(--font-body); letter-spacing: 0; }
+.lang-switch a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0 .3rem; border-radius: var(--radius); color: var(--muted); text-decoration: none; transition: color .2s, background-color .2s; }
+.lang-switch a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 9%, transparent); text-decoration: none; }
+.lang-switch a:active { opacity: .7; }
+/* デスクトップ：メインメニューを右寄せにし、言語切り替えをメインボタンのすぐ隣に置きます */
+.site-header .menu { margin-left: auto; }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.foot-lang { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .75rem; }
+.foot-lang a { display: inline-flex; align-items: center; min-height: 32px; color: var(--on-ink-muted); text-decoration: none; transition: color .2s; }
+.foot-lang a:hover { color: var(--on-ink); }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a[aria-current="page"] { color: var(--on-ink); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 760px) {
+  /* モバイル：言語切り替えはメニューボタンの左に常に表示。JS なしではロゴと同じ行に並び、メニューはその下に折り返します */
+  .site-header .lang-switch { order: 1; margin-left: auto; }
+  .site-header .burger { order: 2; }
+  .site-header .menu { order: 3; }
+  .nav { gap: .5rem; }
+}
+@media (max-width: 380px) {
+  /* とても幅の狭いスマホ（380px 以下）：すき間を詰めて、ロゴ・言語切り替え・メニューボタンを一行に収めます */
+  .nav { gap: .25rem; }
+}
+
+/* ---------- ファーストビュー ---------- */
+.hero { padding-block: 1rem 3rem; }
+.hero-grid { display: grid; gap: 2rem; align-items: center; }
+.hero-copy { display: grid; gap: 1.25rem; justify-items: start; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1.3; letter-spacing: normal; }
+.lines > span { display: block; overflow: hidden; padding-bottom: .08em; }
+.lines > span > span { display: block; }
+.hero-lead { font-size: clamp(1.02rem, 1.4vw, 1.15rem); color: var(--muted); max-width: 30rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-top: 1rem; border-top: 1px solid var(--line); width: 100%; max-width: 30rem; font-size: .9rem; }
+.hero-meta dt { color: var(--muted); font-size: .82rem; }
+.hero-meta dd { font-weight: 500; }
+.hero-art { position: relative; aspect-ratio: 5 / 5.4; overflow: hidden; border-radius: var(--radius); isolation: isolate; }
+.sky, .sky-dusk { position: absolute; inset: 0; z-index: -2; }
+.sky { background: linear-gradient(180deg, var(--sky-day), var(--sky-haze) 75%); }
+.sky-dusk { opacity: 0; background:
+  radial-gradient(1.4px 1.4px at 18% 16%, var(--sun), transparent),
+  radial-gradient(1.2px 1.2px at 72% 10%, var(--sun), transparent),
+  radial-gradient(1px 1px at 86% 26%, var(--sun), transparent),
+  radial-gradient(1.2px 1.2px at 34% 8%, var(--sun), transparent),
+  radial-gradient(1px 1px at 56% 22%, var(--sun), transparent),
+  linear-gradient(180deg, var(--dusk-top), var(--dusk-mid) 58%, var(--dusk-low)); }
+.sun { position: absolute; z-index: -1; top: 12%; right: 14%; width: 18%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--sun) 55%, color-mix(in srgb, var(--sun) 0%, transparent) 70%); }
+.facade { position: absolute; inset: auto 0 0; width: 100%; height: 100%; }
+.facade .bfill rect { fill: var(--surface); }
+.facade .tint rect { fill: var(--ink); opacity: 0; }
+.facade .halo rect { fill: var(--glow); opacity: 0; }
+.facade .win-off rect { fill: none; stroke: var(--line); stroke-width: 1; }
+.facade .wins rect { fill: var(--glow); }
+.facade .ln { stroke: var(--text); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 1; }
+.hero-art figcaption { position: absolute; left: 1rem; bottom: .75rem; font-size: .78rem; color: var(--muted); }
+@media (min-width: 900px) {
+  .hero { padding-block: 1.5rem 4rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); min-height: calc(100svh - var(--head-h) - 3rem); }
+  .hero-art { aspect-ratio: auto; height: min(calc(100svh - var(--head-h) - 4rem), 720px); }
+}
+
+/* ---------- 物件概要と価格帯 ---------- */
+.facts-sec { background: var(--surface); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 2rem 1.5rem; }
+.fact { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+.num { font: 400 clamp(2.6rem, 5vw, 3.6rem)/1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.num small { font: 500 1rem/1 var(--font-body); color: var(--text); margin-left: .25rem; }
+.fact p:last-child { color: var(--muted); font-size: .92rem; margin-top: .5rem; }
+.range { margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--bg); border-radius: var(--radius); }
+.range-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; align-items: baseline; margin-bottom: 3.25rem; }
+.range-head h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.range-head p { color: var(--muted); font-size: .92rem; }
+.range-track { position: relative; height: 10px; background: var(--stone); border-radius: 5px; margin-block: 2.5rem 3.5rem; }
+.range-fill { position: absolute; top: 0; bottom: 0; left: var(--a); width: calc(var(--b) - var(--a)); background: linear-gradient(90deg, var(--brand), var(--accent)); border-radius: 5px; transform-origin: left; }
+.range-mark { position: absolute; left: var(--p); bottom: 18px; transform: translateX(-50%); font-size: .82rem; line-height: 1.3; text-align: center; white-space: nowrap; }
+.range-mark::after { content: ""; position: absolute; left: 50%; top: calc(100% + 2px); width: 1px; height: 14px; background: var(--text); }
+.range-mark.low { bottom: auto; top: 18px; }
+.range-mark.low::after { top: auto; bottom: calc(100% + 2px); }
+.range-mark b { display: block; font-weight: 500; }
+.range-scale { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- スクロールで進む間取り案内 ---------- */
+.scrolly { display: grid; gap: 2rem; }
+.plan-fig { position: sticky; top: var(--head-h); z-index: 2; background: var(--bg); padding-block: .5rem 1rem; align-self: start; }
+.plan-frame { background: var(--surface); border-radius: var(--radius); padding: clamp(.5rem, 2vw, 1.5rem); overflow: hidden; }
+.splan { width: 100%; height: auto; max-height: 34svh; margin-inline: auto; }
+.plan-zoom { transform-box: view-box; transform-origin: 0 0; transition: transform calc(1.1s * var(--motion-speed)) var(--motion-ease); }
+.wall { fill: none; stroke: var(--text); stroke-width: 5; }
+.rm-box { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.rm-hl { fill: var(--brand); opacity: 0; transition: opacity .5s var(--motion-ease); }
+.rm.on .rm-hl { opacity: .16; }
+.fur { fill: none; stroke: var(--muted); stroke-width: 1; }
+.rm-name { font: 500 15px var(--font-body); fill: var(--text); }
+.rm-size { font: 400 12px var(--font-body); fill: var(--muted); }
+.rm.on .rm-name { fill: var(--brand); }
+.compass { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.plan-cap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+.plan-prog { flex: 1; max-width: 12rem; height: 2px; background: var(--line); overflow: hidden; }
+.plan-prog span { display: block; height: 100%; background: var(--brand); transform: scaleX(.17); transform-origin: left; transition: transform .6s var(--motion-ease); }
+.steps { display: grid; }
+.step { min-height: 62svh; display: grid; align-content: center; gap: .6rem; padding-block: 2rem; border-top: 1px solid var(--line); transition: opacity .5s; }
+.step-no { font: 400 1.1rem/1 var(--font-display); color: var(--accent); }
+.step-size { font-weight: 500; }
+.step p:last-child { color: var(--muted); max-width: 30rem; }
+.js .step { opacity: .35; }
+.js .step.on { opacity: 1; }
+@media (max-width: 899px) { .rm-name { font-size: 22px; } .uplan .rm-name { font-size: 24px; } .rm-size { display: none; } .js .step { min-height: 52svh; } }
+@media (min-width: 900px) {
+  .scrolly { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2rem, 6vw, 6rem); }
+  .plan-fig { top: calc(var(--head-h) + 2rem); padding: 0; }
+  .splan { max-height: 62svh; }
+  .step { min-height: 78svh; }
+}
+
+/* ---------- 間取りタイプ ---------- */
+.units-sec { background: var(--stone); }
+.tabs { display: inline-flex; gap: .25rem; padding: .3rem; background: var(--bg); border-radius: calc(var(--radius) + 4px); margin-bottom: 2rem; }
+.tabs button { min-height: 44px; min-width: 5.5rem; padding: .5rem 1.25rem; border: 0; background: none; border-radius: var(--radius); font: 500 1rem var(--font-body); color: var(--muted); cursor: pointer; transition: background-color .3s, color .3s; }
+.tabs button:hover { color: var(--text); }
+.tabs button:active { transform: scale(.97); }
+.tabs button[aria-selected="true"] { background: var(--brand); color: var(--brand-ink); }
+html:not(.js) .tabs { display: none; }
+.units { display: grid; gap: 4rem; }
+.unit { display: grid; gap: 2rem; align-items: center; }
+.unit-plan { background: var(--surface); border-radius: var(--radius); padding: clamp(.75rem, 2vw, 1.75rem); }
+.uplan { width: 100%; height: auto; }
+.uplan .rm-hl { opacity: 0; }
+.unit-info { display: grid; gap: 1.1rem; justify-items: start; }
+.unit-info > p { color: var(--muted); }
+.tbl-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 400; color: var(--muted); font-size: .92rem; }
+td { text-align: right; font: 400 1.35rem/1.2 var(--font-display); }
+td small { font: 400 .85rem var(--font-body); color: var(--muted); }
+.tr-price td { color: var(--accent); }
+.js .units { grid-template-areas: "u"; }
+.js .unit { grid-area: u; transition: opacity calc(.6s * var(--motion-speed)) var(--motion-ease), transform calc(.7s * var(--motion-speed)) var(--motion-ease), visibility 0s; }
+.js .unit.off { opacity: 0; transform: scale(.96); visibility: hidden; pointer-events: none; transition: opacity .35s, transform .5s, visibility 0s .5s; }
+@media (min-width: 900px) { .unit { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(2rem, 5vw, 5rem); } }
+
+/* ---------- 共用施設（横スクロール） ---------- */
+.amen { background: var(--ink); color: var(--on-ink); padding-block: 0; }
+.amen-sticky { padding-block: clamp(4.5rem, 10vw, 8rem); }
+.amen-head { max-width: none; }
+.amen-head p { color: var(--on-ink-muted); }
+.amen-track { width: min(100% - 2 * var(--pad), var(--maxw)); margin-inline: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; }
+.amen-card { display: grid; gap: .6rem; align-content: start; }
+.amen-card .img { aspect-ratio: 4 / 3; border-radius: var(--radius); margin-bottom: .6rem; }
+.amen-card p { color: var(--on-ink-muted); font-size: .95rem; }
+.amen-card small { color: var(--accent-soft); font-size: .85rem; }
+.amen-bar { display: none; }
+
+/* ---------- 周辺地図 ---------- */
+.loc-grid { display: grid; gap: 2.5rem; }
+.map { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.map-svg { width: 100%; height: auto; }
+.m-land { fill: var(--map-land); }
+.m-park { fill: var(--map-park); }
+.m-river { fill: none; stroke: var(--map-water); stroke-width: 22; stroke-linecap: round; }
+.m-roads { fill: none; stroke: var(--map-road); stroke-width: 9; }
+.m-minor { fill: none; stroke: var(--map-road); stroke-width: 3; }
+.m-rail { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 10 6; }
+.ring { fill: none; stroke: var(--brand); stroke-width: 1.2; stroke-dasharray: 3 5; transform-box: fill-box; transform-origin: center; }
+.ring-lbl { font: 400 12px var(--font-body); fill: var(--brand); }
+.site rect { fill: var(--brand); }
+.site text { font: 400 20px var(--font-display); fill: var(--text); paint-order: stroke; stroke: var(--map-land); stroke-width: 5px; }
+.pin { transform-box: fill-box; transform-origin: 50% 100%; }
+.pin-body { fill: var(--accent); }
+.pin-dot { fill: var(--surface); }
+.pin-lbl text { font: 500 14px var(--font-body); fill: var(--text); paint-order: stroke; stroke: var(--map-land); stroke-width: 5px; stroke-linejoin: round; }
+.pl-dist { font-weight: 400; fill: var(--muted); }
+@media (max-width: 640px) { .pin-lbl text { font-size: 22px; } .ring-lbl { font-size: 17px; } }
+.places { display: grid; gap: 0; align-content: start; }
+.places li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .95rem; border-bottom: 1px solid var(--line); }
+.places li:first-child { border-top: 1px solid var(--line); }
+.places span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.loc-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+@media (min-width: 900px) { .loc-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr); align-items: start; } }
+
+/* ---------- 事業主と建築家 ---------- */
+.story-sec { background: var(--surface); --mask-bg: var(--surface); }
+.story { display: grid; gap: clamp(3rem, 7vw, 6rem); }
+.story .sec-head { margin-bottom: 0; }
+.story-row { display: grid; gap: 2rem; align-items: center; }
+.story-row .img { aspect-ratio: 4 / 3; }
+.story-text { display: grid; gap: 1rem; }
+.story-text p { color: var(--muted); }
+.story-text .who { color: var(--text); font-weight: 500; }
+.quote { font: 500 clamp(1.3rem, 2.6vw, 1.9rem)/1.7 var(--font-display); max-width: 44rem; text-wrap: balance; border-left: 2px solid var(--accent); padding-left: 1.25rem; }
+.quote footer { font: 400 .92rem var(--font-body); color: var(--muted); margin-top: .75rem; }
+@media (min-width: 900px) {
+  .story-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); }
+  .story-row.flip .mask { order: 2; }
+}
+
+/* ---------- アート風プレースホルダー ---------- */
+/* 写真に差し替えるときは、下の例のように background を指定し、::before／::after の模様を削除してください。 */
+.img { position: relative; overflow: hidden; background: var(--stone); }
+.img::before, .img::after { content: ""; position: absolute; }
+/* 写真に差し替える：.img-night { background: url(images/exterior-night.jpg) center/cover; } */
+.img-night { background: linear-gradient(180deg, var(--dusk-top), var(--dusk-mid) 62%, var(--dusk-low)); }
+.img-night::before { left: 34%; right: 30%; top: 16%; bottom: 0; background: repeating-linear-gradient(0deg, var(--ink) 0 7px, transparent 7px 22px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--glow) 85%, transparent) 0 18px, var(--ink) 18px 26px); }
+.img-night::after { left: 0; right: 0; bottom: 0; height: 14%; background: radial-gradient(40px 30px at 12% 0, var(--ink) 98%, transparent), radial-gradient(56px 40px at 88% 10%, var(--ink) 98%, transparent), var(--ink); }
+/* 写真に差し替える：.img-lobby { background: url(images/lobby.jpg) center/cover; } */
+.img-lobby { background: radial-gradient(ellipse 60% 40% at 50% 100%, color-mix(in srgb, var(--glow) 55%, transparent), transparent), repeating-linear-gradient(90deg, var(--stone) 0 46px, color-mix(in srgb, var(--stone) 85%, var(--text)) 46px 47px), var(--sky-haze); }
+.img-lobby::before { left: 30%; right: 30%; top: 18%; bottom: 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--glow) 40%, var(--surface))); box-shadow: inset 0 0 0 10px color-mix(in srgb, var(--accent) 35%, var(--stone)); }
+/* 写真に差し替える：.img-living { background: url(images/living.jpg) center/cover; } */
+.img-living { background: linear-gradient(180deg, var(--sky-haze) 0 66%, color-mix(in srgb, var(--accent) 30%, var(--stone)) 66%); }
+.img-living::before { left: 10%; right: 40%; top: 10%; bottom: 34%; background: linear-gradient(90deg, var(--sky-day) 0 48%, transparent 48% 52%, var(--sky-day) 52%); box-shadow: 0 0 0 8px var(--surface); }
+.img-living::after { left: 46%; right: 8%; bottom: 22%; height: 18%; border-radius: 6px 6px 0 0; background: var(--brand); box-shadow: 0 30px 0 -6px color-mix(in srgb, var(--brand) 70%, var(--ink)); }
+/* 写真に差し替える：.img-bed { background: url(images/bedroom.jpg) center/cover; } */
+.img-bed { background: linear-gradient(180deg, var(--surface) 0 58%, var(--stone) 58%); }
+.img-bed::before { left: 18%; right: 18%; top: 38%; bottom: 18%; border-radius: 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, var(--stone)) 0 22%, var(--sky-haze) 22% 38%, var(--surface) 38%); }
+.img-bed::after { right: 8%; top: 12%; width: 22%; height: 34%; background: radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 70%); }
+/* 写真に差し替える：.img-garden { background: url(images/garden.jpg) center/cover; } */
+.img-garden { background: radial-gradient(circle at 18% 78%, var(--brand) 0 18%, transparent 18.5%), radial-gradient(circle at 46% 70%, color-mix(in srgb, var(--brand) 70%, var(--map-park)) 0 22%, transparent 22.5%), radial-gradient(circle at 80% 80%, var(--brand-deep) 0 20%, transparent 20.5%), linear-gradient(180deg, var(--sky-day), var(--map-park)); }
+.img-garden::before { left: 0; right: 0; bottom: 0; height: 18%; background: var(--stone); }
+/* 写真に差し替える：.img-pool { background: url(images/pool.jpg) center/cover; } */
+.img-pool { background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), var(--surface) calc(20% - 2px) 20%), repeating-linear-gradient(180deg, var(--map-water) 0 10px, color-mix(in srgb, var(--map-water) 75%, var(--brand)) 10px 13px); }
+.img-pool::before { left: 0; right: 0; top: 0; height: 22%; background: var(--stone); }
+/* 写真に差し替える：.img-gym { background: url(images/gym.jpg) center/cover; } */
+.img-gym { background: linear-gradient(180deg, var(--ink-2) 0 70%, var(--stone) 70%); }
+.img-gym::before { inset: 14% 10% 36%; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--map-park) 60%, var(--ink-2)) 0 22%, var(--ink) 22% 24%); }
+.img-gym::after { left: 22%; right: 22%; bottom: 20%; height: 6px; background: var(--accent-soft); box-shadow: -20px 0 0 6px var(--on-ink-muted), 20px 0 0 6px var(--on-ink-muted); }
+/* 写真に差し替える：.img-reading { background: url(images/library.jpg) center/cover; } */
+.img-reading { background: repeating-linear-gradient(90deg, var(--accent) 0 10px, color-mix(in srgb, var(--accent) 60%, var(--stone)) 10px 16px, var(--brand) 16px 24px, var(--stone) 24px 30px); }
+.img-reading::before { left: 0; right: 0; top: 0; bottom: 0; background: repeating-linear-gradient(180deg, transparent 0 56px, var(--ink-2) 56px 62px); }
+.img-reading::after { left: 8%; right: 8%; bottom: 0; height: 26%; background: color-mix(in srgb, var(--accent) 40%, var(--ink-2)); }
+/* 写真に差し替える：.img-dev { background: url(images/developer.jpg) center/cover; } */
+.img-dev { background: repeating-linear-gradient(180deg, var(--stone) 0 30px, color-mix(in srgb, var(--stone) 80%, var(--text)) 30px 31px), var(--stone); }
+.img-dev::before { left: 12%; bottom: 0; width: 34%; height: 70%; background: linear-gradient(180deg, var(--brand), var(--brand-deep)); }
+.img-dev::after { right: 14%; bottom: 0; width: 26%; height: 52%; background: color-mix(in srgb, var(--accent) 50%, var(--stone)); }
+/* 写真に差し替える：.img-arch { background: url(images/architect.jpg) center/cover; } */
+.img-arch { background: repeating-linear-gradient(0deg, transparent 0 23px, color-mix(in srgb, var(--brand) 18%, transparent) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, var(--brand) 18%, transparent) 23px 24px), var(--surface); }
+.img-arch::before { left: 24%; right: 24%; top: 16%; bottom: 16%; border: 1.5px solid var(--brand); background: repeating-linear-gradient(0deg, transparent 0 18px, color-mix(in srgb, var(--brand) 50%, transparent) 18px 19px); }
+.img-arch::after { left: 16%; right: 16%; bottom: 16%; height: 1.5px; background: var(--text); }
+
+/* ---------- マスクで現れる画像 ---------- */
+.mask { position: relative; overflow: hidden; border-radius: var(--radius); }
+.mask::after { content: ""; position: absolute; inset: 0; background: var(--mask-bg, var(--bg)); transform: scaleX(0); transform-origin: right; pointer-events: none; }
+
+/* ---------- ギャラリー ---------- */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); }
+.gallery figure { display: grid; gap: .5rem; }
+.gallery figure.g-wide { grid-column: 1 / -1; }
+.gallery .mask { aspect-ratio: 4 / 3; }
+.gallery .g-wide .mask { aspect-ratio: 16 / 7; }
+.gallery .img { position: absolute; inset: 0; }
+.gallery figcaption { font-size: .88rem; color: var(--muted); }
+@media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gallery figure.g-wide { grid-column: span 2; } .gallery .g-wide .mask { aspect-ratio: auto; height: 100%; min-height: 0; } .gallery figure.g-wide { grid-template-rows: minmax(0, 1fr) auto; } }
+
+/* ---------- モデルルームのご予約 ---------- */
+.visit-sec { background: var(--stone); }
+.visit { display: grid; gap: 2.5rem; }
+.visit-info { display: grid; gap: 1.25rem; align-content: start; }
+.visit-info > p { color: var(--muted); }
+.visit-info dl { display: grid; gap: .9rem; }
+.visit-info dt { font-size: .85rem; color: var(--muted); }
+.visit-info dd { font-weight: 500; }
+.visit-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.form { background: var(--surface); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--radius); display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+.field { display: grid; gap: .35rem; }
+.field label { font-size: .9rem; font-weight: 500; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: .7rem .85rem; font: 400 1rem var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s; }
+.field textarea { min-height: 6.5rem; resize: vertical; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--muted); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
+.form-note { font-size: .85rem; color: var(--muted); }
+.form .btn { width: 100%; }
+@media (min-width: 640px) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field.full, .form .btn, .form-note { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .visit { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(3rem, 6vw, 6rem); } }
+
+/* ---------- よくあるご質問 ---------- */
+.faq { max-width: 52rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding-block: 1.25rem; cursor: pointer; list-style: none; font-size: 1.08rem; font-weight: 500; transition: color .2s; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 12px; height: 12px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .35s var(--motion-ease); }
+.faq details[open] summary::after { transform: rotate(225deg); }
+.faq summary:hover { color: var(--brand); }
+.faq summary:active { opacity: .8; }
+.faq details p { padding-bottom: 1.4rem; color: var(--muted); max-width: 44rem; }
+
+/* ---------- フッター ---------- */
+.site-footer { background: var(--ink); color: var(--on-ink); padding-block: 4rem 2rem; font-size: .92rem; }
+.foot { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.site-footer h2 { font-size: 1.6rem; margin-bottom: .75rem; }
+.site-footer h3 { font: 500 1rem var(--font-body); margin-bottom: .75rem; }
+.site-footer p, .site-footer dd, .site-footer li { color: var(--on-ink-muted); }
+.site-footer dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; }
+.site-footer dt { color: var(--on-ink); }
+.site-footer a:not(.btn) { transition: color .2s; }
+.site-footer a:not(.btn):hover { color: var(--accent-soft); }
+.site-footer a:focus-visible { outline-color: var(--accent-soft); }
+.social { display: flex; flex-wrap: wrap; gap: 1rem; }
+.legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--on-ink) 18%, transparent); display: grid; gap: .5rem; font-size: .82rem; }
+
+/* ---------- モバイル下部の固定ボタン ---------- */
+.mcta { position: fixed; inset: auto 0 0; z-index: 40; display: none; gap: .5rem; padding: .6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 94%, transparent); box-shadow: 0 -1px 0 var(--line); backdrop-filter: blur(8px); }
+.mcta .btn { flex: 1; }
+@media (max-width: 760px) { .mcta { display: flex; } body { padding-bottom: 4.6rem; } }
+
+/* ============================================================
+   アニメーション：閲覧者が「視差効果を減らす」を指定していないときだけ動きます
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* ファーストビュー：外観の線が描かれ、窓が一つずつ灯り、見出しがマスクから現れます */
+  .facade .ln { animation: draw calc(1.3s * var(--motion-speed)) var(--motion-ease) calc(var(--d) * 55ms * var(--motion-speed)) both; }
+  .facade .wins rect { animation: light calc(.7s * var(--motion-speed)) ease-out calc((1.9s + var(--w) * 45ms) * var(--motion-speed)) both; }
+  .facade .win-off rect { animation: fade calc(.8s * var(--motion-speed)) ease-out calc(1.6s * var(--motion-speed)) both; }
+  .facade .bfill { animation: fade calc(1.2s * var(--motion-speed)) ease-out calc(1.2s * var(--motion-speed)) both; }
+  .lines > span > span { animation: rise calc(1.1s * var(--motion-speed)) var(--motion-ease) both; }
+  .lines > span:nth-child(2) > span { animation-delay: calc(.14s * var(--motion-speed)); }
+  .hero-lead, .hero-cta, .hero-meta { animation: up var(--dur) var(--motion-ease) calc(.35s * var(--motion-speed)) both; }
+  .hero-cta { animation-delay: calc(.5s * var(--motion-speed)); }
+  .hero-meta { animation-delay: calc(.65s * var(--motion-speed)); }
+
+  /* スクロールで表示（最初に隠すのは JS がオンのときだけ） */
+  .js .reveal { opacity: 0; transform: translateY(var(--motion-distance)); transition: opacity var(--dur) var(--motion-ease), transform var(--dur) var(--motion-ease); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .mask::after { transform: scaleX(1); transition: transform calc(1.2s * var(--motion-speed)) var(--motion-ease) calc(var(--i, 0) * 110ms); }
+  .js .mask .img { transform: scale(1.14); transition: transform calc(1.6s * var(--motion-speed)) var(--motion-ease) calc(var(--i, 0) * 110ms); }
+  .js .mask.in::after { transform: scaleX(0); }
+  .js .mask.in .img { transform: none; }
+
+  /* 価格帯のバー */
+  .js .range .range-fill { transform: scaleX(0); transition: transform calc(1.4s * var(--motion-speed)) var(--motion-ease) .2s; }
+  .js .range .range-mark { opacity: 0; translate: 0 -12px; transition: opacity .5s, translate .7s var(--motion-bounce); transition-delay: calc(1s + var(--i) * 160ms); }
+  .js .range.in .range-fill { transform: none; }
+  .js .range.in .range-mark { opacity: 1; translate: 0 0; }
+
+  /* 地図：ピンが順番に弾みながら落ち、そのあとラベルがフェードイン */
+  .js .map .pin, .js .map .pin-lbl, .js .map .ring, .js .map .ring-lbl { opacity: 0; }
+  .js .map.in .pin-lbl, .js .map.in .ring-lbl { opacity: 1; }
+  .js .map.in .pin { animation: drop calc(.9s * var(--motion-speed)) var(--motion-ease) calc((.5s + var(--i) * 180ms) * var(--motion-speed)) both; }
+  .js .map.in .pin-lbl { animation: fade .6s ease-out calc((1.1s + var(--i) * 180ms) * var(--motion-speed)) both; }
+  .js .map.in .ring { animation: ring calc(1.2s * var(--motion-speed)) var(--motion-ease) both; }
+  .js .map.in .ring.r2 { animation-delay: .2s; }
+  .js .map.in .ring-lbl { animation: fade .6s ease-out .9s both; }
+
+  /* 間取りの切り替え：部屋が一つずつフェードイン */
+  .js .unit:not(.off) .uplan .rm { animation: fade calc(.6s * var(--motion-speed)) ease-out both; }
+  .js .unit:not(.off) .uplan .rm:nth-child(3n+1) { animation-delay: .08s; }
+  .js .unit:not(.off) .uplan .rm:nth-child(3n+2) { animation-delay: .18s; }
+  .js .unit:not(.off) .uplan .rm:nth-child(3n) { animation-delay: .28s; }
+
+  /* CSS スクロール駆動アニメーション：対応ブラウザのみ。非対応なら静的なレイアウトのまま */
+  @supports (animation-timeline: scroll()) {
+    .sky-dusk { animation: to-visible linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+    .sun { animation: sunset linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+    .facade .tint rect { animation: to-tint linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+    .facade .halo rect { animation: to-glow linear both; animation-timeline: scroll(root); animation-range: 20vh 85vh; }
+    .hero-copy { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+
+    .gallery .img { animation: plx linear both; animation-timeline: view(); }
+    .js .gallery .mask .img { transform: none; }
+
+    .amen-pin { height: 300vh; view-timeline-name: --amen; }
+    .amen-sticky { position: sticky; top: var(--head-h); height: calc(100svh - var(--head-h)); overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-block: 1rem 2rem; }
+    .amen-head { margin-bottom: 2rem; }
+    .amen-track { display: flex; width: max-content; margin-left: var(--pad); gap: clamp(1rem, 2.5vw, 2rem); animation: slide linear both; animation-timeline: --amen; animation-range: contain 0% contain 100%; }
+    .amen-card { width: min(76vw, 400px); }
+    .amen-card .img { aspect-ratio: 16 / 10; }
+    .amen-bar { display: block; height: 2px; margin-top: 2rem; background: color-mix(in srgb, var(--on-ink) 20%, transparent); }
+    .amen-bar span { display: block; height: 100%; background: var(--accent-soft); transform-origin: left; animation: grow linear both; animation-timeline: --amen; animation-range: contain 0% contain 100%; }
+  }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes light { 0% { opacity: 0; } 40% { opacity: .9; } 55% { opacity: .35; } 100% { opacity: 1; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(110%); } }
+@keyframes up { from { opacity: 0; transform: translateY(var(--motion-distance)); } }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-70px); } 45% { opacity: 1; transform: translateY(0); } 62% { transform: translateY(-14px); } 78% { transform: translateY(0); } 90% { transform: translateY(-4px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes ring { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes to-visible { to { opacity: 1; } }
+@keyframes to-tint { to { opacity: .42; } }
+@keyframes to-glow { to { opacity: .45; } }
+@keyframes sunset { to { transform: translateY(260%); opacity: .25; } }
+@keyframes drift { to { transform: translateY(-48px); opacity: .5; } }
+@keyframes plx { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+@keyframes slide { to { transform: translateX(calc(-100% + 100vw - 2 * var(--pad))); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: 10px; color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Residence",
+      "name": "ザ・グローブ 世田谷砧",
+      "description": "東京都世田谷区砧の新築分譲マンション。2LDK〜4LDKの全168邸、緑化率62%、屋上のスカイガーデンと温水プールを備えます。",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "砧8-8-8",
+        "addressLocality": "世田谷区",
+        "addressRegion": "東京都",
+        "postalCode": "157-0073",
+        "addressCountry": "JP"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 35.6290,
+        "longitude": 139.6170
+      },
+      "url": "https://www.example.com/"
+    },
+    {
+      "@type": "RealEstateAgent",
+      "name": "ザ・グローブ 世田谷砧 マンションギャラリー",
+      "telephone": "03-1234-5678",
+      "email": "hello@thegrove.example",
+      "url": "https://www.example.com/",
+      "priceRange": "8,480万円〜17,600万円",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "砧8-8-8",
+        "addressLocality": "世田谷区",
+        "addressRegion": "東京都",
+        "postalCode": "157-0073",
+        "addressCountry": "JP"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "19:00"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<div id="sentinel" aria-hidden="true"></div>
+
+<!-- ==================== セクション：ヘッダー ==================== -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="ザ・グローブ 世田谷砧、ページの先頭へ">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29V14a11 11 0 0 1 22 0v15M3 29h26M16 29V13M11 19l5-5 5 5M12 24l4-4 4 4"/></svg>
+      <span><b>ザ・グローブ</b><small>世田谷砧</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><span></span></button>
+    <nav class="menu" id="menu" aria-label="メインメニュー">
+      <a href="#plan">間取り案内</a>
+      <a href="#units">住戸タイプ</a>
+      <a href="#amenities">共用施設</a>
+      <a href="#location">周辺環境</a>
+      <a href="#story">つくり手</a>
+      <a href="#visit" class="btn btn-brand">来場予約</a>
+    </nav>
+    <!-- lang-switch：言語切り替え。言語を追加するときは、ここにリンクを足し、対応するフォルダを作成してください -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="ja">JA</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ==================== セクション：ファーストビュー ==================== -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-h" class="lines"><span><span>残した森の</span></span><span><span>なかで暮らす</span></span></h1>
+      <p class="hero-lead">敷地の大半を樹々に残した、世田谷砧の全168邸。</p>
+      <div class="hero-cta">
+        <a href="#visit" class="btn btn-brand">モデルルームを予約する</a>
+        <a href="#units" class="btn btn-line">住戸タイプを見る</a>
+      </div>
+      <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+      <dl class="hero-meta">
+        <div><dt>所在地</dt><dd>東京都世田谷区</dd></div>
+        <div><dt>間取り</dt><dd>2LDK〜4LDK</dd></div>
+        <div><dt>竣工予定</dt><dd>2027年12月</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art" role="img" aria-label="ザ・グローブの外観の線画。窓が一つずつ灯り、スクロールにつれて空が昼から夕暮れへと移ろいます。">
+      <div class="sky"></div>
+      <div class="sky-dusk"></div>
+      <div class="sun"></div>
+      <svg class="facade" viewBox="0 0 480 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+      <g class="bfill"><rect x="150" y="90" width="200" height="430"/><rect x="60" y="400" width="90" height="120"/><rect x="350" y="330" width="80" height="190"/><rect x="160" y="66" width="180" height="24"/></g>
+      <g class="tint"><rect x="150" y="90" width="200" height="430"/><rect x="60" y="400" width="90" height="120"/><rect x="350" y="330" width="80" height="190"/><rect x="160" y="66" width="180" height="24"/></g>
+      <g class="halo"><rect x="152" y="91" width="46" height="29" rx="6"/><rect x="202" y="91" width="46" height="29" rx="6"/><rect x="252" y="91" width="46" height="29" rx="6"/><rect x="302" y="91" width="46" height="29" rx="6"/><rect x="152" y="121" width="46" height="29" rx="6"/><rect x="202" y="121" width="46" height="29" rx="6"/><rect x="302" y="121" width="46" height="29" rx="6"/><rect x="152" y="151" width="46" height="29" rx="6"/><rect x="202" y="151" width="46" height="29" rx="6"/><rect x="252" y="151" width="46" height="29" rx="6"/><rect x="302" y="151" width="46" height="29" rx="6"/><rect x="202" y="181" width="46" height="29" rx="6"/><rect x="302" y="181" width="46" height="29" rx="6"/><rect x="152" y="211" width="46" height="29" rx="6"/><rect x="202" y="211" width="46" height="29" rx="6"/><rect x="302" y="211" width="46" height="29" rx="6"/><rect x="152" y="241" width="46" height="29" rx="6"/><rect x="202" y="241" width="46" height="29" rx="6"/><rect x="252" y="241" width="46" height="29" rx="6"/><rect x="302" y="241" width="46" height="29" rx="6"/><rect x="152" y="271" width="46" height="29" rx="6"/><rect x="202" y="271" width="46" height="29" rx="6"/><rect x="252" y="271" width="46" height="29" rx="6"/><rect x="202" y="301" width="46" height="29" rx="6"/><rect x="252" y="301" width="46" height="29" rx="6"/><rect x="302" y="301" width="46" height="29" rx="6"/><rect x="302" y="331" width="46" height="29" rx="6"/><rect x="152" y="361" width="46" height="29" rx="6"/><rect x="252" y="361" width="46" height="29" rx="6"/><rect x="302" y="361" width="46" height="29" rx="6"/><rect x="202" y="391" width="46" height="29" rx="6"/><rect x="202" y="451" width="46" height="29" rx="6"/><rect x="252" y="451" width="46" height="29" rx="6"/><rect x="302" y="451" width="46" height="29" rx="6"/><rect x="61" y="443" width="43" height="34" rx="6"/><rect x="106" y="443" width="43" height="34" rx="6"/><rect x="61" y="483" width="43" height="34" rx="6"/><rect x="106" y="483" width="43" height="34" rx="6"/><rect x="351" y="334" width="38" height="40" rx="6"/><rect x="391" y="334" width="38" height="40" rx="6"/><rect x="351" y="384" width="38" height="40" rx="6"/><rect x="351" y="434" width="38" height="40" rx="6"/><rect x="391" y="434" width="38" height="40" rx="6"/></g>
+      <g class="win-off"><rect x="257" y="126" width="36" height="19"/><rect x="157" y="186" width="36" height="19"/><rect x="257" y="186" width="36" height="19"/><rect x="257" y="216" width="36" height="19"/><rect x="307" y="276" width="36" height="19"/><rect x="157" y="306" width="36" height="19"/><rect x="157" y="336" width="36" height="19"/><rect x="207" y="336" width="36" height="19"/><rect x="257" y="336" width="36" height="19"/><rect x="207" y="366" width="36" height="19"/><rect x="157" y="396" width="36" height="19"/><rect x="257" y="396" width="36" height="19"/><rect x="307" y="396" width="36" height="19"/><rect x="157" y="426" width="36" height="19"/><rect x="207" y="426" width="36" height="19"/><rect x="257" y="426" width="36" height="19"/><rect x="307" y="426" width="36" height="19"/><rect x="157" y="456" width="36" height="19"/><rect x="66" y="408" width="33" height="24"/><rect x="111" y="408" width="33" height="24"/><rect x="396" y="389" width="28" height="30"/></g>
+      <g class="wins"><rect class="win" style="--w:22" x="157" y="96" width="36" height="19"/><rect class="win" style="--w:9" x="207" y="96" width="36" height="19"/><rect class="win" style="--w:20" x="257" y="96" width="36" height="19"/><rect class="win" style="--w:35" x="307" y="96" width="36" height="19"/><rect class="win" style="--w:16" x="157" y="126" width="36" height="19"/><rect class="win" style="--w:31" x="207" y="126" width="36" height="19"/><rect class="win" style="--w:19" x="307" y="126" width="36" height="19"/><rect class="win" style="--w:26" x="157" y="156" width="36" height="19"/><rect class="win" style="--w:22" x="207" y="156" width="36" height="19"/><rect class="win" style="--w:7" x="257" y="156" width="36" height="19"/><rect class="win" style="--w:37" x="307" y="156" width="36" height="19"/><rect class="win" style="--w:17" x="207" y="186" width="36" height="19"/><rect class="win" style="--w:16" x="307" y="186" width="36" height="19"/><rect class="win" style="--w:26" x="157" y="216" width="36" height="19"/><rect class="win" style="--w:6" x="207" y="216" width="36" height="19"/><rect class="win" style="--w:9" x="307" y="216" width="36" height="19"/><rect class="win" style="--w:13" x="157" y="246" width="36" height="19"/><rect class="win" style="--w:30" x="207" y="246" width="36" height="19"/><rect class="win" style="--w:14" x="257" y="246" width="36" height="19"/><rect class="win" style="--w:37" x="307" y="246" width="36" height="19"/><rect class="win" style="--w:35" x="157" y="276" width="36" height="19"/><rect class="win" style="--w:9" x="207" y="276" width="36" height="19"/><rect class="win" style="--w:16" x="257" y="276" width="36" height="19"/><rect class="win" style="--w:8" x="207" y="306" width="36" height="19"/><rect class="win" style="--w:3" x="257" y="306" width="36" height="19"/><rect class="win" style="--w:16" x="307" y="306" width="36" height="19"/><rect class="win" style="--w:17" x="307" y="336" width="36" height="19"/><rect class="win" style="--w:17" x="157" y="366" width="36" height="19"/><rect class="win" style="--w:17" x="257" y="366" width="36" height="19"/><rect class="win" style="--w:9" x="307" y="366" width="36" height="19"/><rect class="win" style="--w:10" x="207" y="396" width="36" height="19"/><rect class="win" style="--w:0" x="207" y="456" width="36" height="19"/><rect class="win" style="--w:14" x="257" y="456" width="36" height="19"/><rect class="win" style="--w:15" x="307" y="456" width="36" height="19"/><rect class="win" style="--w:38" x="66" y="448" width="33" height="24"/><rect class="win" style="--w:14" x="111" y="448" width="33" height="24"/><rect class="win" style="--w:17" x="66" y="488" width="33" height="24"/><rect class="win" style="--w:39" x="111" y="488" width="33" height="24"/><rect class="win" style="--w:34" x="356" y="339" width="28" height="30"/><rect class="win" style="--w:18" x="396" y="339" width="28" height="30"/><rect class="win" style="--w:31" x="356" y="389" width="28" height="30"/><rect class="win" style="--w:0" x="356" y="439" width="28" height="30"/><rect class="win" style="--w:28" x="396" y="439" width="28" height="30"/></g>
+      <g class="lines" fill="none"><path class="ln" pathLength="1" style="--d:0" d="M8 520H472"/><path class="ln" pathLength="1" style="--d:1" d="M150 520V90H350V520"/><path class="ln" pathLength="1" style="--d:2" d="M138 90H362"/><path class="ln" pathLength="1" style="--d:3" d="M160 90V66H340V90"/><path class="ln" pathLength="1" style="--d:4" d="M170 52H330M184 66V52M222 66V52M260 66V52M298 66V52"/><path class="ln" pathLength="1" style="--d:5" d="M156 400H60V520"/><path class="ln" pathLength="1" style="--d:6" d="M54 400H156M60 440H150M60 480H150"/><path class="ln" pathLength="1" style="--d:7" d="M344 330H430V520"/><path class="ln" pathLength="1" style="--d:8" d="M344 330H436M350 380H430M350 430H430M350 475H430"/><path class="ln" pathLength="1" style="--d:9" d="M144 490H356"/><path class="ln" pathLength="1" style="--d:10" d="M144 460H356"/><path class="ln" pathLength="1" style="--d:11" d="M144 430H356"/><path class="ln" pathLength="1" style="--d:12" d="M144 400H356"/><path class="ln" pathLength="1" style="--d:13" d="M144 370H356"/><path class="ln" pathLength="1" style="--d:14" d="M144 340H356"/><path class="ln" pathLength="1" style="--d:15" d="M144 310H356"/><path class="ln" pathLength="1" style="--d:16" d="M144 280H356"/><path class="ln" pathLength="1" style="--d:17" d="M144 250H356"/><path class="ln" pathLength="1" style="--d:18" d="M144 220H356"/><path class="ln" pathLength="1" style="--d:19" d="M144 190H356"/><path class="ln" pathLength="1" style="--d:20" d="M144 160H356"/><path class="ln" pathLength="1" style="--d:21" d="M144 130H356"/><path class="ln" pathLength="1" style="--d:22" d="M200 90V490M250 90V490M300 90V490"/><path class="ln" pathLength="1" style="--d:23" d="M226 520V498H274V520M250 498V520"/><path class="ln" pathLength="1" style="--d:24" d="M8 470a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M28 490V520"/><path class="ln" pathLength="1" style="--d:25" d="M82 360a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M104 382V520"/><path class="ln" pathLength="1" style="--d:26" d="M430 464a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M452 486V520"/><path class="ln" pathLength="1" style="--d:27" d="M361 306a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M372 317V520"/><path class="ln" pathLength="1" style="--d:28" d="M396 300a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M410 314V520"/></g>
+    </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== セクション：物件概要と価格帯 ==================== -->
+<section class="facts-sec" id="facts" aria-labelledby="facts-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="facts-h">車よりも、樹々のための場所を</h2>
+      <p>地上22階建ての一棟が占めるのは、敷地の半分以下。残りは雑木林と散歩道、そして小さな小川です。</p>
+    </div>
+    <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+    <div class="facts">
+      <div class="fact"><p class="num"><span data-count="168">168</span><small>邸</small></p><p>総戸数（1フロア8邸）</p></div>
+      <div class="fact"><p class="num"><span data-count="62">62</span><small>%</small></p><p>敷地全体の緑化率</p></div>
+      <div class="fact"><p class="num"><span data-count="9700">9,700</span><small>㎡</small></p><p>敷地面積</p></div>
+      <div class="fact"><p class="num"><span data-count="40">40</span><small>本</small></p><p>そのまま残した在来の大樹</p></div>
+      <div class="fact"><p class="num"><span data-count="7">7</span><small>分</small></p><p>駅まで徒歩</p></div>
+    </div>
+    <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+    <div class="range" role="group" aria-labelledby="range-h">
+      <div class="range-head">
+        <h3 id="range-h">坪単価 約520万〜690万円</h3>
+        <p>階数・眺望・間取りにより異なります。<span class="nw">8,480万円（税込）</span>から</p>
+      </div>
+      <div class="range-track">
+        <div class="range-fill" style="--a:30%;--b:73.3%"></div>
+        <span class="range-mark" style="--p:35%;--i:0"><b>2LDK</b>平均540万</span>
+        <span class="range-mark low" style="--p:48.3%;--i:1"><b>3LDK</b>平均590万</span>
+        <span class="range-mark" style="--p:68.3%;--i:2"><b>4LDK</b>平均670万</span>
+      </div>
+      <div class="range-scale" aria-hidden="true"><span>400万</span><span>500万</span><span>600万</span><span>700万</span><span>800万</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：間取り案内（部屋を紹介するあいだ、間取り図は固定されたまま） ==================== -->
+<section id="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="plan-h">Bタイプを歩いてみる</h2>
+      <p>スクロールすると、玄関からバルコニーまで順にご案内します。各部屋の広さもあわせてご覧ください。</p>
+    </div>
+    <div class="scrolly">
+      <figure class="plan-fig">
+        <div class="plan-frame"><svg class="splan" viewBox="0 0 600 420" aria-hidden="true" focusable="false"><g class="plan-zoom"><rect class="wall" x="20" y="20" width="560" height="380"/><g class="rm" data-g="master"><rect class="rm-hl" x="20" y="20" width="210" height="170"/><rect class="rm-box" x="20" y="20" width="210" height="170"/><g class="fur"><rect x="90" y="101.8" width="70" height="78.2" rx="3"/><path d="M96 117.8H154"/></g><text class="rm-name" x="32" y="46">主寝室</text><text class="rm-size" x="32" y="64">約8.5畳</text></g><g class="rm" data-g="master"><rect class="rm-hl" x="230" y="20" width="80" height="100"/><rect class="rm-box" x="230" y="20" width="80" height="100"/><g class="fur"><rect x="240" y="86" width="56" height="24" rx="11"/></g><text class="rm-name" x="242" y="46">浴室</text></g><g class="rm" data-g="master"><rect class="rm-hl" x="230" y="120" width="80" height="70"/><rect class="rm-box" x="230" y="120" width="80" height="70"/><g class="fur"></g><text class="rm-name" x="242" y="146">収納</text></g><g class="rm" data-g="bedrooms"><rect class="rm-hl" x="310" y="20" width="140" height="170"/><rect class="rm-box" x="310" y="20" width="140" height="170"/><g class="fur"><rect x="345" y="101.8" width="70" height="78.2" rx="3"/><path d="M351 117.8H409"/></g><text class="rm-name" x="322" y="46">洋室2</text><text class="rm-size" x="322" y="64">約6畳</text></g><g class="rm" data-g="bedrooms"><rect class="rm-hl" x="450" y="20" width="130" height="170"/><rect class="rm-box" x="450" y="20" width="130" height="170"/><g class="fur"><rect x="482.5" y="101.8" width="65" height="78.2" rx="3"/><path d="M488.5 117.8H541.5"/></g><text class="rm-name" x="462" y="46">洋室3</text><text class="rm-size" x="462" y="64">約5.5畳</text></g><g class="rm" data-g="living"><rect class="rm-hl" x="20" y="190" width="280" height="150"/><rect class="rm-box" x="20" y="190" width="280" height="150"/><g class="fur"><path d="M36 276h126v14H50v44H36Z"/><rect x="68" y="300" width="61.6" height="22" rx="3"/></g><text class="rm-name" x="32" y="216">リビング</text><text class="rm-size" x="32" y="234">約13畳</text></g><g class="rm" data-g="balcony"><rect class="rm-hl" x="20" y="340" width="280" height="60"/><rect class="rm-box" x="20" y="340" width="280" height="60"/><g class="fur"><path d="M30 390H290" stroke-dasharray="4 5"/></g><text class="rm-name" x="32" y="366">バルコニー</text><text class="rm-size" x="32" y="384">約14㎡</text></g><g class="rm" data-g="kitchen"><rect class="rm-hl" x="300" y="190" width="170" height="210"/><rect class="rm-box" x="300" y="190" width="170" height="210"/><g class="fur"><rect x="355" y="344" width="60" height="36" rx="3"/><rect x="440" y="204" width="18" height="94.5" rx="2"/></g><text class="rm-name" x="312" y="216">キッチン</text><text class="rm-size" x="312" y="234">約9畳</text></g><g class="rm" data-g="bedrooms"><rect class="rm-hl" x="470" y="190" width="110" height="100"/><rect class="rm-box" x="470" y="190" width="110" height="100"/><g class="fur"><rect x="480" y="256" width="56" height="24" rx="11"/></g><text class="rm-name" x="482" y="216">浴室</text></g><g class="rm" data-g="entry"><rect class="rm-hl" x="470" y="290" width="110" height="110"/><rect class="rm-box" x="470" y="290" width="110" height="110"/><g class="fur"></g><text class="rm-name" x="482" y="316">玄関</text><text class="rm-size" x="482" y="334">約2.5畳</text></g><path class="compass" d="M560 398v-14m-4 6l4-6 4 6"/></g></svg></div>
+        <figcaption class="plan-cap"><span>Bタイプ 3LDK・78.6㎡<span class="sr">、</span> <b class="plan-now" aria-live="polite"></b></span><span class="plan-prog" aria-hidden="true"><span></span></span></figcaption>
+      </figure>
+      <ol class="steps">
+        <li class="step" data-g="entry"><span class="step-no">01</span><h3>玄関</h3><p class="step-size">約2.5畳</p><p>両面から使える収納とシューズクロークが、傘もスニーカーもベビーカーもすっきり隠します。扉を開けると人感センサーの照明が灯ります。</p></li>
+        <li class="step" data-g="living"><span class="step-no">02</span><h3>リビング</h3><p class="step-size">約13畳</p><p>南東に面した幅4.2mの窓から、朝の光がソファの奥まで届きます。天井高は2.6mです。</p></li>
+        <li class="step" data-g="kitchen"><span class="step-no">03</span><h3>キッチン・ダイニング</h3><p class="step-size">約9畳</p><p>アイランドとダイニングテーブルが一直線に並ぶので、料理をしながらリビングとバルコニーを見渡せます。3口コンロとビルトインのスチームオーブンを標準装備しています。</p></li>
+        <li class="step" data-g="master"><span class="step-no">04</span><h3>主寝室</h3><p class="step-size">約8.5畳＋ウォークインクローゼット</p><p>ゆったりとしたウォークインクローゼットと、幅2.4mのベッドヘッド壁を備えています。浴室は追い焚き機能付きです。</p></li>
+        <li class="step" data-g="bedrooms"><span class="step-no">05</span><h3>洋室2・洋室3</h3><p class="step-size">各約6畳・約5.5畳</p><p>どちらもクイーンサイズのベッドが置ける広さです。洋室3は書斎やお子さまの遊び部屋にも。廊下側の浴室は洗面と分かれた設計です。</p></li>
+        <li class="step" data-g="balcony"><span class="step-no">06</span><h3>バルコニー</h3><p class="step-size">奥行き約2m・約14㎡</p><p>デッキチェア2脚とプランターを並べられる奥行きです。植栽用の自動散水設備もあらかじめ備えています。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：住戸タイプ ==================== -->
+<section class="units-sec" id="units" aria-labelledby="units-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="units-h">三つの間取り、ひとつの森</h2>
+      <p>全邸が二面採光で、バルコニーを備えています。価格は予定価格です。最新の価格表はマンションギャラリーでご確認ください。</p>
+    </div>
+    <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+    <div class="tabs" role="tablist" aria-label="住戸タイプを選ぶ">
+      <button role="tab" id="t-u2" aria-controls="u2" aria-selected="false" tabindex="-1">2LDK</button>
+      <button role="tab" id="t-u3" aria-controls="u3" aria-selected="true">3LDK</button>
+      <button role="tab" id="t-u4" aria-controls="u4" aria-selected="false" tabindex="-1">4LDK</button>
+    </div>
+    <div class="units">
+      <article class="unit" id="u2" role="tabpanel" aria-labelledby="t-u2">
+        <div class="unit-plan"><svg class="uplan" viewBox="0 0 600 420" aria-hidden="true" focusable="false"><g class="plan-zoom"><rect class="wall" x="20" y="20" width="560" height="380"/><g class="rm" data-g="a"><rect class="rm-hl" x="20" y="20" width="230" height="180"/><rect class="rm-box" x="20" y="20" width="230" height="180"/><g class="fur"><rect x="100" y="110" width="70" height="80" rx="3"/><path d="M106 126H164"/></g><text class="rm-name" x="32" y="46">主寝室</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="250" y="20" width="100" height="110"/><rect class="rm-box" x="250" y="20" width="100" height="110"/><g class="fur"><rect x="260" y="96" width="56" height="24" rx="11"/></g><text class="rm-name" x="262" y="46">浴室</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="250" y="130" width="100" height="70"/><rect class="rm-box" x="250" y="130" width="100" height="70"/><g class="fur"></g><text class="rm-name" x="262" y="156">納戸</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="350" y="20" width="230" height="180"/><rect class="rm-box" x="350" y="20" width="230" height="180"/><g class="fur"><rect x="430" y="110" width="70" height="80" rx="3"/><path d="M436 126H494"/></g><text class="rm-name" x="362" y="46">洋室2</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="20" y="200" width="330" height="140"/><rect class="rm-box" x="20" y="200" width="330" height="140"/><g class="fur"><path d="M36 276h148.5v14H50v44H36Z"/><rect x="68" y="300" width="72.6" height="22" rx="3"/></g><text class="rm-name" x="32" y="226">リビング</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="20" y="340" width="330" height="60"/><rect class="rm-box" x="20" y="340" width="330" height="60"/><g class="fur"><path d="M30 390H340" stroke-dasharray="4 5"/></g><text class="rm-name" x="32" y="366">バルコニー</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="350" y="200" width="130" height="200"/><rect class="rm-box" x="350" y="200" width="130" height="200"/><g class="fur"><rect x="385" y="344" width="60" height="36" rx="3"/><rect x="450" y="214" width="18" height="90" rx="2"/></g><text class="rm-name" x="362" y="226">キッチン</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="480" y="200" width="100" height="200"/><rect class="rm-box" x="480" y="200" width="100" height="200"/><g class="fur"></g><text class="rm-name" x="492" y="226">玄関</text></g><path class="compass" d="M560 398v-14m-4 6l4-6 4 6"/></g></svg></div>
+        <div class="unit-info">
+          <h3>Aタイプ　2LDK</h3>
+          <p>おふたりの最初の住まいにも、小さなご家族にも。ひとつながりのリビングを中心に、寝室を両側に分けて静けさを確保しました。</p>
+          <div class="tbl-wrap">
+            <table>
+              <caption class="sr">Aタイプ　2LDK</caption>
+              <tbody>
+                <tr><th scope="row">専有面積</th><td><span data-n="62.4" data-dec="1">62.4</span> <small>㎡</small></td></tr>
+                <tr><th scope="row">バルコニー面積</th><td><span data-n="10.2" data-dec="1">10.2</span> <small>㎡</small></td></tr>
+                <tr><th scope="row">居室数</th><td><span data-n="2">2</span></td></tr>
+                <tr><th scope="row">浴室・トイレ</th><td><span data-n="2">2</span></td></tr>
+                <tr><th scope="row">天井高</th><td><span data-n="2.6" data-dec="1">2.6</span> <small>m</small></td></tr>
+                <tr><th scope="row">駐車場</th><td><span data-n="1">1</span> <small>台</small></td></tr>
+                <tr class="tr-price"><th scope="row">予定価格（税込）</th><td><span data-n="8480">8,480</span>万〜<span data-n="9980">9,980</span><small>万円</small></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a href="#visit" class="btn btn-brand" data-unit="2LDK">2LDKの見学を予約する</a>
+        </div>
+      </article>
+      <article class="unit" id="u3" role="tabpanel" aria-labelledby="t-u3">
+        <div class="unit-plan"><svg class="uplan" viewBox="0 0 600 420" aria-hidden="true" focusable="false"><g class="plan-zoom"><rect class="wall" x="20" y="20" width="560" height="380"/><g class="rm" data-g="master"><rect class="rm-hl" x="20" y="20" width="210" height="170"/><rect class="rm-box" x="20" y="20" width="210" height="170"/><g class="fur"><rect x="90" y="101.8" width="70" height="78.2" rx="3"/><path d="M96 117.8H154"/></g><text class="rm-name" x="32" y="46">主寝室</text></g><g class="rm" data-g="master"><rect class="rm-hl" x="230" y="20" width="80" height="100"/><rect class="rm-box" x="230" y="20" width="80" height="100"/><g class="fur"><rect x="240" y="86" width="56" height="24" rx="11"/></g><text class="rm-name" x="242" y="46">浴室</text></g><g class="rm" data-g="master"><rect class="rm-hl" x="230" y="120" width="80" height="70"/><rect class="rm-box" x="230" y="120" width="80" height="70"/><g class="fur"></g><text class="rm-name" x="242" y="146">収納</text></g><g class="rm" data-g="bedrooms"><rect class="rm-hl" x="310" y="20" width="140" height="170"/><rect class="rm-box" x="310" y="20" width="140" height="170"/><g class="fur"><rect x="345" y="101.8" width="70" height="78.2" rx="3"/><path d="M351 117.8H409"/></g><text class="rm-name" x="322" y="46">洋室2</text></g><g class="rm" data-g="bedrooms"><rect class="rm-hl" x="450" y="20" width="130" height="170"/><rect class="rm-box" x="450" y="20" width="130" height="170"/><g class="fur"><rect x="482.5" y="101.8" width="65" height="78.2" rx="3"/><path d="M488.5 117.8H541.5"/></g><text class="rm-name" x="462" y="46">洋室3</text></g><g class="rm" data-g="living"><rect class="rm-hl" x="20" y="190" width="280" height="150"/><rect class="rm-box" x="20" y="190" width="280" height="150"/><g class="fur"><path d="M36 276h126v14H50v44H36Z"/><rect x="68" y="300" width="61.6" height="22" rx="3"/></g><text class="rm-name" x="32" y="216">リビング</text></g><g class="rm" data-g="balcony"><rect class="rm-hl" x="20" y="340" width="280" height="60"/><rect class="rm-box" x="20" y="340" width="280" height="60"/><g class="fur"><path d="M30 390H290" stroke-dasharray="4 5"/></g><text class="rm-name" x="32" y="366">バルコニー</text></g><g class="rm" data-g="kitchen"><rect class="rm-hl" x="300" y="190" width="170" height="210"/><rect class="rm-box" x="300" y="190" width="170" height="210"/><g class="fur"><rect x="355" y="344" width="60" height="36" rx="3"/><rect x="440" y="204" width="18" height="94.5" rx="2"/></g><text class="rm-name" x="312" y="216">キッチン</text></g><g class="rm" data-g="bedrooms"><rect class="rm-hl" x="470" y="190" width="110" height="100"/><rect class="rm-box" x="470" y="190" width="110" height="100"/><g class="fur"><rect x="480" y="256" width="56" height="24" rx="11"/></g><text class="rm-name" x="482" y="216">浴室</text></g><g class="rm" data-g="entry"><rect class="rm-hl" x="470" y="290" width="110" height="110"/><rect class="rm-box" x="470" y="290" width="110" height="110"/><g class="fur"></g><text class="rm-name" x="482" y="316">玄関</text></g><path class="compass" d="M560 398v-14m-4 6l4-6 4 6"/></g></svg></div>
+        <div class="unit-info">
+          <h3>Bタイプ　3LDK</h3>
+          <p>いちばんお問い合わせの多い間取りです。主寝室を独立したゾーンに置き、キッチンはリビングに開いているので、家族の成長に合わせて暮らしを広げられます。</p>
+          <div class="tbl-wrap">
+            <table>
+              <caption class="sr">Bタイプ　3LDK</caption>
+              <tbody>
+                <tr><th scope="row">専有面積</th><td><span data-n="78.6" data-dec="1">78.6</span> <small>㎡</small></td></tr>
+                <tr><th scope="row">バルコニー面積</th><td><span data-n="14.1" data-dec="1">14.1</span> <small>㎡</small></td></tr>
+                <tr><th scope="row">居室数</th><td><span data-n="3">3</span></td></tr>
+                <tr><th scope="row">浴室・トイレ</th><td><span data-n="2">2</span></td></tr>
+                <tr><th scope="row">天井高</th><td><span data-n="2.6" data-dec="1">2.6</span> <small>m</small></td></tr>
+                <tr><th scope="row">駐車場</th><td><span data-n="1">1</span> <small>台</small></td></tr>
+                <tr class="tr-price"><th scope="row">予定価格（税込）</th><td><span data-n="10480">10,480</span>万〜<span data-n="12800">12,800</span><small>万円</small></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a href="#visit" class="btn btn-brand" data-unit="3LDK">3LDKの見学を予約する</a>
+        </div>
+      </article>
+      <article class="unit" id="u4" role="tabpanel" aria-labelledby="t-u4">
+        <div class="unit-plan"><svg class="uplan" viewBox="0 0 600 420" aria-hidden="true" focusable="false"><g class="plan-zoom"><rect class="wall" x="20" y="20" width="560" height="380"/><g class="rm" data-g="a"><rect class="rm-hl" x="20" y="20" width="200" height="170"/><rect class="rm-box" x="20" y="20" width="200" height="170"/><g class="fur"><rect x="85" y="101.8" width="70" height="78.2" rx="3"/><path d="M91 117.8H149"/></g><text class="rm-name" x="32" y="46">主寝室</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="220" y="20" width="90" height="95"/><rect class="rm-box" x="220" y="20" width="90" height="95"/><g class="fur"><rect x="230" y="81" width="56" height="24" rx="11"/></g><text class="rm-name" x="232" y="46">浴室</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="220" y="115" width="90" height="75"/><rect class="rm-box" x="220" y="115" width="90" height="75"/><g class="fur"></g><text class="rm-name" x="232" y="141">収納</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="310" y="20" width="135" height="140"/><rect class="rm-box" x="310" y="20" width="135" height="140"/><g class="fur"><rect x="343.75" y="85.6" width="67.5" height="64.4" rx="3"/><path d="M349.75 101.6H405.25"/></g><text class="rm-name" x="322" y="46">洋室2</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="445" y="20" width="135" height="140"/><rect class="rm-box" x="445" y="20" width="135" height="140"/><g class="fur"><rect x="478.75" y="85.6" width="67.5" height="64.4" rx="3"/><path d="M484.75 101.6H540.25"/></g><text class="rm-name" x="457" y="46">洋室3</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="445" y="160" width="135" height="120"/><rect class="rm-box" x="445" y="160" width="135" height="120"/><g class="fur"><rect x="478.75" y="214.8" width="67.5" height="55.2" rx="3"/><path d="M484.75 230.8H540.25"/></g><text class="rm-name" x="457" y="186">洋室4</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="310" y="160" width="135" height="70"/><rect class="rm-box" x="310" y="160" width="135" height="70"/><g class="fur"></g><text class="rm-name" x="322" y="186">浴室</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="20" y="190" width="290" height="150"/><rect class="rm-box" x="20" y="190" width="290" height="150"/><g class="fur"><path d="M36 276h130.5v14H50v44H36Z"/><rect x="68" y="300" width="63.8" height="22" rx="3"/></g><text class="rm-name" x="32" y="216">リビング</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="20" y="340" width="425" height="60"/><rect class="rm-box" x="20" y="340" width="425" height="60"/><g class="fur"><path d="M30 390H435" stroke-dasharray="4 5"/></g><text class="rm-name" x="32" y="366">バルコニー</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="310" y="230" width="135" height="110"/><rect class="rm-box" x="310" y="230" width="135" height="110"/><g class="fur"></g><text class="rm-name" x="322" y="256">キッチン</text></g><g class="rm" data-g="a"><rect class="rm-hl" x="445" y="280" width="135" height="120"/><rect class="rm-box" x="445" y="280" width="135" height="120"/><g class="fur"></g><text class="rm-name" x="457" y="306">玄関</text></g><path class="compass" d="M560 398v-14m-4 6l4-6 4 6"/></g></svg></div>
+        <div class="unit-info">
+          <h3>Cタイプ　4LDK</h3>
+          <p>各階2邸だけの角住戸。リビングからキッチンまで長いバルコニーが続き、三世代でもゆとりをもって暮らせます。</p>
+          <div class="tbl-wrap">
+            <table>
+              <caption class="sr">Cタイプ　4LDK</caption>
+              <tbody>
+                <tr><th scope="row">専有面積</th><td><span data-n="98.2" data-dec="1">98.2</span> <small>㎡</small></td></tr>
+                <tr><th scope="row">バルコニー面積</th><td><span data-n="22.4" data-dec="1">22.4</span> <small>㎡</small></td></tr>
+                <tr><th scope="row">居室数</th><td><span data-n="4">4</span></td></tr>
+                <tr><th scope="row">浴室・トイレ</th><td><span data-n="3">3</span></td></tr>
+                <tr><th scope="row">天井高</th><td><span data-n="2.6" data-dec="1">2.6</span> <small>m</small></td></tr>
+                <tr><th scope="row">駐車場</th><td><span data-n="2">2</span> <small>台</small></td></tr>
+                <tr class="tr-price"><th scope="row">予定価格（税込）</th><td><span data-n="14800">14,800</span>万〜<span data-n="17600">17,600</span><small>万円</small></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a href="#visit" class="btn btn-brand" data-unit="4LDK">4LDKの見学を予約する</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：共用施設（スクロールで横に流れます。非対応ブラウザではグリッド表示） ==================== -->
+<section class="amen" id="amenities" aria-labelledby="amen-h">
+  <div class="amen-pin">
+    <div class="amen-sticky">
+      <div class="wrap amen-head sec-head">
+        <h2 id="amen-h">出かけなくても満たされる、共用空間</h2>
+        <p>プール、フィットネス、スカイガーデン、ライブラリー。すべて居住者さま専用です。</p>
+      </div>
+      <div class="amen-track">
+        <article class="amen-card"><div class="img img-pool" role="img" aria-label="25mの温水プール"></div><h3>25mの温水プール</h3><p>吹き抜けの空間で、水温は一年中28℃。サウナとスチームルームも併設しています。</p><small>地下1階　6:00〜22:00</small></article>
+        <article class="amen-card"><div class="img img-gym" role="img" aria-label="フィットネススタジオ"></div><h3>フィットネススタジオ</h3><p>有酸素運動、ウエイト、サイクリングのエリアに分かれ、ガラス越しに中庭の楠を眺められます。</p><small>2階　24時間利用可</small></article>
+        <article class="amen-card"><div class="img img-garden" role="img" aria-label="スカイガーデン"></div><h3>スカイガーデン</h3><p>約370㎡の屋上に在来の樹木を40本植えました。夕暮れには街の灯りが遠くまで見渡せます。</p><small>屋上　居住者さま専用</small></article>
+        <article class="amen-card"><div class="img img-lobby" role="img" aria-label="エントランスロビー"></div><h3>エントランスロビー</h3><p>天井高9m、石灰岩に包まれたロビー。コンシェルジュが荷物の受け取りや来客のご案内を承ります。</p><small>1階　24時間有人管理</small></article>
+        <article class="amen-card"><div class="img img-reading" role="img" aria-label="ライブラリーラウンジ"></div><h3>ライブラリーラウンジ</h3><p>三方の壁を埋める本棚と、長さ6mの大テーブル。在宅ワークの方が自然と集まる場所です。</p><small>2階　7:00〜23:00</small></article>
+      </div>
+      <div class="wrap"><div class="amen-bar" aria-hidden="true"><span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：周辺地図 ==================== -->
+<section id="location" aria-labelledby="loc-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="loc-h">学校も、仕事も、公園の散歩も、すぐそばに</h2>
+      <p>距離と所要時間はおおよその目安です。</p>
+    </div>
+    <div class="loc-grid">
+      <figure class="map"><svg class="map-svg" viewBox="0 0 640 440" role="img" aria-labelledby="map-t">
+      <title id="map-t">ザ・グローブ周辺の地図</title>
+      <rect class="m-land" width="640" height="440"/>
+      <path class="m-park" d="M60 70C120 40 210 60 230 110S200 200 130 196 30 150 60 70Z"/>
+      <path class="m-park" d="M420 380C460 360 540 372 560 400L560 440H400Z"/>
+      <path class="m-river" d="M-10 250C80 230 120 280 200 268S320 180 380 130 520 40 650 20"/>
+      <g class="m-roads"><path d="M0 230H640M330 0V440M0 400L640 120"/></g>
+      <g class="m-minor"><path d="M120 0V440M470 0V440M0 330H640M0 110H640M220 160L420 300"/></g>
+      <path class="m-rail" d="M560 0L520 440"/>
+      <g class="rings"><circle class="ring" cx="330" cy="230" r="80"/><circle class="ring r2" cx="330" cy="230" r="160"/></g>
+      <text class="ring-lbl" x="330" y="142" text-anchor="middle">徒歩5分圏</text>
+      <g class="site"><rect x="318" y="218" width="24" height="24" rx="3"/><text x="352" y="262">ザ・グローブ</text></g>
+      <g transform="translate(150 132)"><g class="pin" style="--i:0"><path class="pin-body" d="M0 0C-4-10-13-16-13-27A13 13 0 1 1 13-27C13-16 4-10 0 0Z"/><circle class="pin-dot" cx="0" cy="-27" r="4.5"/></g><g class="pin-lbl" style="--i:0"><text x="20" y="-30" text-anchor="start"><tspan class="pl-name">砧の森公園</tspan><tspan class="pl-dist" x="20" dy="1.25em">徒歩3分</tspan></text></g></g><g transform="translate(206 326)"><g class="pin" style="--i:1"><path class="pin-body" d="M0 0C-4-10-13-16-13-27A13 13 0 1 1 13-27C13-16 4-10 0 0Z"/><circle class="pin-dot" cx="0" cy="-27" r="4.5"/></g><g class="pin-lbl" style="--i:1"><text x="20" y="-30" text-anchor="start"><tspan class="pl-name">区立杜の小学校</tspan><tspan class="pl-dist" x="20" dy="1.25em">徒歩6分</tspan></text></g></g><g transform="translate(540 84)"><g class="pin" style="--i:2"><path class="pin-body" d="M0 0C-4-10-13-16-13-27A13 13 0 1 1 13-27C13-16 4-10 0 0Z"/><circle class="pin-dot" cx="0" cy="-27" r="4.5"/></g><g class="pin-lbl" style="--i:2"><text x="-20" y="-30" text-anchor="end"><tspan class="pl-name">砧ノ森駅</tspan><tspan class="pl-dist" x="-20" dy="1.25em">徒歩7分</tspan></text></g></g><g transform="translate(470 344)"><g class="pin" style="--i:3"><path class="pin-body" d="M0 0C-4-10-13-16-13-27A13 13 0 1 1 13-27C13-16 4-10 0 0Z"/><circle class="pin-dot" cx="0" cy="-27" r="4.5"/></g><g class="pin-lbl" style="--i:3"><text x="20" y="-30" text-anchor="start"><tspan class="pl-name">砧マルシェ</tspan><tspan class="pl-dist" x="20" dy="1.25em">徒歩8分</tspan></text></g></g><g transform="translate(588 236)"><g class="pin" style="--i:4"><path class="pin-body" d="M0 0C-4-10-13-16-13-27A13 13 0 1 1 13-27C13-16 4-10 0 0Z"/><circle class="pin-dot" cx="0" cy="-27" r="4.5"/></g><g class="pin-lbl" style="--i:4"><text x="-20" y="-30" text-anchor="end"><tspan class="pl-name">ビジネスパーク</tspan><tspan class="pl-dist" x="-20" dy="1.25em">車で12分</tspan></text></g></g>
+    </svg></figure>
+      <div>
+        <ul class="places">
+          <li class="reveal" style="--i:0">砧の森公園<span>徒歩3分（約240m）</span></li>
+          <li class="reveal" style="--i:1">区立杜の小学校<span>徒歩6分</span></li>
+          <li class="reveal" style="--i:2">砧ノ森駅<span>徒歩7分（約560m）</span></li>
+          <li class="reveal" style="--i:3">砧マルシェ<span>徒歩8分（約640m）</span></li>
+          <li class="reveal" style="--i:4">ビジネスパーク<span>車で12分</span></li>
+        </ul>
+        <div class="loc-links">
+          <a class="btn btn-line" href="https://maps.google.com/?q=東京都世田谷区砧8-8-8" target="_blank" rel="noopener">Googleマップで開く</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：つくり手について（事業主と建築家） ==================== -->
+<section class="story-sec" id="story" aria-labelledby="story-h">
+  <div class="wrap story">
+    <div class="sec-head reveal">
+      <h2 id="story-h">壁を一本引く前に、<wbr>まず樹を数えました</h2>
+    </div>
+    <div class="story-row">
+      <div class="mask"><div class="img img-dev" role="img" aria-label="グローブ・ランドがこれまでに手がけた住まいのイラスト"></div></div>
+      <div class="story-text reveal">
+        <h3>グローブ・ランド株式会社</h3>
+        <p class="who">この地域で住まいづくりを続けて28年、14のまちを手がけてきました</p>
+        <p>私たちは、いつも土地そのものから考え始めます。この敷地には楠と栴檀が40本ありました。一本残らずその場に残すため、建物を北側へ寄せ、地下の掘削範囲も小さくしました。</p>
+        <p>お引渡しから10年間、構造と防水にかかわる不具合は私たちが責任をもって補修します。</p>
+      </div>
+    </div>
+    <div class="story-row flip">
+      <div class="mask"><div class="img img-arch" role="img" aria-label="建築家による外観スケッチのイラスト"></div></div>
+      <div class="story-text reveal">
+        <h3>林田匠建築設計事務所</h3>
+        <p class="who">代表・建築家　林田 匠</p>
+        <p>外観には三段階の色の石を使い、上の階ほど少しずつ明るくしています。遠くから眺めると、幹が空へ溶けていくように見えるはずです。バルコニーはすべて奥行き約1.5mとし、夏の日差しがリビングに入りすぎないようにしました。</p>
+      </div>
+    </div>
+    <!-- サンプル内容：公開前に実際のデータに差し替えてください -->
+    <blockquote class="quote reveal">
+      <p>よい建物は、通りでいちばん目立つ必要はありません。窓の外の一本の樹を、建物そのものより大切に感じさせるものであるべきです。</p>
+      <footer>建築家　林田 匠</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ==================== セクション：ギャラリー ==================== -->
+<section id="gallery" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="gal-h">モデルルームのなかへ</h2>
+      <p>完成予想図とモデルルームのイメージです。実際の仕様は契約図面が優先されます。</p>
+    </div>
+    <div class="gallery">
+      <figure class="g-wide"><div class="mask" style="--i:0"><div class="img img-night" role="img" aria-label="夕暮れの外観完成予想図"></div></div><figcaption>夕暮れの外観完成予想図</figcaption></figure>
+      <figure class=""><div class="mask" style="--i:1"><div class="img img-lobby" role="img" aria-label="エントランスロビー"></div></div><figcaption>エントランスロビー</figcaption></figure>
+      <figure class=""><div class="mask" style="--i:2"><div class="img img-living" role="img" aria-label="Bタイプのリビング"></div></div><figcaption>Bタイプのリビング</figcaption></figure>
+      <figure class=""><div class="mask" style="--i:0"><div class="img img-bed" role="img" aria-label="主寝室"></div></div><figcaption>主寝室</figcaption></figure>
+      <figure class=""><div class="mask" style="--i:1"><div class="img img-garden" role="img" aria-label="屋上のスカイガーデン"></div></div><figcaption>屋上のスカイガーデン</figcaption></figure>
+      <figure class="g-wide"><div class="mask" style="--i:2"><div class="img img-pool" role="img" aria-label="温水プール"></div></div><figcaption>温水プール</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== セクション：来場予約フォーム ==================== -->
+<section class="visit-sec" id="visit" aria-labelledby="visit-h">
+  <div class="wrap visit">
+    <div class="visit-info reveal">
+      <h2 id="visit-h">モデルルームを、<wbr>歩いてみてください</h2>
+      <p>ご連絡先とご希望の日時をお知らせください。1営業日以内にご予約確定のご連絡をいたします。同じ日に建設地もご案内できます。</p>
+      <dl>
+        <div><dt>マンションギャラリー</dt><dd>〒157-0073 東京都世田谷区砧8-8-8</dd></div>
+        <div><dt>営業時間</dt><dd>毎日 10:00〜19:00</dd></div>
+        <div><dt>電話</dt><dd><a class="link" href="tel:0312345678">03-1234-5678</a></dd></div>
+      </dl>
+      <div class="visit-links">
+        <a class="btn btn-brand" href="tel:0312345678">電話で問い合わせる</a>
+        <!-- お好みで Instagram（https://ig.me/m/yourhandle）や Messenger（https://m.me/yourpage）に差し替えられます。 -->
+        <a class="btn btn-line" href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener">LINEで相談する</a>
+        <a class="btn btn-line" href="https://maps.google.com/?q=東京都世田谷区砧8-8-8" target="_blank" rel="noopener">道順を調べる</a>
+      </div>
+    </div>
+    <!-- フォームは Formspree（無料）に送信します：https://formspree.io に登録してフォームを作成し、action の your-form-id をご自身のフォーム ID に置き換えてください。送信内容はメールで届きます。 -->
+    <form class="form reveal" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="field"><label for="f-name">お名前</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-tel">電話番号</label><input id="f-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field"><label for="f-date">ご希望日</label><input id="f-date" name="date" type="date"></div>
+      <div class="field"><label for="f-time">ご希望の時間帯</label><select id="f-time" name="time"><option>午前（10:00〜12:00）</option><option>午後（13:00〜16:00）</option><option>夕方（16:00〜19:00）</option></select></div>
+      <div class="field full"><label for="f-unit">ご検討の間取り</label><select id="f-unit" name="unit"><option>2LDK</option><option>3LDK</option><option>4LDK</option><option>まだ決めていない</option></select></div>
+      <div class="field full"><label for="f-msg">ご質問・ご要望（任意）</label><textarea id="f-msg" name="message"></textarea></div>
+      <button class="btn btn-brand" type="submit">見学を申し込む</button>
+      <p class="form-note">いただいた情報は見学のご案内にのみ使用し、第三者に提供することはありません。</p>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== セクション：よくあるご質問 ==================== -->
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 id="faq-h">よくいただくご質問</h2></div>
+    <div class="faq">
+      <details><summary>お支払いはどのような流れですか？</summary><p>ご契約時に手付金をお支払いいただき、残代金はお引渡し時にお支払いいただきます。住宅ローンを含めた資金計画は、どの住戸でも担当者がシミュレーションいたします。</p></details>
+      <details><summary>いつ入居できますか？</summary><p>2027年12月に竣工、2028年3月にお引渡しを予定しています。工事の進み具合は、ご契約者さま専用サイトで毎月お知らせします。</p></details>
+      <details><summary>間取りの変更はできますか？</summary><p>はい。躯体工事が完了するまでは、間仕切り壁やコンセントの位置、一部の内装仕上げを変更できます。1回目の変更は無料です。</p></details>
+      <details><summary>手付金は保全されますか？</summary><p>はい。宅地建物取引業法に基づき、お預かりする手付金等には保証機関による保全措置を講じます。</p></details>
+      <details><summary>モデルルームはありますか？</summary><p>マンションギャラリーに、家具を備えたBタイプのモデルルームと、内装仕様を確認できるコーナーがあります。毎日ご見学いただけ、建設地のご案内も可能です。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== セクション：フッターと物件概要 ==================== -->
+<!-- 未完成物件の広告は、宅地建物取引業法や不動産の表示に関する公正競争規約で規制されています。公開前に、建築確認番号や宅建業の免許番号などの表示を必ず専門家とご確認ください。 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>ザ・グローブ 世田谷砧</h2>
+        <p>〒157-0073 東京都世田谷区砧8-8-8</p>
+        <p><a href="tel:0312345678">03-1234-5678</a></p>
+        <p>マンションギャラリー　毎日 10:00〜19:00</p>
+      </div>
+      <div>
+        <h3>物件概要</h3>
+        <dl>
+          <dt>事業主</dt><dd>グローブ・ランド株式会社</dd>
+          <dt>設計</dt><dd>林田匠建築設計事務所</dd>
+          <dt>施工</dt><dd>施工会社名をここに</dd>
+          <dt>建築確認番号</dt><dd>第00000号</dd>
+          <dt>販売代理</dt><dd>会社名　東京都知事（0）第00000号</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>公式SNS</h3>
+        <ul class="social">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="https://line.me/R/ti/p/@yourlineid">LINE</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+        <p style="margin-top:1rem"><a href="#faq">よくあるご質問</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>掲載の画像はすべて完成予想図です。価格・面積は予定であり、売買契約の内容が優先されます。</p>
+      <!-- フッターの言語リンク：ヘッダーの lang-switch と同じ組み合わせです -->
+      <nav class="foot-lang" aria-label="Language 語言">
+        <a href="../en/" hreflang="en" lang="en">EN</a>
+        <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁</a>
+        <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简</a>
+      </nav>
+      <p>© <span id="y"></span> ザ・グローブ 世田谷砧</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== セクション：モバイル下部の固定ボタン ==================== -->
+<div class="mcta">
+  <a class="btn btn-line" href="tel:0312345678">電話</a>
+  <a class="btn btn-brand" href="#visit">来場予約</a>
+</div>
+
+<script>
+(function () {
+  var d = document, root = d.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var locale = 'ja-JP';
+
+  // モバイルメニュー：リンクをタップすると閉じます
+  var burger = d.querySelector('.burger'), menu = d.getElementById('menu');
+  function setMenu(open) { burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); root.classList.toggle('menu-open', open); }
+  burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+
+  // ヘッダー：ページ上端を離れると背景が付きます（IntersectionObserver を使い、scroll イベントは使いません）
+  var head = d.querySelector('.site-header');
+  new IntersectionObserver(function (e) { head.classList.toggle('scrolled', !e[0].isIntersecting); }).observe(d.getElementById('sentinel'));
+
+  // 数字のアニメーション（requestAnimationFrame）
+  function fmt(v, dec) { return v.toLocaleString(locale, { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  function tween(el, from, to, dur) {
+    var dec = +(el.dataset.dec || 0), t0 = performance.now();
+    if (reduce) { el.textContent = fmt(to, dec); return; }
+    (function f(t) {
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(from + (to - from) * e, dec);
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  var counters = d.querySelectorAll('[data-count]');
+  if (!reduce) counters.forEach(function (c) { c.textContent = fmt(0, +(c.dataset.dec || 0)); });
+
+  // スクロールで表示：.in を付けて、数字のカウントアップを始めます
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(function (c) { tween(c, 0, +c.dataset.count, 1800); });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+  d.querySelectorAll('.reveal, .mask, .map, .range, .facts').forEach(function (el) { io.observe(el); });
+
+  // 間取り図：表示中のステップの部屋がハイライトされ、視点がそこへゆっくり寄っていきます
+  var fig = d.querySelector('.plan-fig');
+  if (fig) {
+    var zoom = fig.querySelector('.plan-zoom'), rooms = fig.querySelectorAll('.rm'), steps = d.querySelectorAll('.step');
+    var cap = fig.querySelector('.plan-now'), bar = fig.querySelector('.plan-prog span');
+    var setStep = function (s) {
+      var k = [].indexOf.call(steps, s), x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+      steps.forEach(function (x) { x.classList.toggle('on', x === s); });
+      rooms.forEach(function (r) {
+        var on = r.dataset.g === s.dataset.g, b;
+        r.classList.toggle('on', on);
+        if (on) { b = r.querySelector('.rm-box').getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
+      });
+      cap.textContent = s.querySelector('h3').textContent;
+      bar.style.transform = 'scaleX(' + (k + 1) / steps.length + ')';
+      var sc = 1.3, tx = Math.min(0, Math.max(600 - 600 * sc, 300 - sc * (x0 + x1) / 2)), ty = Math.min(0, Math.max(420 - 420 * sc, 210 - sc * (y0 + y1) / 2));
+      zoom.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')';
+    };
+    var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setStep(e.target); }); }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { sio.observe(s); });
+  }
+
+  // 間取りの切り替え：クロスフェードと拡大縮小。数値は前の住戸の値から切り替わります
+  var tabs = d.querySelectorAll('[role="tab"]'), panels = d.querySelectorAll('.unit');
+  function show(i, focus) {
+    var cur = d.querySelector('.unit:not(.off)'), next = panels[i];
+    var old = cur ? [].map.call(cur.querySelectorAll('[data-n]'), function (n) { return +n.dataset.n; }) : [];
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    panels.forEach(function (p, j) { p.classList.toggle('off', j !== i); });
+    if (focus) tabs[i].focus();
+    if (cur && cur !== next) next.querySelectorAll('[data-n]').forEach(function (n, k) { tween(n, old[k] || 0, +n.dataset.n, 900); });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (k) { e.preventDefault(); show((i + k + tabs.length) % tabs.length, true); }
+    });
+  });
+  show(1);
+
+  // 予約ボタンを押すと、フォームの間取り欄にあらかじめ入力されます
+  d.querySelectorAll('[data-unit]').forEach(function (a) {
+    a.addEventListener('click', function () { d.getElementById('f-unit').value = a.dataset.unit; });
+  });
+
+  d.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+</body>
+</html>

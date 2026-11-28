@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひより食堂｜学芸大学の路地裏にある、ちいさな街の食堂</title>
+<meta name="description" content="ひより食堂は、東京・学芸大学の静かな路地にあるちいさな食堂です。旬の野菜を使った家庭料理、ハンドドリップコーヒー、毎朝焼き上げる自家製デザートをご用意しています。ご予約はウェブから。">
+<meta name="theme-color" content="#2D3B57">
+<meta property="og:title" content="ひより食堂｜学芸大学の路地裏にある、ちいさな街の食堂">
+<meta property="og:description" content="旬の食材をじっくり煮込んだ家庭料理と、ハンドドリップコーヒー、焼きたてのデザート。ゆっくり座って、きちんとごはんを食べに来てください。">
+<meta property="og:type" content="restaurant">
+<!-- 多言語版（SEO）：公開後は href を完全な URL に置き換えてください。例：https://www.yourbusiness.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="es" href="../es/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "ひより食堂",
+  "telephone": "+81-3-1234-5678",
+  "url": "https://example.com/",
+  "servesCuisine": ["和食", "家庭料理", "ブランチ", "コーヒー", "デザート"],
+  "priceRange": "¥1,200〜¥3,000",
+  "currenciesAccepted": "JPY",
+  "acceptsReservations": "True",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "鷹番2-14-8 1階",
+    "addressLocality": "目黒区",
+    "addressRegion": "東京都",
+    "postalCode": "152-0004",
+    "addressCountry": "JP"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "11:30", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "21:30" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   テーマ設定：ここを変えるだけでサイト全体の配色とフォントが変わります
+   ============================================================ */
+:root {
+  --brand: #2D3B57;          /* ブランドカラー（藍染め、食堂ののれんの色）：ボタン、アクセント */
+  --brand-deep: #1F2940;     /* 深い藍色：ご予約セクションの背景 */
+  --brand-ink: #F6F6F2;      /* ブランドカラーの上に置く文字色 */
+  --bg: #EDEDE8;             /* ページ背景（ニュートラルな和紙のグレー） */
+  --surface: #F8F8F4;        /* 面：メニュー欄、フォーム、情報パネル */
+  --text: #1E2128;           /* メインの文字色（墨色） */
+  --muted: #585C66;          /* 補足テキスト、キャプション */
+  --line: #D6D6D0;           /* 1px の細い線と枠線 */
+  --accent: #C99A1E;         /* 差し色（柚子の黄色）：塗りと線だけに使い、文字色には使いません（コントラスト不足）。面積は 5% 以下に */
+  --open: #2E6B3F;           /* 「営業中」とベジタリアン表示の文字色 */
+  --wood: #D9C8AA;           /* 仮の画像：白木（ホワイトオーク）のテーブル */
+  --plate: #F3F2EC;          /* 仮の画像：磁器のお皿 */
+  --sauce: #A9653F;          /* 仮の画像：料理のメインカラー（煮込み） */
+  --herb: #6F7C57;           /* 仮の画像：ハーブと青菜 */
+  --berry: #844848;          /* 仮の画像：ベリー */
+  --shadow: color-mix(in srgb, var(--text) 14%, transparent); /* 唯一の影の色：ドロップダウンと、仮の画像のお皿 */
+  --grain: repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, var(--wood) 90%, var(--text)) 23px 24px, transparent 24px 61px, color-mix(in srgb, var(--wood) 94%, var(--text)) 61px 62px, transparent 62px 97px); /* 仮の画像：白木の木目 */
+  --frame: color-mix(in srgb, var(--wood) 55%, var(--text)); /* 仮の画像：窓枠やお箸の濃い木の色 */
+  --tint: color-mix(in srgb, var(--brand) 8%, transparent); /* 薄い藍色：ホバーと本日の行 */
+  --radius: 8px;             /* 画像・パネルの角の丸み */
+  --radius-sm: 6px;          /* ボタン・入力欄・小さなラベルの角の丸み */
+  --font-heading: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;   /* 見出しフォント */
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif; /* 本文フォント */
+  --fs-sm: .875rem;          /* 文字サイズ 1：小さな文字、ラベル、補足 */
+  --fs-base: 1rem;           /* 文字サイズ 2：本文 */
+  --fs-md: 1.125rem;         /* 文字サイズ 3：料理名、小見出し、ファーストビューの説明 */
+  --fs-lg: clamp(1.25rem, 2.2vw, 1.5rem); /* 文字サイズ 4：大きな引用、住所、パネルの見出し */
+  --fs-xl: clamp(1.75rem, 3.6vw, 2.5rem); /* 文字サイズ 5：セクション見出し */
+  --fs-display: clamp(2.1rem, 3.6vw, 2.875rem); /* 文字サイズ 6：ファーストビューの大見出し */
+  --space-1: .25rem;         /* 余白の段階：4px */
+  --space-2: .5rem;          /* 8px */
+  --space-3: .75rem;         /* 12px */
+  --space-4: 1rem;           /* 16px */
+  --space-5: 1.5rem;         /* 24px */
+  --space-6: 2rem;           /* 32px */
+  --space-7: 3rem;           /* 48px */
+  --space-8: 4rem;           /* 64px */
+  --gap-col: clamp(2rem, 6vw, 5rem); /* 2 列レイアウトの列間（画面幅に合わせて変化） */
+  --gap-grid: clamp(.5rem, 1.2vw, 1rem); /* ギャラリーの間隔 */
+  --pad-card: clamp(1.5rem, 3vw, 2.25rem); /* パネルとフォームの内側の余白 */
+  --header: 72px;            /* ヘッダーの高さ */
+  --max: 1180px;             /* コンテンツの最大幅 */
+  --pad: clamp(1rem, 5vw, 3rem); /* 左右の余白 */
+  --section: clamp(5rem, 11vw, 8.5rem); /* 各セクションの上下の余白 */
+}
+
+/* ---------- ベース ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: calc(var(--header) + var(--space-2)); -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 var(--fs-base)/1.8 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+a { color: inherit; }
+b, strong { font-weight: 500; }
+p, li, blockquote, figcaption { text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; line-height: 1.25; letter-spacing: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+section { padding-block: var(--section); }
+.sec-title { font-size: var(--fs-xl); margin-bottom: var(--space-4); }
+.sec-lead { color: var(--muted); max-width: 36em; }
+.sec-head { margin-bottom: var(--space-7); }
+.skip { position: absolute; left: var(--pad); top: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--brand); color: var(--brand-ink); border-radius: var(--radius-sm); text-decoration: none; }
+.skip:focus-visible { top: var(--space-3); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--space-5); border-radius: var(--radius-sm); font: 500 var(--fs-base)/1.2 var(--font-body); text-decoration: none; border: 1px solid var(--brand); cursor: pointer; transition: transform .2s, background-color .2s, color .2s, border-color .2s; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: color-mix(in srgb, var(--brand) 85%, var(--text)); border-color: color-mix(in srgb, var(--brand) 85%, var(--text)); }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-ghost:hover { background: var(--tint); }
+.btn:active { transform: translateY(1px); }
+a:not(.btn):active { opacity: .7; }
+
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease-out, transform .6s ease-out; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ==================== ヘッダー ==================== */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .3s, box-shadow .3s; }
+.site-header.scrolled, html:not(.js) .site-header { background: color-mix(in srgb, var(--bg) 96%, transparent); box-shadow: 0 1px 0 var(--line); }
+.site-header.scrolled { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: var(--header); }
+.logo { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+.logo-mark { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--brand-ink) 0 28%, var(--brand) 29%); }
+.logo b { font: 500 var(--fs-md)/1.15 var(--font-heading); display: block; }
+.logo small { font: 400 var(--fs-sm)/1 var(--font-body); color: var(--muted); }
+.nav-menu { display: flex; align-items: center; gap: var(--space-6); list-style: none; }
+.nav-menu a:not(.btn) { text-decoration: none; padding-block: var(--space-1); background: linear-gradient(var(--brand), var(--brand)) left bottom / 0 1px no-repeat; transition: background-size .3s; }
+.nav-menu a:not(.btn):hover { background-size: 100% 1px; }
+.nav-menu .btn { min-height: 40px; padding: var(--space-2) var(--space-4); }
+.nav-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); cursor: pointer; border-radius: var(--radius-sm); }
+.nav-toggle:active { opacity: .7; }
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 22px; height: 1.5px; background: currentColor; margin-inline: auto; position: relative; transition: transform .3s, background-color .3s; }
+.nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+.nav-toggle span::before { top: -7px; } .nav-toggle span::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 760px) {
+  html:not(.js) *:has(> .nav-menu) { flex-wrap: wrap; }
+  html:not(.js) header:has(.nav-menu) { position: sticky; }
+  html:not(.js) .nav { height: auto; padding-block: var(--space-3); row-gap: var(--space-2); }
+  html:not(.js) .nav-menu { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; gap: var(--space-2) var(--space-4); }
+  html:not(.js) .hero { padding-top: var(--space-6); }
+  .js .nav-toggle { display: block; }
+  .js .nav-menu { position: absolute; top: var(--header); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: var(--space-2) var(--pad) var(--space-5); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px var(--shadow); display: none; }
+  .js .nav-menu.open { display: flex; }
+  .js .nav-menu li a:not(.btn) { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .js .nav-menu .btn { margin-top: var(--space-4); width: 100%; min-height: 48px; }
+  .js .site-header:has(.nav-menu.open) { background: var(--bg); }
+}
+
+/* ==================== アートプレースホルダー（仮の画像） ====================
+   各 .img-xx は、CSS グラデーションで描いた料理写真の構図見本です（真上から、自然光）。
+   写真に差し替える場合：.img-xx { background: url(images/xxx.jpg) center/cover; }
+   （写真に差し替えたら、そのクラスの ::before / ::after も削除してください。img タグを使う場合は width と height を指定し、
+   ファーストビューの画像には fetchpriority="high"、それ以外には loading="lazy" を付けてください） */
+.img { position: relative; overflow: hidden; border-radius: var(--radius); isolation: isolate; background-color: var(--wood); }
+.img::before, .img::after { content: ""; position: absolute; pointer-events: none; }
+.wood { background:
+  linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 40%, transparent) 0%, transparent 45%, transparent 60%, color-mix(in srgb, var(--text) 16%, transparent) 100%),
+  var(--grain),
+  var(--wood); }
+/* 写真に差し替える場合：.img-hero { background: url(images/hero.jpg) center/cover; }（推奨比率 4:5） */
+.hero-art { container-type: size; --oy: 0cqmin; }
+.img-hero { width: 100%; height: 100%; border-radius: 0; background:
+  linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 42%, transparent) 0%, transparent 42%, transparent 58%, color-mix(in srgb, var(--text) 22%, transparent) 100%),
+  linear-gradient(to top right, transparent 44.7%, var(--frame) 45.2% 48.3%, transparent 48.8% 51.2%, var(--frame) 51.7% 54.8%, transparent 55.3%) calc(50% + 36cqmin) calc(50% + 1cqmin + var(--oy)) / 16cqmin 70cqmin no-repeat,
+  radial-gradient(closest-side, color-mix(in srgb, var(--brand) 80%, var(--brand-ink)) 0 70%, transparent 100%) calc(50% + 41cqmin) calc(50% + 22cqmin + var(--oy)) / 15cqmin 5cqmin no-repeat,
+  radial-gradient(closest-side, var(--accent) 0 38%, var(--plate) 42% 80%, color-mix(in srgb, var(--plate) 84%, var(--text)) 84% 88%, transparent 91%) calc(50% - 32cqmin) calc(50% - 36cqmin + var(--oy)) / 24cqmin 24cqmin no-repeat,
+  radial-gradient(closest-side, var(--shadow) 60%, transparent 100%) calc(50% - 30cqmin) calc(50% - 33cqmin + var(--oy)) / 27cqmin 27cqmin no-repeat,
+  var(--grain),
+  var(--wood); }
+.img-hero::before { width: 68cqmin; aspect-ratio: 1; left: calc(50% - 38cqmin); top: calc(50% - 28cqmin + var(--oy)); border-radius: 50%; box-shadow: 1.5cqmin 3cqmin 5cqmin var(--shadow);
+  background:
+    linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 35%, transparent), transparent 45%),
+    radial-gradient(ellipse 6% 6% at 58% 40%, var(--accent) 0 70%, transparent 78%),
+    radial-gradient(ellipse 13% 11% at 57% 41%, var(--plate) 0 80%, transparent 92%),
+    radial-gradient(ellipse 2.5% 2.5% at 40% 56%, var(--herb) 0 60%, transparent 100%),
+    radial-gradient(ellipse 2% 2% at 66% 60%, var(--herb) 0 60%, transparent 100%),
+    radial-gradient(ellipse 24% 21% at 55% 52%, var(--sauce) 0 62%, transparent 100%),
+    radial-gradient(closest-side, transparent 0 60%, color-mix(in srgb, var(--plate) 84%, var(--text)) 61% 62%, var(--plate) 63.5% 100%),
+    radial-gradient(circle, color-mix(in srgb, var(--plate) 82%, var(--wood)) 0 .3cqmin, transparent .5cqmin) 0 0 / 1.7cqmin 1.3cqmin,
+    radial-gradient(ellipse, color-mix(in srgb, var(--plate) 86%, var(--wood)) 0 .35cqmin, transparent .55cqmin) .6cqmin .9cqmin / 2.3cqmin 1.9cqmin,
+    radial-gradient(circle, color-mix(in srgb, var(--plate) 88%, var(--wood)) 0 .25cqmin, transparent .45cqmin) 1.1cqmin .3cqmin / 1.3cqmin 2.9cqmin;
+  background-color: color-mix(in srgb, var(--plate) 94%, var(--wood)); }
+.img-hero::after, .hero-art::after { content: ""; position: absolute; pointer-events: none; width: 22cqmin; height: 60cqmin; left: calc(50% - 10cqmin); top: calc(50% - 52cqmin + var(--oy)); transform-origin: 50% 100%; animation: steam 4.5s ease-in-out infinite alternate; }
+.img-hero::after { background: color-mix(in srgb, var(--text) 10%, transparent);
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'><defs><filter id='b'><feGaussianBlur stdDeviation='1.6'/></filter><path id='w' d='M-4 100C-14 78 10 62-1 44C-10 30 6 20 0 8C8 20-6 30 3 44C14 62-6 78 4 100Z'/></defs><g filter='url(%23b)' fill='currentColor' stroke='currentColor' stroke-width='3.5'><use href='%23w' transform='translate(24 0) scale(1.3 1)'/><use href='%23w' transform='translate(36 16) scale(-.8 .84)'/><use href='%23w' transform='translate(12 30) scale(.62 .7)'/></g></svg>") center / 100% 100% no-repeat, linear-gradient(to top, transparent 22%, var(--text) 34%, var(--text) 88%, transparent); mask-composite: intersect; }
+.hero-art::after { background: color-mix(in srgb, var(--plate) 70%, transparent);
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'><defs><filter id='b'><feGaussianBlur stdDeviation='1.6'/></filter><path id='w' d='M-4 100C-14 78 10 62-1 44C-10 30 6 20 0 8C8 20-6 30 3 44C14 62-6 78 4 100Z'/></defs><g filter='url(%23b)' fill='currentColor'><use href='%23w' transform='translate(24 0) scale(1.3 1)'/><use href='%23w' transform='translate(36 16) scale(-.8 .84)'/><use href='%23w' transform='translate(12 30) scale(.62 .7)'/></g></svg>") center / 100% 100% no-repeat, linear-gradient(to top, transparent, var(--text) 10%, var(--text) 84%, transparent); mask-composite: intersect; }
+@keyframes steam { from { transform: translateY(1cqmin) scaleY(.94); opacity: .6; } to { transform: translateY(-2.5cqmin) scaleY(1.06); opacity: 1; } }
+/* 写真に差し替える場合：.img-about { background: url(images/about.jpg) center/cover; }（推奨比率 4:5） */
+.img-about { aspect-ratio: 4 / 5; }
+.img-about::before { width: 44%; aspect-ratio: 1; left: 12%; top: 16%; border-radius: 50%; box-shadow: 0 18px 30px var(--shadow);
+  background: radial-gradient(circle, color-mix(in srgb, var(--sauce) 45%, var(--text)) 0 50%, color-mix(in srgb, var(--sauce) 30%, var(--text)) 51% 53%, var(--plate) 55% 70%, color-mix(in srgb, var(--plate) 86%, var(--text)) 71% 72%, var(--plate) 73%); }
+.img-about::after { width: 46%; aspect-ratio: 1; right: 8%; bottom: 12%; border-radius: 50%; box-shadow: 0 18px 30px var(--shadow);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--berry) 80%, var(--plate)) 0 24%, color-mix(in srgb, var(--wood) 70%, var(--sauce)) 25% 48%, var(--plate) 50% 72%, color-mix(in srgb, var(--plate) 86%, var(--text)) 73%); }
+/* 写真に差し替える場合：.img-g1〜.img-g5 { background: url(images/gallery-1.jpg) center/cover; } */
+.img-g1 { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, var(--brand)) 0 64%, var(--wood) 64%); }
+.img-g1::before { inset: 10% 16% 40%; border-radius: 2px; box-shadow: inset 0 0 0 6px var(--frame);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 3px), var(--frame) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)),
+    linear-gradient(0deg, transparent calc(58% - 3px), var(--frame) calc(58% - 3px) calc(58% + 3px), transparent calc(58% + 3px)),
+    radial-gradient(ellipse 26% 46% at 16% 100%, color-mix(in srgb, var(--herb) 80%, var(--text)) 0 62%, transparent 64%),
+    radial-gradient(ellipse 18% 62% at 80% 100%, var(--herb) 0 62%, transparent 64%),
+    radial-gradient(ellipse 14% 30% at 46% 100%, color-mix(in srgb, var(--herb) 70%, var(--bg)) 0 62%, transparent 64%),
+    linear-gradient(180deg, var(--brand-ink), color-mix(in srgb, var(--brand-ink) 85%, var(--accent))); }
+.img-g1::after { left: 12%; right: 8%; bottom: 0; height: 34%; background: linear-gradient(180deg, color-mix(in srgb, var(--brand-ink) 55%, transparent), transparent); transform: skewX(-24deg); opacity: .7; }
+.img-g2 { background: radial-gradient(circle at 72% 24%, color-mix(in srgb, var(--brand-ink) 30%, transparent), transparent 45%), color-mix(in srgb, var(--brand) 70%, var(--bg)); }
+.img-g2::before { inset: 26% 30% 22%; border-radius: 10% 10% 40% 40%; background: linear-gradient(180deg, transparent 0 14%, color-mix(in srgb, var(--sauce) 40%, var(--plate)) 14% 26%, var(--plate) 26%); box-shadow: 0 16px 24px var(--shadow); }
+.img-g2::after { left: 20%; right: 20%; bottom: 16%; height: 8%; border-radius: 50%; background: color-mix(in srgb, var(--plate) 90%, var(--text)); z-index: -1; }
+.img-g3 { background: repeating-linear-gradient(45deg, var(--surface) 0 6px, color-mix(in srgb, var(--line) 45%, var(--surface)) 6px 7px); }
+.img-g3::before { inset: auto; height: 70%; aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--berry) 85%, var(--plate)) 0 30%, color-mix(in srgb, var(--wood) 70%, var(--sauce)) 31% 46%, var(--plate) 48% 70%, color-mix(in srgb, var(--plate) 86%, var(--text)) 71%); box-shadow: 0 16px 26px var(--shadow); }
+.img-g4 { background: linear-gradient(180deg, color-mix(in srgb, var(--text) 88%, var(--brand)) 0 70%, var(--frame) 70%); }
+.img-g4::before { inset: 0; background: radial-gradient(ellipse 18% 22% at 30% 30%, color-mix(in srgb, var(--accent) 55%, transparent), transparent), radial-gradient(ellipse 18% 22% at 70% 30%, color-mix(in srgb, var(--accent) 45%, transparent), transparent); }
+.img-g4::after { inset: 0 0 76%; background: linear-gradient(90deg, transparent 29.8%, color-mix(in srgb, var(--brand-ink) 30%, transparent) 29.8% 30.2%, transparent 30.2% 69.8%, color-mix(in srgb, var(--brand-ink) 30%, transparent) 69.8% 70.2%, transparent 70.2%); }
+.img-g5 { background:
+  radial-gradient(closest-side, color-mix(in srgb, var(--herb) 70%, var(--plate)) 0 50%, var(--plate) 54% 86%, transparent 90%) 18% 30% / 34% 44% no-repeat,
+  radial-gradient(closest-side, color-mix(in srgb, var(--sauce) 55%, var(--plate)) 0 50%, var(--plate) 54% 86%, transparent 90%) 56% 70% / 34% 44% no-repeat,
+  radial-gradient(closest-side, color-mix(in srgb, var(--berry) 45%, var(--plate)) 0 50%, var(--plate) 54% 86%, transparent 90%) 88% 26% / 30% 38% no-repeat,
+  var(--wood); }
+.img-g5::after { inset: 0; background: linear-gradient(128deg, color-mix(in srgb, var(--brand-ink) 30%, transparent), transparent 50%, color-mix(in srgb, var(--text) 16%, transparent)); }
+
+/* ==================== ファーストビュー ==================== */
+.hero-copy .status { display: inline-block; padding: var(--space-1) var(--space-4); border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-sm); margin-bottom: var(--space-5); }
+.status.is-open b { color: var(--open); }
+.hero h1 { font-size: var(--fs-display); line-height: 1.2; margin-bottom: var(--space-5); }
+.hero p.lead { font-size: var(--fs-md); color: var(--muted); max-width: 28em; margin-bottom: var(--space-7); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hero-art { position: relative; }
+.hero-art .tag { position: absolute; left: var(--space-5); bottom: var(--space-5); background: var(--surface); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--radius-sm); font-size: var(--fs-sm); max-width: 16rem; }
+.hero-art .tag b { display: block; color: var(--muted); font-weight: 400; }
+@media (min-width: 961px) {
+  .hero { position: relative; min-height: clamp(640px, 100svh, 960px); display: flex; align-items: center; padding-block: calc(var(--header) + var(--space-7)) var(--space-7); }
+  .hero > .wrap { width: 100%; }
+  .hero-copy { max-width: calc(45vw - max(0px, (100vw - var(--max)) / 2) - var(--pad) - var(--space-6)); }
+  .hero-art { position: absolute; top: var(--header); right: 0; bottom: 0; width: 55vw; }
+  .img-hero { border-radius: var(--radius) 0 0 var(--radius); }
+}
+@media (max-width: 960px) {
+  .hero { padding-top: calc(var(--header) + var(--space-6)); padding-bottom: 0; }
+  .hero-art { margin-top: var(--space-7); width: 100%; aspect-ratio: 4 / 5; max-height: 680px; }
+  .hero-art .tag { left: var(--pad); bottom: var(--space-4); }
+}
+
+/* ==================== お店のこと ==================== */
+.about-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--gap-col); align-items: center; }
+.about-text p { color: var(--muted); margin-bottom: var(--space-4); max-width: 36em; }
+.about-text p.lead { font: 500 var(--fs-md)/1.85 var(--font-heading); color: var(--text); }
+.points { list-style: none; margin-top: var(--space-7); border-top: 1px solid var(--line); }
+.points li { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: var(--space-1) var(--space-5); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.points h3 { font: 500 var(--fs-base)/1.8 var(--font-body); }
+.points p { margin: 0; color: var(--muted); }
+@media (max-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .img-about { display: none; } }
+@media (max-width: 560px) { .points li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== メニュー ==================== */
+.menu { background: var(--surface); }
+.tabs { display: flex; gap: var(--space-6); width: fit-content; max-width: 100%; margin-bottom: var(--space-7); border-bottom: 1px solid var(--line); }
+html:not(.js) .tabs { display: none; }
+.tab { font: 500 var(--fs-base)/1 var(--font-body); min-height: 48px; padding: var(--space-3) var(--space-1); margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
+.tab:hover { color: var(--text); border-bottom-color: var(--line); }
+.tab:active { opacity: .7; }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--brand); }
+html:not(.js) [role="tabpanel"] + [role="tabpanel"] { margin-top: var(--space-7); }
+.panel-title { display: none; }
+html:not(.js) .panel-title { display: block; font-size: var(--fs-lg); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+.menu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap-col); list-style: none; }
+.menu-list li { padding-block: var(--space-5); border-bottom: 1px solid var(--line); }
+.mi-head { display: flex; align-items: baseline; gap: var(--space-3); }
+.mi-head h3 { font-size: var(--fs-md); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+.mi-head .dots { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--muted) 50%, transparent); transform: translateY(-.3rem); min-width: var(--space-4); }
+.price { font: 500 var(--fs-md)/1 var(--font-heading); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu-list p { color: var(--muted); font-size: var(--fs-sm); margin-top: var(--space-1); }
+.badge { display: inline-block; font: 500 var(--fs-sm)/1.5 var(--font-body); padding: 0 var(--space-2); border-radius: 4px; }
+.b-sig { background: var(--accent); color: var(--text); }
+.b-veg { color: var(--open); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--open) 45%, transparent); }
+.menu-note { color: var(--muted); font-size: var(--fs-sm); margin-top: var(--space-7); }
+@media (max-width: 760px) { .menu-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== 店内 ==================== */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(160px, 17vw, 240px)); grid-template-areas: "a a b c" "a a d e"; gap: var(--gap-grid); }
+.img-g1 { grid-area: a; } .img-g2 { grid-area: b; } .img-g3 { grid-area: c; } .img-g4 { grid-area: d; } .img-g5 { grid-area: e; }
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: clamp(200px, 56vw, 300px) repeat(2, clamp(130px, 36vw, 200px)); grid-template-areas: "a a" "b c" "d e"; }
+}
+
+/* ==================== お客様の声 ==================== */
+.reviews-grid { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: var(--gap-col); align-items: start; }
+.reviews .sec-title { margin-bottom: 0; }
+.quote { display: grid; gap: var(--space-3); align-content: start; }
+.quote blockquote { font-size: var(--fs-base); line-height: 1.85; }
+.quote-main blockquote { font: 500 var(--fs-lg)/1.7 var(--font-heading); max-width: 30em; }
+.quote-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.stars { font-size: var(--fs-sm); color: var(--muted); }
+.quote figcaption { font-size: var(--fs-sm); color: var(--muted); }
+.quote figcaption b { color: var(--text); }
+@media (max-width: 860px) { .reviews-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .quote-row { grid-template-columns: minmax(0, 1fr); } .quote-main blockquote { font-size: var(--fs-md); } }
+
+/* ==================== 営業時間とアクセス ==================== */
+.visit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad-card); }
+.card h3 { font-size: var(--fs-lg); margin-bottom: var(--space-4); }
+.table-scroll { overflow-x: auto; margin-inline: calc(-1 * var(--space-3)); padding-inline: var(--space-3); }
+.hours { width: 100%; border-collapse: collapse; min-width: 240px; line-height: 1.5; }
+.hours th, .hours td { text-align: left; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.hours th { font-weight: 400; }
+.hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours tr.today { background: var(--tint); }
+.hours tr.today th { font-weight: 500; box-shadow: calc(-1 * var(--space-3)) 0 0 color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.hours tr.today td { box-shadow: var(--space-3) 0 0 color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.hours tr.today th::after { content: "本日"; font-size: var(--fs-sm); font-weight: 500; margin-left: var(--space-2); padding: 0 var(--space-2); border-radius: 4px; background: var(--brand); color: var(--brand-ink); }
+.hours .closed { color: var(--muted); }
+.addr { font: 500 var(--fs-lg)/1.6 var(--font-heading); margin-bottom: var(--space-1); }
+.visit-list { list-style: none; margin: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--line); display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+.visit-list li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--line); color: var(--muted); }
+.visit-list b { color: var(--text); }
+@media (max-width: 359px) { .visit-list li { grid-template-columns: minmax(0, 1fr); } }
+.small-note { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--space-4); }
+@media (max-width: 760px) { .visit-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .addr { font-size: var(--fs-md); } .card h3 { margin-bottom: var(--space-3); } .card { padding: var(--space-5); } .hours th, .hours td { padding-block: var(--space-2); } .visit-list li { padding-block: var(--space-2); } }
+
+/* ==================== ご予約 ==================== */
+.reserve { background: var(--brand-deep); color: var(--brand-ink); }
+.reserve .sec-lead { color: color-mix(in srgb, var(--brand-ink) 82%, transparent); }
+.reserve :focus-visible { outline-color: var(--brand-ink); }
+.reserve .form :focus-visible { outline-color: var(--brand); }
+.reserve-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--gap-col); align-items: start; }
+.quick { display: grid; gap: var(--space-3); margin-top: var(--space-6); justify-items: start; }
+.btn-light { background: transparent; color: var(--brand-ink); border-color: color-mix(in srgb, var(--brand-ink) 45%, transparent); }
+.btn-light:hover { background: color-mix(in srgb, var(--brand-ink) 10%, transparent); }
+.form { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: var(--pad-card); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
+.field { display: grid; gap: var(--space-1); min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-weight: 500; font-size: var(--fs-sm); }
+.field label span { color: var(--muted); }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; font: inherit; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--muted) 72%, var(--line)); border-radius: var(--radius-sm); padding: var(--space-3); min-height: 48px; }
+.field ::placeholder { color: var(--muted); opacity: 1; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); }
+.field input, .field select { height: 48px; }
+.field input[type="date"] { padding-inline: var(--space-2); }
+.field input[type="date"]::-webkit-datetime-edit { padding: 0; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { margin-inline-start: var(--space-1); padding: 0; width: 1em; }
+.field textarea { min-height: 96px; resize: vertical; }
+.form .btn { grid-column: 1 / -1; width: 100%; }
+.form small { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-sm); text-align: center; }
+@media (max-width: 860px) { .reserve-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .form .field { grid-column: 1 / -1; } .form .field.pair { grid-column: auto; } .form { column-gap: var(--space-3); } }
+@media (max-width: 400px) { .form { padding-inline: var(--space-4); } }
+@media (max-width: 359px) { .form .field.pair { grid-column: 1 / -1; } }
+
+@media (max-width: 560px) {
+  .sec-head, .tabs { margin-bottom: var(--space-6); }
+  .menu-list li { padding-block: var(--space-4); }
+  .menu-note, .points, .quote-row { margin-top: var(--space-6); }
+  .hero-art { margin-top: var(--space-6); aspect-ratio: 1; --oy: -9cqmin; }
+  .hero-art .tag { bottom: var(--space-3); padding: var(--space-2) var(--space-3); line-height: 1.5; max-width: calc(100% - 2 * var(--pad)); }
+  .visit-grid { gap: var(--space-5); }
+  .points li { padding-block: var(--space-3); }
+  .quote-row { row-gap: var(--space-5); }
+}
+
+/* ==================== フッター ==================== */
+.site-footer { background: color-mix(in srgb, var(--text) 94%, var(--brand)); color: color-mix(in srgb, var(--bg) 82%, transparent); padding-block: var(--space-8) var(--space-6); font-size: var(--fs-sm); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.site-footer h2 { color: var(--bg); font-size: var(--fs-md); margin-bottom: var(--space-3); }
+.site-footer a { text-decoration: none; } .site-footer a:hover { text-decoration: underline; }
+.site-footer :focus-visible { outline-color: var(--bg); }
+.social { display: flex; gap: var(--space-4); margin-top: var(--space-4); }
+.copy { border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); margin-top: var(--space-7); padding-top: var(--space-5); }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .site-footer { padding-top: var(--space-7); } .copy { margin-top: var(--space-6); } }
+
+/* ==================== スマホ下部の固定ボタン ==================== */
+.sticky-cta { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: 76px; }
+  .sticky-cta { display: flex; gap: var(--space-2); position: fixed; inset: auto 0 0; z-index: 40; padding: var(--space-3) var(--pad) calc(var(--space-3) + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 -1px 0 var(--line); transition: transform .3s ease-out, visibility .3s; }
+  .js .sticky-cta:not(.show) { transform: translateY(100%); visibility: hidden; }
+  .sticky-cta .btn-primary { flex: 1; }
+  .sticky-cta .btn-ghost { padding-inline: var(--space-4); }
+}
+
+/* ==================== 言語切り替え（lang-switch） ==================== */
+.nav > .logo { margin-inline-end: auto; flex-shrink: 0; white-space: nowrap; }
+.lang-switch { display: flex; align-items: center; flex: none; margin-inline-start: var(--space-5); padding-inline-start: var(--space-2); border-inline-start: 1px solid var(--line); font: 400 var(--fs-sm)/1 var(--font-body); letter-spacing: normal; }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+@media (max-width: 760px) {
+  .nav > .lang-switch { order: 1; margin-inline: 0 var(--space-1); padding-inline-start: 0; border: 0; }
+  .nav > .nav-toggle { order: 2; }
+  .nav > .nav-menu { order: 3; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nav > .nav-menu { gap: var(--space-4); font-size: var(--fs-sm); }
+  .nav > .nav-menu .btn { padding-inline: var(--space-4); }
+  .nav > .lang-switch { margin-inline-start: 0; padding-inline-start: var(--space-1); }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .nav > .nav-menu { gap: var(--space-3); }
+  .nav > .nav-menu .btn { padding-inline: var(--space-3); }
+}
+@media (max-width: 400px) {
+  .nav > .lang-switch { margin-inline-end: 0; }
+  .logo-mark { width: 30px; height: 30px; }
+  .js .nav-toggle { margin-inline-end: -8px; }
+}
+.foot-lang { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
+.foot-lang a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: var(--space-1); color: inherit; text-decoration: none; text-underline-offset: 5px; border-radius: var(--radius-sm); }
+.foot-lang a:hover { text-decoration: underline; }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a:focus-visible { outline: 2px solid var(--bg); outline-offset: 1px; }
+.foot-lang a[aria-current="page"] { font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); }
+
+/* ==================== 日本語の組版 ====================
+   禁則処理を厳しめにし、見出しは字間を詰めず、文節の区切りで改行します */
+html { line-break: strict; }
+body { line-break: strict; word-break: normal; }
+p, li, blockquote { word-break: auto-phrase; }
+h1, h2, h3, h4 { letter-spacing: normal; word-break: auto-phrase; }
+/* 日本語のナビは単語の途中で折り返さないようにします */
+header nav a { white-space: nowrap; }
+/* 大きな見出しは約物（、。）の余白を詰めて組みます */
+h1 { font-feature-settings: "palt"; }
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; padding-inline: var(--space-2); border-radius: var(--radius-sm); color: inherit; font-weight: 500; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: var(--tint); }
+.lang-menu > summary:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + var(--space-2)); inset-inline-end: 0; z-index: 80; display: grid; gap: 2px; min-width: 9.5rem; padding: var(--space-1); background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px var(--shadow); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; white-space: nowrap; }
+.lang-switch .lang-list a:hover { background: var(--tint); }
+.lang-switch .lang-list a:active { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.lang-switch .lang-list a[aria-current="page"] { font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<link rel="stylesheet" href="../_preview/photos.css">
+<link rel="stylesheet" href="../_preview/preview-note.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<!-- ==================== Section: ヘッダーとナビゲーション ==================== -->
+<header class="site-header" id="top">
+  <nav class="nav wrap" aria-label="メインメニュー">
+    <a href="#hero" class="logo" aria-label="ひより食堂、ページの先頭へ">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span><b translate="no">ひより食堂</b><small>街の小さな食堂</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu-links" aria-label="メニューを開く"><span></span></button>
+    <ul class="nav-menu" id="menu-links">
+      <li><a href="#about">お店のこと</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#space">店内</a></li>
+      <li><a href="#reviews">お客様の声</a></li>
+      <li><a href="#visit">アクセス</a></li>
+      <li><a href="#reserve" class="btn btn-ghost">席を予約する</a></li>
+    </ul>
+    <!-- lang-switch：言語切り替え。言語を追加するときは、ここにリンクを足して、対応するフォルダを作成してください -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="ja">JA</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+          <a href="../es/" hreflang="es" lang="es">Español</a>
+        </div>
+      </details>
+    </nav>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ==================== Section: ファーストビュー ==================== -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-copy reveal">
+      <p class="status" id="status" aria-live="polite"><span>火曜日から日曜日まで営業しています</span></p>
+      <h1>晴れた日は、<wbr>ゆっくりごはんを。</h1>
+      <p class="lead">近くの農家さんから届く旬の野菜を、時間をかけてていねいに。淹れたてのコーヒーと一緒に、ゆっくり召し上がってください。</p>
+      <div class="hero-cta">
+        <a href="#reserve" class="btn btn-primary">席を予約する</a>
+        <a href="#menu" class="btn btn-ghost">メニューを見る</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-art reveal">
+    <div class="img img-hero" role="img" aria-label="白木のテーブルを真上から見た、湯気の立つ牛肉とトマトの煮込みごはん、箸置きにのせたお箸、たくあんの小皿"></div>
+    <p class="tag"><b>今週のおすすめ</b>牛肉とトマトの煮込み</p>
+  </div>
+</section>
+
+<!-- ==================== Section: お店のこと ==================== -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="img img-about wood" role="img" aria-label="木のテーブルを真上から見た、ハンドドリップコーヒーとベリーのタルト"></div>
+    <div class="about-text">
+      <h2 class="sec-title">ただいま、と<wbr>言いたくなるごはん</h2>
+      <p class="lead">「ひより」は、穏やかに晴れた日のこと。お店に来てくださる方に、そんな一日を過ごしてほしいと思っています。</p>
+      <!-- サンプル内容：公開前に実際の情報に差し替えてください（創業年、取引農家の数） -->
+      <p>2016年、店主の和真と妻の春が、古いアパートの1階を12席の小さな食堂に改装しました。献立は季節に合わせて変わり、ソースはすべて自家製。デザートは毎朝焼き上げ、コーヒー豆は10年来お付き合いのある近所の焙煎所から仕入れています。</p>
+      <ul class="points">
+        <li><h3>地元の旬の野菜</h3><p>近郊の十数軒の農家さんから仕入れ、季節ごとに献立を変えています。</p></li>
+        <li><h3>シングルオリジンの<wbr>ハンドドリップ</h3><p>近所で焙煎した浅煎りから深煎りまで、日替わりでご用意しています。</p></li>
+        <li><h3>お子さま連れ、<wbr>わんちゃんも歓迎</h3><p>店内にはベビーチェアがあり、テラス席はわんちゃんとご一緒にどうぞ。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: メニュー ==================== -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">今日は何を<wbr>食べましょうか</h2>
+      <p class="sec-lead">ランチ・ディナー共通のメニューです。メイン料理は＋¥400で、スープ・小鉢・ドリンク付きのセットにできます。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="メニューの種類">
+      <button class="tab" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="true">お料理</button>
+      <button class="tab" role="tab" id="tab-drink" aria-controls="panel-drink" aria-selected="false" tabindex="-1">ドリンク</button>
+      <button class="tab" role="tab" id="tab-dessert" aria-controls="panel-dessert" aria-selected="false" tabindex="-1">デザート</button>
+    </div>
+    <div role="tabpanel" id="panel-food" aria-labelledby="tab-food" tabindex="0">
+      <h3 class="panel-title">お料理</h3>
+      <ul class="menu-list">
+        <li><div class="mi-head"><h3>牛肉とトマトの煮込みごはん<span class="badge b-sig">看板メニュー</span></h3><span class="dots"></span><span class="price">¥1,480</span></div><p>牛すね肉と完熟トマトを6時間煮込み、半熟卵をのせました。</p></li>
+        <li><div class="mi-head"><h3>ひよりのオムライス</h3><span class="dots"></span><span class="price">¥1,280</span></div><p>とろとろの卵でチキンライスを包み、自家製デミグラスソースをたっぷりと。</p></li>
+        <li><div class="mi-head"><h3>鮭の西京焼き定食</h3><span class="dots"></span><span class="price">¥1,580</span></div><p>西京味噌に漬けた鮭に、季節の小鉢3品とお味噌汁が付きます。</p></li>
+        <li><div class="mi-head"><h3>季節野菜のカレー<span class="badge b-veg">ベジタリアン</span></h3><span class="dots"></span><span class="price">¥1,280</span></div><p>10種のスパイスをじっくり炒め、焼きかぼちゃとオクラ、玄米を添えて。</p></li>
+        <li><div class="mi-head"><h3>炙り鶏ももの丼</h3><span class="dots"></span><span class="price">¥1,380</span></div><p>低温調理した鶏ももを注文ごとに炙り、温玉と柚子ドレッシングで。</p></li>
+        <li><div class="mi-head"><h3>週末のブランチプレート<span class="badge b-sig">看板メニュー</span></h3><span class="dots"></span><span class="price">¥1,580</span></div><p>エッグベネディクト、焼ききのこ、サワードウとサラダ（土日のみ）。</p></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="panel-drink" aria-labelledby="tab-drink" tabindex="0">
+      <h3 class="panel-title">ドリンク</h3>
+      <ul class="menu-list">
+        <li><div class="mi-head"><h3>本日のハンドドリップ<span class="badge b-sig">看板メニュー</span></h3><span class="dots"></span><span class="price">¥600</span></div><p>産地は日替わりです。今日の豆はスタッフにお尋ねください。</p></li>
+        <li><div class="mi-head"><h3>ひよりラテ</h3><span class="dots"></span><span class="price">¥580</span></div><p>中深煎りのハウスブレンドと牛乳で。オーツミルクへの変更は＋¥50です。</p></li>
+        <li><div class="mi-head"><h3>黒糖ほうじ茶ラテ<span class="badge b-veg">ベジタリアン</span></h3><span class="dots"></span><span class="price">¥620</span></div><p>京都のほうじ茶に沖縄の黒糖とオーツミルク。香ばしく、ほっとする味です。</p></li>
+        <li><div class="mi-head"><h3>柚子のコーヒートニック</h3><span class="dots"></span><span class="price">¥650</span></div><p>柑橘ピールのシロップと炭酸水に、水出しコーヒーを重ねました。</p></li>
+        <li><div class="mi-head"><h3>季節のフルーツティー</h3><span class="dots"></span><span class="price">¥580</span></div><p>旬の果物をたっぷり入れた、水出し烏龍茶です。</p></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="panel-dessert" aria-labelledby="tab-dessert" tabindex="0">
+      <h3 class="panel-title">デザート</h3>
+      <ul class="menu-list">
+        <li><div class="mi-head"><h3>昔ながらのかためプリン<span class="badge b-sig">看板メニュー</span></h3><span class="dots"></span><span class="price">¥550</span></div><p>しっかりかためで、ほろ苦いカラメルが決め手です。</p></li>
+        <li><div class="mi-head"><h3>季節のベリータルト</h3><span class="dots"></span><span class="price">¥680</span></div><p>アーモンドクリームとカスタードに、新鮮なベリーをたっぷりのせて。</p></li>
+        <li><div class="mi-head"><h3>抹茶バスクチーズケーキ</h3><span class="dots"></span><span class="price">¥650</span></div><p>表面は香ばしく、中はとろり。宇治抹茶を使っています。</p></li>
+        <li><div class="mi-head"><h3>アールグレイのシフォンケーキ</h3><span class="dots"></span><span class="price">¥520</span></div><p>毎日焼き上げ、甘さ控えめの生クリームを添えています。</p></li>
+        <li><div class="mi-head"><h3>黒ごま豆乳パンナコッタ<span class="badge b-veg">ベジタリアン</span></h3><span class="dots"></span><span class="price">¥520</span></div><p>卵・乳製品不使用。香ばしい黒ごまと、なめらかな豆乳の組み合わせです。</p></li>
+      </ul>
+    </div>
+    <p class="menu-note">表示価格はすべて税込です。食物アレルギーのある方は、ご注文の際にスタッフへお知らせください。</p>
+  </div>
+</section>
+
+<!-- ==================== Section: 店内 ==================== -->
+<section id="space">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">午後の光が差し込む、<wbr>古い木のテーブル</h2>
+      <!-- サンプル内容：公開前に実際の情報に差し替えてください（席数） -->
+      <p class="sec-lead">店内36席、テラス8席。大きな窓と古材の家具に囲まれて、おひとりでのんびりランチにも、気の合う仲間との夕食にもどうぞ。</p>
+    </div>
+    <div class="gallery">
+      <div class="img img-g1" role="img" aria-label="大きな窓から午後の日差しが差し込む店内"></div>
+      <div class="img img-g2" role="img" aria-label="藍染めののれんを背にした温かいラテ"></div>
+      <div class="img img-g3" role="img" aria-label="無地のテーブルクロスに置かれたベリータルト"></div>
+      <div class="img img-g4" role="img" aria-label="夜のカウンターを照らす温かい灯り"></div>
+      <div class="img img-g5" role="img" aria-label="木のトレーに並んだ季節の小鉢3品を真上から見たところ"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: お客様の声 ==================== -->
+<section class="reviews" id="reviews">
+  <div class="wrap reviews-grid">
+    <h2 class="sec-title">お客様の声</h2>
+    <!-- サンプル内容：公開前に実際の口コミに差し替えてください -->
+    <div>
+      <figure class="quote quote-main">
+        <p class="stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">5段階中5の評価</span></p>
+        <blockquote>牛肉の煮込みごはんが一週間ずっと頭から離れません。お肉はお箸でほろっとほどけるほどやわらかく、スタッフさんも友だちの家に来たような温かさです。</blockquote>
+        <figcaption><b>佐藤さん</b>　近くの会社にお勤め</figcaption>
+      </figure>
+      <div class="quote-row">
+        <figure class="quote">
+          <p class="stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">5段階中5の評価</span></p>
+          <blockquote>週末のブランチは子どもと一緒に。ベビーチェアもあって席もゆったりしています。帰りにプリンを2つ買って帰るのがお決まりです。</blockquote>
+          <figcaption><b>田中さん</b>　2児のパパ</figcaption>
+        </figure>
+        <figure class="quote">
+          <p class="stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">5段階中5の評価</span></p>
+          <blockquote>ハンドドリップが本当においしく、好みに合わせて豆を選んでくれます。ベジタリアンの友人は、野菜カレーをいつも指名で頼みます。</blockquote>
+          <figcaption><b>山本さん</b>　コーヒー好き</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: 営業時間とアクセス ==================== -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">営業時間とアクセス</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="card">
+        <h3>営業時間</h3>
+        <!-- 営業時間を変更したら、ページ下部のスクリプトの HOURS と、<head> 内の JSON-LD も合わせて更新してください -->
+        <div class="table-scroll">
+          <table class="hours" aria-label="週間の営業時間">
+            <tbody>
+              <tr data-day="1"><th scope="row">月曜日</th><td class="closed">定休日</td></tr>
+              <tr data-day="2"><th scope="row">火曜日</th><td>11:30〜21:00</td></tr>
+              <tr data-day="3"><th scope="row">水曜日</th><td>11:30〜21:00</td></tr>
+              <tr data-day="4"><th scope="row">木曜日</th><td>11:30〜21:00</td></tr>
+              <tr data-day="5"><th scope="row">金曜日</th><td>11:30〜21:00</td></tr>
+              <tr data-day="6"><th scope="row">土曜日</th><td>10:00〜21:30</td></tr>
+              <tr data-day="0"><th scope="row">日曜日</th><td>10:00〜21:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">ラストオーダーは閉店の45分前です。祝日も通常どおり営業しています。</p>
+      </div>
+      <div class="card">
+        <h3>アクセス</h3>
+        <p class="addr">〒152-0004 東京都目黒区鷹番2-14-8 1階</p>
+        <p class="small-note" style="margin-top:0">電話 <a href="tel:+81312345678">03-1234-5678</a></p>
+        <ul class="visit-list">
+          <li><b>電車</b>東急東横線「学芸大学駅」東口から徒歩6分</li>
+          <li><b>バス</b>「鷹番二丁目」バス停から徒歩2分</li>
+          <li><b>駐車場</b>専用駐車場はありません。近くのコインパーキングをご利用ください。店頭に駐輪スペースがあります</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://maps.google.com/?q=東京都目黒区鷹番2-14-8" target="_blank" rel="noopener">Google マップで見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: ご予約 ==================== -->
+<section class="reserve" id="reserve">
+  <div class="wrap reserve-grid">
+    <div>
+      <h2 class="sec-title">いい席を、<wbr>ご用意してお待ちしています</h2>
+      <p class="sec-lead">フォームを送信していただくと、営業時間内にお電話または LINE で確定のご連絡をします。6名様以上や貸切のご相談は、お電話でどうぞ。</p>
+      <div class="quick">
+        <a class="btn btn-light" href="tel:+81312345678">電話で予約する 03-1234-5678</a>
+        <!-- メッセージボタン：LINE 公式アカウントのリンクは https://line.me/R/ti/p/@ のあとにご自身の LINE ID を入れます。
+             Instagram の DM（https://ig.me/m/yourhandle）に変えることもできます。フッターのリンクも合わせて変更してください -->
+        <a class="btn btn-light" href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener">LINE で予約する</a>
+      </div>
+    </div>
+    <!-- このフォームは Formspree を使っています（無料プランで月50件まで受信できます）：
+         1. https://formspree.io に登録し、新しいフォームを作成します
+         2. エンドポイント URL からフォーム ID（例：xyzabcd）をコピーします
+         3. 下の action にある your-form-id をその ID に置き換えると、予約がメールで届くようになります -->
+    <form class="form" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="field"><label for="f-name">お名前 <span>*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-tel">電話番号 <span>*</span></label><input id="f-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="090-1234-5678" required></div>
+      <div class="field pair"><label for="f-date">日にち <span>*</span></label><input id="f-date" name="date" type="date" required></div>
+      <div class="field pair"><label for="f-time">時間 <span>*</span></label>
+        <select id="f-time" name="time" required>
+          <option value="">時間を選んでください</option>
+          <option>10:00（土日のみ）</option><option>11:30</option><option>12:30</option><option>13:30</option>
+          <option>17:30</option><option>18:30</option><option>19:30</option>
+        </select></div>
+      <div class="field full"><label for="f-people">人数 <span>*</span></label>
+        <select id="f-people" name="party_size" required>
+          <option value="">人数を選んでください</option>
+          <option>1名</option><option>2名</option><option>3名</option><option>4名</option><option>5名</option><option>6名以上（お電話で確認します）</option>
+        </select></div>
+      <div class="field full"><label for="f-note">ご要望</label><textarea id="f-note" name="notes" placeholder="ベビーチェア希望、誕生日のお祝い、食物アレルギーなど"></textarea></div>
+      <button class="btn btn-primary" type="submit">予約をリクエストする</button>
+      <small>お席はご予約時間から10分間お取り置きします。変更はお電話でお気軽にどうぞ。</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ==================== Section: フッター ==================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>ひより食堂</h2>
+        <p>〒152-0004 東京都目黒区鷹番2-14-8 1階<br>電話 <a href="tel:+81312345678">03-1234-5678</a></p>
+        <div class="social"><a href="#">Instagram</a><a href="https://line.me/R/ti/p/@yourlineid">LINE</a><a href="#">X</a></div>
+      </div>
+      <div>
+        <h2>営業時間</h2>
+        <p>火〜金 11:30〜21:00<br>土日 10:00〜21:30<br>定休日：月曜日</p>
+      </div>
+      <div>
+        <h2>リンク</h2>
+        <p><a href="#menu">メニュー</a><br><a href="#reserve">席を予約する</a><br><a href="#visit">アクセス</a></p>
+      </div>
+    </div>
+    <p class="copy">© <span id="y"></span> ひより食堂</p>
+    <!-- フッターの言語リンク：ヘッダーの lang-switch と同じ内容にします -->
+    <p class="foot-lang">
+      <a href="../en/" hreflang="en" lang="en">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简</a>
+    <a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="../es/" hreflang="es" lang="es">Español</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Section: スマホ下部の固定ボタン ==================== -->
+<div class="sticky-cta">
+  <a href="#reserve" class="btn btn-primary">席を予約する</a>
+  <a href="tel:+81312345678" class="btn btn-ghost" aria-label="03-1234-5678 に電話する">電話</a>
+</div>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// スクロールしたらヘッダーに背景を付ける
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 20);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// ハンバーガーメニュー
+const toggle = document.querySelector('.nav-toggle'), menu = document.getElementById('menu-links');
+const setMenu = open => { menu.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+// ファーストビューの登場アニメーション（.reveal はファーストビューだけに使います）
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// スマホ下部の固定ボタン：ファーストビューの予約ボタンが画面から外れたら表示し、ご予約セクションでは隠します
+const sticky = document.querySelector('.sticky-cta'), seen = new Map();
+const so = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); sticky.classList.toggle('show', ![...seen.values()].some(Boolean)); });
+['.hero-cta', '#reserve'].forEach(q => so.observe(document.querySelector(q)));
+
+// メニューのタブ（矢印キーにも対応）
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const select = (t, focus = true) => {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(t));
+  t.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length]); }
+    if (e.key === 'Home') { e.preventDefault(); select(tabs[0]); }
+    if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1]); }
+  });
+});
+select(tabs[0], false); // JS がないときは 3 つすべて表示し、JS があるときだけタブにします
+
+// 営業中／準備中の表示。お店の所在地のタイムゾーンで判定します（TZ を変更してください）。
+// HOURS の形式：曜日（0 = 日曜日）: [開店, 閉店]（24時間表記）、null = 定休日
+const TZ = 'Asia/Tokyo';
+const HOURS = { 0: ['10:00', '21:30'], 1: null, 2: ['11:30', '21:00'], 3: ['11:30', '21:00'], 4: ['11:30', '21:00'], 5: ['11:30', '21:00'], 6: ['10:00', '21:30'] };
+const DAYS = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
+const toMin = s => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const fmt = s => s;
+const now = new Date(new Date().toLocaleString('en-US', { timeZone: TZ }));
+const day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes(), today = HOURS[day];
+const status = document.getElementById('status');
+let text;
+if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) {
+  status.classList.add('is-open');
+  text = `<b>営業中</b>　本日は${fmt(today[1])}まで`;
+} else {
+  let d = 0;
+  if (today && mins < toMin(today[0])) d = 0;
+  else do { d++; } while (!HOURS[(day + d) % 7]);
+  const nd = (day + d) % 7, when = d === 0 ? '本日' : d === 1 ? '明日' : DAYS[nd];
+  text = `<b>準備中</b>　${when}${fmt(HOURS[nd][0])}から営業します`;
+}
+status.querySelector('span').innerHTML = text;
+const row = document.querySelector(`.hours tr[data-day="${day}"]`); if (row) row.classList.add('today');
+
+// 予約日に過去の日付を選べないようにする
+const pad = n => String(n).padStart(2, '0');
+document.getElementById('f-date').min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+<p class="preview-note">テンプレートのサンプルです。店名・人物・口コミ・数値・写真はすべて架空のものです。お店の情報と写真に差し替えてご利用ください（テンプレートには写真は含まれません）。</p>
+</body>
+</html>

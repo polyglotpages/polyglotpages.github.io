@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOU Hair Studio | Hair Salon in Los Angeles</title>
+<meta name="description" content="SOU Hair Studio is a three-chair salon in Los Angeles. Clear prices for cuts, color, perms and treatments. Pick your stylist when you book, and we agree on the plan and the price before we start.">
+<meta property="og:title" content="SOU Hair Studio | Hair Salon in Los Angeles">
+<meta property="og:description" content="Talk first. Cut second. See prices, stylists and recent work, then book on WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ECEAE6">
+<!-- Language versions (SEO): after launch, replace each href with a full URL, e.g. https://www.yourbusiness.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<!-- Sample content — replace before going live (name, phone, address, hours and prices are fictional) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "SOU Hair Studio",
+  "telephone": "+1-555-012-3456",
+  "url": "https://example.com/",
+  "priceRange": "$40–280",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "418 Alder Street, Suite 2",
+    "addressLocality": "Los Angeles",
+    "addressRegion": "CA",
+    "postalCode": "90012",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "11:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   THEME SETTINGS: change colours and fonts for the whole site here
+   ============================================================ */
+:root {
+  --brand: #191817;          /* Brand colour: near-black (primary button, footer background) */
+  --brand-ink: #F6F5F2;      /* Text colour on top of the brand colour */
+  --brand-soft: #383532;     /* Primary button background on hover */
+  --bg: #ECEAE6;             /* Page background: pale concrete grey */
+  --surface: #F6F5F2;        /* Surface colour: header, menus, booking band (a greyish white) */
+  --text: #191817;           /* Main text */
+  --muted: #57534E;          /* Secondary text (passes AA on both the background and the surface colour) */
+  --line: #D3D0CA;           /* 1px rules and borders */
+  --accent: #6F5F7A;         /* Dusty mauve: the only accent, used for the current-language and “Today” underlines and the lookbook scrollbar */
+  --studio: #CBC8C2;         /* Placeholder art: light grey of the studio backdrop */
+  --studio-deep: #A5A19A;    /* Placeholder art: backdrop shadows, concrete wall */
+  --tone: #DDD8D1;           /* Placeholder art: skin and light clothing (the highlights of a black-and-white photo) */
+  --shadow: 0 16px 40px -24px color-mix(in srgb, var(--text) 35%, transparent); /* The only shadow on the site, very soft (dropdown menus) */
+  --radius: 6px;             /* Corner radius for large elements (images, menus) */
+  --radius-sm: 4px;          /* Corner radius for small elements (buttons, menu items) */
+  --font-heading: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; /* Heading font (same family as body text; hierarchy comes from size) */
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;    /* Body font */
+  --fs-sm: .875rem;          /* Type size: small (times, notes) */
+  --fs-body: 1rem;           /* Type size: body */
+  --fs-lg: 1.25rem;          /* Type size: service names, small headings */
+  --fs-h3: clamp(1.5rem, 2.4vw, 2rem);     /* Type size: h3 */
+  --fs-h2: clamp(2rem, 4.4vw, 3.5rem);     /* Type size: h2 and the large price figures */
+  --fs-h1: clamp(2.75rem, 7.2vw, 6rem);    /* Type size: hero headline */
+  --header-h: 72px;          /* Header height */
+  --bar-h: 73px;            /* Height of the fixed bottom bar on mobile (body leaves the same space) */
+  --gutter: 1.25rem;         /* Page side margin (mobile) */
+  --section-y: clamp(4rem, 11vw, 9rem);    /* Vertical padding of each section */
+  --max: 1200px;             /* Maximum content width */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: calc(var(--header-h) + 16px); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.65 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; line-height: 1.25; letter-spacing: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
+p, li, dd, figcaption { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius-sm); }
+.wrap { width: min(100% - var(--gutter) * 2, var(--max)); margin-inline: auto; }
+section { padding-block: var(--section-y); }
+h2 { font-size: var(--fs-h2); letter-spacing: -.01em; }
+.lead { color: var(--muted); max-width: 32em; }
+.num { font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Skip to main content (appears when keyboard users press Tab) */
+.skip { position: fixed; left: 1rem; top: .75rem; z-index: 100; padding: .6rem 1rem; border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.skip:hover { background: var(--brand-soft); }
+.skip:active { opacity: .85; }
+main:focus { outline: none; }
+
+/* ---------- Buttons: solid for the main action only; others use an outline or an underlined link ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.5rem; border-radius: var(--radius-sm); font: 500 var(--fs-body)/1.3 var(--font-body); border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: var(--brand-soft); }
+.btn:active { transform: translateY(1px); }
+a:not(.btn):active { opacity: .7; }
+.btn-ghost { border-color: color-mix(in srgb, var(--text) 60%, transparent); color: var(--text); background: transparent; }
+.btn-ghost:hover { border-color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.text-link { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Header ---------- */
+html:not(.js) .site-header { background: var(--surface); border-bottom-color: var(--line); }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
+.site-header.scrolled { background: var(--surface); border-bottom-color: var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1rem; }
+.logo { display: inline-flex; align-items: center; min-height: 44px; font: 500 1.375rem/1 var(--font-heading); }
+.logo span { margin-inline-end: .25em; }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: .9375rem; }
+.nav-links a { white-space: nowrap; }
+.nav-links a:not(.btn) { color: var(--muted); transition: color .2s; }
+.nav-links a:not(.btn):hover { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+.nav-links .btn { min-height: 40px; padding: .5rem 1.1rem; font-size: .9375rem; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .2s; }
+.menu-btn:hover { border-color: var(--text); }
+.menu-btn:active { transform: translateY(1px); }
+.menu-btn span { display: block; width: 18px; height: 1.5px; margin: 4px auto; background: currentColor; transition: transform .3s, opacity .3s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+@media (max-width: 760px) {
+  :root { --header-h: 64px; }
+  .js .menu-btn { display: block; }
+  .js .nav-links { position: absolute; top: var(--header-h); left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .js .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+  .js .nav-links a:not(.btn) { padding: .75rem 1rem; border-radius: var(--radius-sm); color: var(--text); }
+  .js .nav-links .btn { margin-top: .5rem; min-height: 48px; }
+  /* Without JS: the menu is shown as a row of links that can wrap */
+  html:not(.js) .site-header { position: sticky; top: 0; }
+  html:not(.js) .nav { height: auto; flex-wrap: wrap; padding-block: .75rem; }
+  html:not(.js) .nav-links { flex-wrap: wrap; gap: .25rem 1rem; }
+  html:not(.js) .nav-links a:not(.btn) { padding-block: .5rem; }
+  html:not(.js) .hero { padding-top: 0; }
+}
+
+/* ---------- Placeholder art ----------
+   Each image slot has its own class. To use a photo, change that class and delete its ::before / ::after.
+   If you switch to img tags, add width and height; give the hero image fetchpriority="high" and the others loading="lazy".
+   Drawn as black-and-white studio shots: hairstyles from behind, soft-focus stylist portraits. */
+.img { position: relative; overflow: hidden; background-color: var(--studio); }
+
+/* Replace with a photo: .img-hero { background: url(images/hero.jpg) center/cover; }
+   Suggested ratio 4:5 portrait: a hairstyle from behind or three-quarter back, grey backdrop, no face
+   Replace with a photo: .img-l1 { background: url(images/look-1.jpg) center/cover; } (same for .img-l2 to .img-l6)
+   Suggested ratio 3:4 portrait: one hairstyle per photo, from behind or three-quarter back */
+:is(.img-hero, [class*="img-l"]) {
+  --hair: color-mix(in srgb, var(--text) 86%, var(--studio));
+  --cloth: color-mix(in srgb, var(--surface) 50%, var(--studio-deep));
+  background:
+    /* Shade along the bottom, shoulders and top */
+    linear-gradient(0deg, color-mix(in srgb, var(--text) 26%, transparent), transparent 42%),
+    radial-gradient(50% 39% at 50% 105%, var(--cloth) 97%, transparent 100%),
+    /* Nape, soft light from the upper left, grey backdrop */
+    linear-gradient(90deg, var(--studio-deep) -70%, var(--tone) 50%) 50% 62% / 13% 34% no-repeat,
+    radial-gradient(85% 60% at 18% 12%, color-mix(in srgb, var(--surface) 45%, transparent), transparent 100%),
+    linear-gradient(180deg, var(--studio), var(--studio-deep));
+}
+/* Shadow cast on the backdrop */
+:is(.img-hero, [class*="img-l"])::before { content: ""; position: absolute; left: 44%; top: 12%; width: 44%; height: 52%; filter: blur(10px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--text) 16%, transparent), transparent); }
+/* Hair: width, height and shape come from --hw / --ht / --hh / --hr; --hd holds the detail */
+:is(.img-hero, [class*="img-l"])::after { content: ""; position: absolute; left: calc(50% - var(--hw, 38%) / 2); top: var(--ht, 18%); width: var(--hw, 38%); height: var(--hh, 36%); border-radius: var(--hr, 50% 50% 12% 12% / 56% 56% 7% 7%); filter: blur(1px);
+  background:
+    var(--hd, none),
+    radial-gradient(60% 36% at 46% 4%, transparent 58%, color-mix(in srgb, var(--tone) 28%, transparent) 76%, transparent 96%),
+    linear-gradient(90deg, color-mix(in srgb, var(--hair) 72%, var(--text)), var(--hair) 24%, color-mix(in srgb, var(--hair) 94%, var(--tone)) 40%, var(--hair) 63%, color-mix(in srgb, var(--hair) 64%, var(--text))); }
+/* Hero: chin-length bob with a blunt hem */
+.img-hero { --hw: 42%; --ht: 17%; --hh: 43%; }
+/* 1 Long waves: lighter hair, curls stacked so the outline ripples left and right */
+.img-l1 { --hair: color-mix(in srgb, var(--text) 54%, var(--studio)); --hw: 37%; --ht: 16%; --hh: 62%; --hr: 50% 50% 16% 16% / 30% 30% 7% 7%;
+  --a: radial-gradient(70% 100% at 50% 0, transparent 60%, color-mix(in srgb, var(--tone) 32%, transparent) 80%, transparent 99%);
+  --hd: var(--a) 20% 40% / 84% 14% no-repeat, var(--a) 80% 54% / 84% 14% no-repeat, var(--a) 20% 68% / 84% 14% no-repeat, var(--a) 80% 82% / 84% 14% no-repeat, var(--a) 30% 96% / 78% 14% no-repeat; }
+.img-l1::before { left: 28.5%; top: 36%; width: 43%; height: 45%; filter: blur(1px); --w: radial-gradient(closest-side, var(--hair) 90%, transparent 100%);
+  background: var(--w) 0 0 / 22% 24%, var(--w) 100% 16% / 22% 24%, var(--w) 0 38% / 22% 24%, var(--w) 100% 56% / 22% 24%, var(--w) 0 76% / 22% 24%, var(--w) 100% 94% / 22% 22%, var(--w) 30% 100% / 30% 14%, var(--w) 68% 100% / 26% 12%;
+  background-repeat: no-repeat; }
+/* 2 Short bob: the nape shows */
+.img-l2 { --hw: 36%; --ht: 21%; --hh: 31%; --hr: 50% 50% 22% 22% / 58% 58% 14% 14%; }
+/* 3 Men’s fade: dark on top, lighter below, a clean line at the nape, ears showing; black top */
+.img-l3 { --cloth: color-mix(in srgb, var(--text) 80%, var(--studio)); --hw: 31%; --ht: 19%; --hh: 35%; --hr: 50% 50% 38% 38% / 48% 48% 28% 28%;
+  --hd: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--tone) 46%, transparent) 64% 100%); }
+.img-l3::before { left: 31.6%; top: 32.5%; width: 36.8%; height: 9.5%; filter: blur(.6px); --e: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 74%, var(--studio-deep)) 92%, transparent 100%);
+  background: var(--e) 0 0 / 15% 100% no-repeat, var(--e) 100% 0 / 15% 100% no-repeat; }
+/* 4 Fine highlights: a few light strands over dark hair */
+.img-l4 { --hw: 38%; --ht: 17%; --hh: 53%; --hr: 50% 50% 14% 14% / 40% 40% 6% 6%; --c: color-mix(in srgb, var(--tone) 36%, transparent);
+  --hd: linear-gradient(90deg, transparent 11%, var(--c) 14%, transparent 18% 33%, var(--c) 37%, transparent 40% 60%, var(--c) 64%, transparent 69% 81%, var(--c) 84%, transparent 87%) 0 100% / 100% 76% no-repeat; }
+/* 5 Long and straight: blunt ends, one horizontal band of shine */
+.img-l5 { --hair: color-mix(in srgb, var(--text) 94%, var(--studio)); --hw: 35%; --ht: 16%; --hh: 63%; --hr: 50% 50% 5% 5% / 30% 30% 2% 2%;
+  --hd: linear-gradient(180deg, transparent 34%, color-mix(in srgb, var(--tone) 24%, transparent) 42%, transparent 52%); }
+/* 6 Low braid: hair gathered at the back, a braid that tapers to a small tail */
+.img-l6 { --hair: color-mix(in srgb, var(--text) 66%, var(--studio)); --hw: 33%; --ht: 19%; --hh: 33%; --hr: 50% 50% 48% 48% / 52% 52% 48% 48%; }
+.img-l6::before { left: 45.5%; top: 47%; width: 9%; height: 37%; filter: blur(.6px); clip-path: polygon(0 0, 100% 0, 72% 82%, 90% 100%, 10% 100%, 28% 82%);
+  background:
+    linear-gradient(var(--text), var(--text)) 0 82% / 100% 3.5% no-repeat,
+    repeating-linear-gradient(38deg, transparent 0 7%, color-mix(in srgb, var(--text) 45%, transparent) 7% 9.5%) 0 0 / 50% 81% no-repeat,
+    repeating-linear-gradient(-38deg, transparent 0 7%, color-mix(in srgb, var(--text) 45%, transparent) 7% 9.5%) 100% 0 / 50% 81% no-repeat,
+    var(--hair); }
+
+/* Replace with a photo: .img-s1 { background: url(images/stylist-1.jpg) center/cover; } (same for .img-s2 and .img-s3)
+   Suggested ratio 4:5 half-length portrait: grey backdrop, black top, person centred, a little room above the head */
+:is(.img-s1, .img-s2, .img-s3) { aspect-ratio: 4 / 5; border-radius: var(--radius); --hair: color-mix(in srgb, var(--text) 80%, var(--studio)); --skin: color-mix(in srgb, var(--tone) 64%, var(--studio-deep));
+  background: linear-gradient(0deg, color-mix(in srgb, var(--text) 24%, transparent), transparent 40%), radial-gradient(80% 56% at 22% 12%, color-mix(in srgb, var(--surface) 55%, transparent), transparent 100%), linear-gradient(180deg, var(--studio), var(--studio-deep)); }
+/* Head and neck: soft-focus ovals (no facial features). --back is the hair behind the head, --fringe the fringe */
+:is(.img-s1, .img-s2, .img-s3)::before { content: ""; position: absolute; left: calc(var(--hx, 44%) - 21%); top: 13%; width: 42%; height: 55%; filter: blur(5px);
+  background:
+    var(--fringe, radial-gradient(46% 20% at 45% 21%, var(--hair) 74%, transparent 100%)),
+    radial-gradient(33% 28% at 54% 41%, var(--skin) 76%, transparent 100%),
+    linear-gradient(var(--skin), var(--skin)) 58% 96% / 25% 40% no-repeat,
+    var(--back, none); }
+/* Black top: body turned slightly, one shoulder higher than the other */
+:is(.img-s1, .img-s2, .img-s3)::after { content: ""; position: absolute; left: calc(var(--hx, 44%) - 52%); width: 104%; top: 61%; bottom: -4%; filter: blur(4px);
+  background:
+    radial-gradient(9% 17% at 53% 8%, var(--skin) 88%, transparent 100%),
+    radial-gradient(34% 84% at 70% 100%, var(--text) 95%, transparent 100%),
+    radial-gradient(42% 100% at 36% 104%, var(--text) 95%, transparent 100%); }
+/* 1 Shoulder-length hair, figure left of centre */
+.img-s1 { --back: radial-gradient(48% 47% at 48% 46%, var(--hair) 88%, transparent 100%); }
+/* 2 Short hair, mirrored, light from the right */
+.img-s2 { --hx: 54%; --skin: var(--tone); --fringe: radial-gradient(33% 9% at 50% 15%, var(--hair) 70%, transparent 100%); --back: radial-gradient(39% 23% at 51% 27%, var(--hair) 88%, transparent 100%); }
+.img-s2::before, .img-s2::after { transform: scaleX(-1); }
+/* 3 Chin-length bob, lighter hair, figure right of centre */
+.img-s3 { --hx: 57%; --hair: color-mix(in srgb, var(--text) 58%, var(--studio)); --back: radial-gradient(49% 34% at 49% 37%, var(--hair) 90%, transparent 100%); }
+
+/* Replace with a photo: .img-shop { background: url(images/shop.jpg) center/cover; }
+   Suggested ratio 3:2 landscape: the mirrors and chairs inside the salon, no people */
+.img-shop { aspect-ratio: 3 / 2; border-radius: var(--radius);
+  background:
+    /* Shelf under the mirrors, window light on the floor, patches on the concrete wall, and the floor */
+    linear-gradient(color-mix(in srgb, var(--text) 62%, var(--studio)), color-mix(in srgb, var(--text) 62%, var(--studio))) 50% 56.7% / 84% 1.2% no-repeat,
+    linear-gradient(108deg, transparent 8%, color-mix(in srgb, var(--surface) 40%, transparent) 20% 34%, transparent 48%) 0 100% / 100% 22% no-repeat,
+    linear-gradient(0deg, color-mix(in srgb, var(--text) 18%, transparent), transparent 22%),
+    radial-gradient(50% 60% at 12% 30%, color-mix(in srgb, var(--surface) 35%, transparent), transparent 100%),
+    radial-gradient(40% 50% at 86% 20%, color-mix(in srgb, var(--text) 10%, transparent), transparent 100%),
+    linear-gradient(180deg, var(--studio) 0 78%, color-mix(in srgb, var(--studio-deep) 82%, var(--text)) 78%); }
+/* Three mirrors and three black chairs: back, armrests, seat, post and base */
+.img-shop::before { content: ""; position: absolute; left: 11%; width: 78%; top: 0; bottom: 0; --k: color-mix(in srgb, var(--text) 78%, var(--studio));
+  background:
+    linear-gradient(98deg, transparent 39%, var(--text) 39% 60%, transparent 60%) 0 66.5% / 33.334% 12.5% repeat-x,
+    linear-gradient(90deg, transparent 30%, var(--k) 30% 70%, transparent 70%) 0 70.2% / 33.334% 1% repeat-x,
+    linear-gradient(90deg, transparent 32%, var(--text) 32% 68%, transparent 68%) 0 74.6% / 33.334% 3.5% repeat-x,
+    linear-gradient(90deg, transparent 48.5%, var(--k) 48.5% 51.5%, transparent 51.5%) 0 83.9% / 33.334% 10% repeat-x,
+    linear-gradient(90deg, transparent 37%, var(--k) 37% 63%, transparent 63%) 0 86.7% / 33.334% 1.4% repeat-x,
+    linear-gradient(90deg, transparent 27%, var(--surface) 27%, var(--studio) 73%, transparent 73%) 0 18.3% / 33.334% 40% repeat-x,
+    linear-gradient(90deg, transparent 25%, var(--text) 25% 75%, transparent 75%) 0 17.2% / 33.334% 42% repeat-x; }
+/* Two pendant lights between the mirrors */
+.img-shop::after { content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(closest-side, var(--surface) 92%, transparent 100%) 36.6% 16.2% / 3% 4.5%, radial-gradient(closest-side, var(--surface) 92%, transparent 100%) 63.4% 16.2% / 3% 4.5%,
+    linear-gradient(var(--text), var(--text)) 37.1% 0 / .25% 16%, linear-gradient(var(--text), var(--text)) 63.1% 0 / .25% 16%;
+  background-repeat: no-repeat; }
+
+/* ---------- Hero: large type on the left, a portrait photo bleeding off the right edge ---------- */
+.hero { padding: var(--header-h) 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, calc(var(--max) * .56)) minmax(0, calc(var(--max) * .44)) minmax(var(--gutter), 1fr); }
+.hero-text { grid-column: 2; align-self: center; padding-block: 3rem; padding-inline-end: clamp(1.5rem, 4vw, 4rem); }
+.hero h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -.02em; }
+.hero-sub { color: var(--muted); margin-top: clamp(1.5rem, 3vw, 2rem); max-width: 26em; font-size: clamp(1rem, 1.3vw, 1.125rem); }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.hero-cta .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.img-hero { grid-column: 3 / -1; height: clamp(520px, calc(100svh - var(--header-h)), 820px); }
+/* Tablet widths: the hero image keeps 4:5 */
+@media (min-width: 761px) and (max-width: 1000px) { .img-hero { height: auto; aspect-ratio: 4 / 5; align-self: center; } }
+@media (max-width: 760px) {
+  .hero-grid { display: block; }
+  .hero-text { padding: 2rem var(--gutter); }
+  .img-hero { height: auto; aspect-ratio: 4 / 5; margin-inline-start: var(--gutter); }
+}
+
+/* ---------- Price list: a list in large type (the centrepiece of this page) ---------- */
+.price-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); column-gap: clamp(2rem, 6vw, 6rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.price-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); column-gap: clamp(2rem, 6vw, 6rem); padding-top: 1.5rem; padding-bottom: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--text); align-items: baseline; }
+.price-group h3 { font-size: var(--fs-h3); }
+.price-group li { display: grid; grid-template-columns: minmax(0, 1fr) 6rem clamp(11rem, 22vw, 16rem); column-gap: 1.5rem; align-items: baseline; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.price-group li:first-child { padding-top: 0; }
+.price-group li:last-child { border-bottom: 0; }
+.p-name { font-size: var(--fs-lg); line-height: 1.4; }
+.p-time { color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.p-amt { font: 500 var(--fs-h2)/1.1 var(--font-heading); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.p-amt small { font: 400 var(--fs-sm)/1 var(--font-body); color: var(--muted); }
+.p-amt small:first-child { margin-inline-end: .4em; }
+.p-amt small:last-child { margin-inline-start: .4em; }
+.price-extra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); column-gap: clamp(2rem, 6vw, 6rem); padding-top: 1.5rem; border-top: 1px solid var(--text); font-size: .9375rem; }
+.price-extra h3 { font: 500 var(--fs-body)/1.8 var(--font-body); }
+.price-extra dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 1.5rem; }
+.price-extra dt { color: var(--muted); }
+.price-extra dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .price-head, .price-group, .price-extra { grid-template-columns: minmax(0, 1fr); }
+  .price-head { row-gap: .75rem; }
+  .price-group { padding-top: 1rem; padding-bottom: 1.5rem; }
+  .price-group h3 { margin-bottom: 1rem; }
+  .price-group li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding-block: .75rem; }
+  .p-name { grid-column: 1; grid-row: 1; font-size: 1.0625rem; }
+  .p-time { grid-column: 1; grid-row: 2; }
+  .p-amt { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .price-extra h3 { margin-bottom: .5rem; }
+}
+@media (max-width: 480px) { .price-extra dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .price-extra dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .25rem; } }
+
+/* ---------- Stylists: portrait photos, each with its own booking button ---------- */
+.sty-head { max-width: 36em; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.sty-head p { margin-top: 1rem; }
+.sty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); }
+.sty { display: grid; grid-template-rows: auto 1fr auto; row-gap: 1.5rem; }
+.sty h3 { font-size: var(--fs-h3); }
+.sty-role { color: var(--muted); font-size: var(--fs-sm); }
+.sty dl { margin-top: 1rem; font-size: .9375rem; }
+.sty dl > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--line); }
+.sty dt { color: var(--muted); }
+.sty .btn { justify-self: start; }
+@media (max-width: 860px) {
+  .sty dl > div { display: block; padding-block: .5rem; }
+  .sty dt { font-size: var(--fs-sm); line-height: 1.5; }
+  .sty .btn { justify-self: stretch; padding-inline: .75rem; text-align: center; }
+}
+@media (max-width: 640px) {
+  .sty-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .sty { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; column-gap: 1.25rem; row-gap: 1rem; align-items: start; }
+  .sty .btn { grid-column: 1 / -1; }
+}
+
+/* ---------- Lookbook: a gallery that scrolls sideways (CSS scroll-snap, no JS needed)----------
+   Scrolls by touch, Shift + wheel or arrow keys; with JS, desktop also gets previous and next buttons. */
+.look { padding-bottom: calc(var(--section-y) - 1rem); }
+.look-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.look-hint { color: var(--muted); font-size: var(--fs-sm); }
+.look-tools { display: flex; align-items: center; gap: 1.5rem; }
+.look-nav { display: flex; gap: .5rem; }
+html:not(.js) .look-nav { display: none; }
+.look-nav button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, var(--text) 60%, transparent); border-radius: var(--radius-sm); background: transparent; color: var(--text); cursor: pointer; transition: background-color .2s, border-color .2s, opacity .2s; }
+.look-nav button:hover { border-color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.look-nav button:active { transform: translateY(1px); }
+/* At either end: aria-disabled, not disabled, so keyboard focus stays put */
+.look-nav button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.look-nav svg { width: 18px; height: 18px; }
+.look-scroll { position: relative; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 1rem;
+  scroll-padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); scrollbar-width: thin; scrollbar-color: var(--accent) var(--line); }
+.look-list { display: flex; gap: clamp(1rem, 2vw, 1.5rem); width: max-content; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); }
+.look-scroll:focus-visible { outline-offset: -2px; }
+.look-scroll li { flex: 0 0 clamp(14rem, 23vw, 19rem); scroll-snap-align: start; }
+.look-scroll .img { aspect-ratio: 3 / 4; border-radius: var(--radius); }
+.look-scroll figcaption { margin-top: .75rem; font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; }
+.look-scroll figcaption b { display: block; font-size: var(--fs-body); font-weight: 500; color: var(--text); }
+@media (prefers-reduced-motion: no-preference) { .look-scroll { scroll-behavior: smooth; } }
+@media (max-width: 760px) { .look-nav { display: none; } .look-scroll li { flex-basis: 56vw; } }
+
+/* ---------- First visit and questions ---------- */
+.first-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 8vw, 8rem); align-items: start; }
+.first-grid h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.steps li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.step-no { grid-row: span 2; font: 500 var(--fs-h3)/1.2 var(--font-heading); font-variant-numeric: tabular-nums; }
+.steps h3 { font: 500 var(--fs-lg)/1.4 var(--font-heading); }
+.steps p { color: var(--muted); margin-top: .25rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding-block: 1rem; cursor: pointer; list-style: none; font-size: var(--fs-lg); font-weight: 500; line-height: 1.4; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: .5em; height: .5em; margin-inline: .25rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.faq summary:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.faq summary:active { opacity: .7; }
+.faq details p { color: var(--muted); padding-bottom: 1.5rem; max-width: 34em; }
+@media (max-width: 860px) { .first-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+
+/* ---------- Hours and location ---------- */
+.visit-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.visit h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.hours > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .75rem; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.hours > div:last-child { border-bottom: 1px solid var(--line); }
+.hours dt em { font-style: normal; font-size: var(--fs-sm); margin-inline-start: .5rem; border-bottom: 2px solid var(--accent); }
+.hours .today { font-weight: 500; }
+.hours .off dd { color: var(--muted); }
+.visit-note { margin-top: 1rem; font-size: var(--fs-sm); color: var(--muted); }
+.visit-addr { margin-top: 1.5rem; max-width: 30em; }
+.visit-addr b { display: block; font-size: var(--fs-lg); font-weight: 500; line-height: 1.5; }
+.visit-addr span { color: var(--muted); }
+.visit-links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 1.5rem; }
+.visit-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 860px) { .visit-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .visit-info { order: -1; } }
+
+/* ---------- Booking call to action ---------- */
+.cta { background: var(--surface); border-top: 1px solid var(--line); }
+.cta h2 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -.02em; }
+.cta p { color: var(--muted); margin-top: clamp(1.5rem, 3vw, 2rem); max-width: 30em; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.cta-row .text-link { margin-inline-start: 1rem; min-height: 44px; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  /* Mobile: the fixed bottom bar already has the same booking button, so only the WhatsApp button stays here */
+  .cta .btn-primary { display: none; }
+  .cta-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+  /* The phone number is already in the fixed bottom bar, so it is not repeated here */
+  .cta-row .text-link { display: none; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--brand); color: color-mix(in srgb, var(--brand-ink) 80%, var(--brand)); padding-block: 4.5rem 2rem; font-size: .9375rem; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+.site-footer .logo { color: var(--brand-ink); margin-bottom: .5rem; }
+.site-footer h2 { color: var(--brand-ink); font: 500 var(--fs-body)/1.8 var(--font-body); margin-bottom: .5rem; }
+.foot-grid p a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer a:hover { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 4px; }
+.site-footer :focus-visible { outline-color: var(--brand-ink); }
+.social { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.social a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
+.foot-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--brand-ink) 18%, transparent); font-size: var(--fs-sm); }
+.foot-hours-short { display: none; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .foot-hours { display: none; } .foot-hours-short { display: block; } .site-footer { padding-top: 3rem; } .foot-bottom { margin-top: 2rem; } }
+
+/* ---------- Fixed bottom bar on mobile ---------- */
+.mobile-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem; position: fixed; inset: auto 0 0; z-index: 60; min-height: calc(var(--bar-h) + env(safe-area-inset-bottom)); padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .mobile-bar .btn { padding: .5rem 1rem; }
+  /* The bottom bar stays hidden while the hero button is on screen; without JS it is always shown */
+  .js .mobile-bar { transform: translateY(110%); transition: transform .3s ease; }
+  .js .mobile-bar.show { transform: none; }
+  body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Hero entrance (the only animation on the page) ---------- */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==================== Language switcher (lang-switch) ==================== */
+.nav > .logo { margin-inline-end: auto; flex-shrink: 0; white-space: nowrap; }
+.lang-switch { display: flex; align-items: center; gap: .1rem; flex: none; margin-inline-start: .5rem; padding-inline-start: .6rem; border-inline-start: 1px solid var(--line); font: 400 .8125rem/1 var(--font-body); letter-spacing: normal; }
+.lang-switch a, .foot-lang a { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding-inline: .3rem; border-radius: var(--radius-sm); text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.lang-switch a { color: var(--muted); transition: color .2s, background-color .2s; }
+.lang-switch a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.lang-switch a:active { background: color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-switch a:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 500; text-decoration-line: underline; text-decoration-color: var(--accent); }
+@media (max-width: 760px) {
+  .nav > .lang-switch { order: 1; margin-inline: 0; padding-inline-start: 0; border: 0; }
+  .nav > .menu-btn { order: 2; }
+  .nav > .nav-links { order: 3; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .nav > .nav-links { gap: 1rem; font-size: .875rem; }
+  .nav > .nav-links .btn { padding-inline: .9rem; }
+  .nav > .lang-switch { margin-inline-start: 0; padding-inline-start: .3rem; }
+}
+@media (min-width: 761px) and (max-width: 860px) { .nav > .nav-links { gap: .625rem; font-size: .8125rem; } .nav > .nav-links .btn { font-size: .8125rem; padding-inline: .75rem; } }
+@media (max-width: 400px) { .nav { gap: .5rem; } }
+/* Footer language links */
+.foot-lang { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .75rem; font-size: var(--fs-sm); }
+.foot-lang a:hover { text-decoration: underline; }
+.foot-lang a:active { opacity: .7; }
+.foot-lang a:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 1px; }
+.foot-lang a[aria-current="page"] { font-weight: 500; color: var(--brand-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 50%, var(--brand-ink)); }
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: var(--radius-sm); color: inherit; font-weight: 500; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.lang-menu > summary:active { background: color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../_preview/photos.css">
+<link rel="stylesheet" href="../_preview/preview-note.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ==================== Section: Header ==================== -->
+<!-- Sample content — replace before going live (the salon name is fictional) -->
+<!-- Booking buttons use WhatsApp (https://wa.me/15550123456). You can swap in LINE (https://line.me/R/ti/p/@yourlineid), Messenger (https://m.me/yourpage), Instagram (https://ig.me/m/yourhandle) or your online booking page. -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="SOU Hair Studio, back to top"><span translate="no">SOU Hair Studio</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main menu">
+      <a href="#prices">Prices</a>
+      <a href="#stylists">Stylists</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#first">First visit</a>
+      <a href="#visit">Hours</a>
+      <a href="#stylists" class="btn btn-ghost">Book</a>
+    </nav>
+    <!-- lang-switch: language switcher. To add a language, add a link here and a matching folder -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="en">EN</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ==================== Section: Hero ==================== -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-text reveal">
+      <h1>Talk first.<br>Cut second.</h1>
+      <p class="hero-sub">SOU is a three-chair studio in Los Angeles. Every visit starts with a ten-minute chat, and you hear the price before we begin.</p>
+      <div class="hero-cta">
+        <a href="#stylists" class="btn btn-primary">Book with a stylist</a>
+        <a href="#prices" class="text-link">See prices</a>
+      </div>
+    </div>
+    <div class="img img-hero" role="img" aria-label="Photo placeholder: back view of a chin-length bob, grey backdrop, face not visible"></div>
+  </div>
+</section>
+
+<!-- ==================== Section: Price list ==================== -->
+<!-- Sample content — replace before going live (services, prices and times are fictional). Each row is one <li>; copy or delete rows to change the list -->
+<section id="prices">
+  <div class="wrap">
+    <div class="price-head">
+      <h2>Prices</h2>
+      <p class="lead">Starting prices for short hair. Your stylist confirms the cost and the time before starting.</p>
+    </div>
+    <div class="price-group">
+      <h3>Cut</h3>
+      <ul>
+        <li><span class="p-name">Wash, cut and blow-dry</span><span class="p-time">60 min</span><span class="p-amt"><small>from</small>$75</span></li>
+        <li><span class="p-name">Men’s fade</span><span class="p-time">45 min</span><span class="p-amt"><small>from</small>$55</span></li>
+        <li><span class="p-name">Kids’ cut (12 and under)</span><span class="p-time">30 min</span><span class="p-amt"><small>from</small>$40</span></li>
+      </ul>
+    </div>
+    <div class="price-group">
+      <h3>Color</h3>
+      <ul>
+        <li><span class="p-name">All-over color</span><span class="p-time">2 hr</span><span class="p-amt"><small>from</small>$130</span></li>
+        <li><span class="p-name">Root touch-up</span><span class="p-time">1.5 hr</span><span class="p-amt"><small>from</small>$95</span></li>
+        <li><span class="p-name">Bleach, one round</span><span class="p-time">2.5 hr</span><span class="p-amt"><small>from</small>$160</span></li>
+      </ul>
+    </div>
+    <div class="price-group">
+      <h3>Perm</h3>
+      <ul>
+        <li><span class="p-name">Digital perm</span><span class="p-time">3 hr</span><span class="p-amt"><small>from</small>$220</span></li>
+        <li><span class="p-name">Cold perm</span><span class="p-time">2.5 hr</span><span class="p-amt"><small>from</small>$170</span></li>
+        <li><span class="p-name">Japanese straightening</span><span class="p-time">3.5 hr</span><span class="p-amt"><small>from</small>$280</span></li>
+      </ul>
+    </div>
+    <div class="price-group">
+      <h3>Care</h3>
+      <ul>
+        <li><span class="p-name">Bond-repair treatment</span><span class="p-time">40 min</span><span class="p-amt"><small>from</small>$60</span></li>
+        <li><span class="p-name">Scalp treatment</span><span class="p-time">30 min</span><span class="p-amt"><small>from</small>$50</span></li>
+      </ul>
+    </div>
+    <div class="price-extra">
+      <h3>Add-ons, per service</h3>
+      <dl>
+        <div><dt>Past the shoulders</dt><dd>+$20</dd></div>
+        <div><dt>Past the chest</dt><dd>+$40</dd></div>
+        <div><dt>With director Mika</dt><dd>+$15</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Stylists ==================== -->
+<!-- Sample content — replace before going live (stylist names, experience, schedules and photos are fictional).
+     Each stylist’s booking button can point to their own WhatsApp link -->
+<section id="stylists">
+  <div class="wrap">
+    <div class="sty-head">
+      <h2>Stylists</h2>
+      <p class="lead">Three stylists, each with their own schedule. Pick one when you book and you’ll see the same person every visit.</p>
+    </div>
+    <div class="sty-grid">
+      <article class="sty">
+        <div class="img img-s1" role="img" aria-label="Photo placeholder: portrait of stylist Mika"></div>
+        <div>
+          <h3>Mika Lin</h3>
+          <p class="sty-role">Director, 14 years behind the chair</p>
+          <dl>
+            <div><dt>Known for</dt><dd>Bobs and short cuts with clean lines</dd></div>
+            <div><dt>Works</dt><dd>Tuesday to Saturday</dd></div>
+          </dl>
+        </div>
+        <a href="https://wa.me/15550123456" class="btn btn-ghost" target="_blank" rel="noopener">Book Mika on WhatsApp</a>
+      </article>
+      <article class="sty">
+        <div class="img img-s2" role="img" aria-label="Photo placeholder: portrait of stylist Bo"></div>
+        <div>
+          <h3>Bo Chou</h3>
+          <p class="sty-role">Stylist, 9 years behind the chair</p>
+          <dl>
+            <div><dt>Known for</dt><dd>Men’s fades, short cuts and digital perms</dd></div>
+            <div><dt>Works</dt><dd>Wednesday to Sunday</dd></div>
+          </dl>
+        </div>
+        <a href="https://wa.me/15550123456" class="btn btn-ghost" target="_blank" rel="noopener">Book Bo on WhatsApp</a>
+      </article>
+      <article class="sty">
+        <div class="img img-s3" role="img" aria-label="Photo placeholder: portrait of stylist Yuu"></div>
+        <div>
+          <h3>Yuu Hsu</h3>
+          <p class="sty-role">Stylist, 5 years behind the chair</p>
+          <dl>
+            <div><dt>Known for</dt><dd>Bleach, highlights and long layers</dd></div>
+            <div><dt>Works</dt><dd>Tuesday, Thursday to Sunday</dd></div>
+          </dl>
+        </div>
+        <a href="https://wa.me/15550123456" class="btn btn-ghost" target="_blank" rel="noopener">Book Yuu on WhatsApp</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Lookbook ==================== -->
+<!-- Sample content — replace before going live (looks and stylists are fictional). Each look is one <li>; add or remove as needed -->
+<section class="look" id="lookbook">
+  <div class="wrap look-head">
+    <h2 id="look-h">Lookbook</h2>
+    <div class="look-tools">
+      <p class="look-hint">Scroll sideways for all 6 looks</p>
+      <div class="look-nav">
+        <button type="button" aria-label="Previous" aria-controls="look-scroll" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="Next" aria-controls="look-scroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="look-scroll" id="look-scroll" tabindex="0" role="region" aria-labelledby="look-h">
+  <ul class="look-list">
+    <li><figure><div class="img img-l1" role="img" aria-label="Photo placeholder: back view of long wavy hair"></div><figcaption><b>Long waves</b><span class="sr-only">: </span>Digital perm by Bo</figcaption></figure></li>
+    <li><figure><div class="img img-l2" role="img" aria-label="Photo placeholder: back view of a short cut"></div><figcaption><b>Layered short cut</b><span class="sr-only">: </span>Cut by Mika</figcaption></figure></li>
+    <li><figure><div class="img img-l3" role="img" aria-label="Photo placeholder: back view of a men’s fade"></div><figcaption><b>Men’s fade</b><span class="sr-only">: </span>Cut by Bo</figcaption></figure></li>
+    <li><figure><div class="img img-l4" role="img" aria-label="Photo placeholder: back view of fine highlights"></div><figcaption><b>Fine highlights</b><span class="sr-only">: </span>Bleach and color by Yuu</figcaption></figure></li>
+    <li><figure><div class="img img-l5" role="img" aria-label="Photo placeholder: back view of long straight hair"></div><figcaption><b>Long and straight</b><span class="sr-only">: </span>Straightening by Mika</figcaption></figure></li>
+    <li><figure><div class="img img-l6" role="img" aria-label="Photo placeholder: back view of a low braid"></div><figcaption><b>Low braid</b><span class="sr-only">: </span>Styling by Yuu</figcaption></figure></li>
+  </ul>
+  </div>
+</section>
+
+<!-- ==================== Section: First visit and questions ==================== -->
+<section id="first">
+  <div class="wrap first-grid">
+    <div>
+      <h2>Your first visit</h2>
+      <ol class="steps">
+        <li><span class="step-no" aria-hidden="true">1</span><h3>Pick a stylist and a time</h3><p>Message us on WhatsApp with what you’d like done. Reference photos help.</p></li>
+        <li><span class="step-no" aria-hidden="true">2</span><h3>Talk it through</h3><p>We sit down for ten minutes and agree on the plan, how long it takes and the price.</p></li>
+        <li><span class="step-no" aria-hidden="true">3</span><h3>Learn to style it</h3><p>Before you leave, we show you how to dry and style it at home.</p></li>
+      </ol>
+    </div>
+    <div class="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>How long does color or a perm take?</summary>
+        <p>Color takes 2 to 3 hours and a perm 3 to 4. Bleach adds more. We’ll tell you the likely finish time when you book.</p>
+      </details>
+      <details>
+        <summary>What if I need to reschedule or cancel?</summary>
+        <p>Message us on WhatsApp by the day before. After two same-day cancellations, we ask for a deposit on future bookings.</p>
+      </details>
+      <details>
+        <summary>Do you cut kids’ hair?</summary>
+        <p>Yes. Kids 12 and under get the kids’ price. Weekday afternoons are the quietest time to come.</p>
+      </details>
+      <details>
+        <summary>Can I come in just to ask questions?</summary>
+        <p>Yes. If you’d like to think it over after the chat, there’s no charge.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Hours and location ==================== -->
+<!-- Sample content — replace before going live (address, phone and hours are fictional).
+     data-days lists the weekdays (0 = Sunday, 1 = Monday … 6 = Saturday) and is used to mark “Today” -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <div class="img img-shop" role="img" aria-label="Photo placeholder: the salon interior with a concrete wall, three mirrors and black chairs, no people"></div>
+      <p class="visit-addr"><b>418 Alder Street, Suite 2<br>Los Angeles, CA 90012</b><span>Street parking on Alder, and a paid lot around the corner. We speak English, Mandarin and Cantonese.</span></p>
+    </div>
+    <div class="visit-info">
+      <h2>Hours and location</h2>
+      <dl class="hours" id="hours">
+        <div data-days="2,3,4,5"><dt>Tuesday to Friday</dt><dd>11 am–8 pm</dd></div>
+        <div data-days="6"><dt>Saturday</dt><dd>10 am–7 pm</dd></div>
+        <div data-days="0"><dt>Sunday</dt><dd>10 am–6 pm</dd></div>
+        <div class="off" data-days="1"><dt>Monday</dt><dd>Closed</dd></div>
+      </dl>
+      <p class="visit-note">Last appointments: cuts one hour before closing, color and perms three hours before.</p>
+      <div class="visit-links">
+        <a href="https://maps.google.com/?q=418+Alder+Street,+Los+Angeles,+CA+90012" class="text-link" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a href="tel:+15550123456" class="text-link num">Call (555) 012-3456</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Section: Booking call to action ==================== -->
+<!-- Sample content — replace before going live (the phone number is fictional) -->
+<section class="cta" id="book">
+  <div class="wrap">
+    <h2>Ready when<br>you are.</h2>
+    <p>Not sure who to book with? Tell us what you’d like done and when you’re free, and we’ll set it up.</p>
+    <div class="cta-row">
+      <a href="#stylists" class="btn btn-primary">Book with a stylist</a>
+      <a href="https://wa.me/15550123456" class="btn btn-ghost" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <a href="tel:+15550123456" class="text-link">(555) 012-3456</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== Section: Footer ==================== -->
+<!-- Sample content — replace before going live (name, address and phone are fictional) -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span translate="no">SOU Hair Studio</span></div>
+        <p>418 Alder Street, Suite 2, Los Angeles, CA 90012<br>Phone: <a href="tel:+15550123456">(555) 012-3456</a></p>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <p class="foot-hours-short">Open Tuesday to Sunday, closed Monday</p>
+        <p class="foot-hours">Tuesday to Friday <span class="nw">11 am–8 pm</span><br>Saturday <span class="nw">10 am–7 pm</span><br>Sunday <span class="nw">10 am–6 pm</span><br>Closed Monday</p>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <div class="social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="https://wa.me/15550123456" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="y">2026</span> SOU Hair Studio</span>
+    </div>
+    <!-- Footer language links: same set as the header lang-switch -->
+    <p class="foot-lang">
+      <a href="../en/" hreflang="en" lang="en" aria-current="page">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简</a>
+    <a href="../ja/" hreflang="ja" lang="ja">日本語</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Section: Fixed bottom bar on mobile ==================== -->
+<!-- Sample content — replace before going live (the phone number is fictional) -->
+<div class="mobile-bar">
+  <a href="tel:+15550123456" class="btn btn-ghost">Call</a>
+  <a href="#stylists" class="btn btn-primary">Book with a stylist</a>
+</div>
+
+<script>
+// Interface text (change only this when translating)
+const T = { today: 'Today', openMenu: 'Open menu', closeMenu: 'Close menu' };
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// Header background on scroll
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+// Hamburger menu (closes on link click or Esc)
+const menuBtn = document.querySelector('.menu-btn');
+const links = document.getElementById('nav-links');
+const setMenu = open => {
+  links.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? T.closeMenu : T.openMenu);
+};
+menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+// Hours: mark today. Set TZ to the salon’s time zone (e.g. 'America/Los_Angeles', 'America/New_York')
+const TZ = 'America/Los_Angeles';
+const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short' }).format(new Date()));
+document.querySelectorAll('#hours [data-days]').forEach(row => {
+  if (!row.dataset.days.split(',').includes(String(wd))) return;
+  row.classList.add('today');
+  row.querySelector('dt').insertAdjacentHTML('beforeend', ` <em>${T.today}</em>`);
+});
+
+// Lookbook: previous and next buttons (the gallery itself scrolls with CSS and works without JS)
+const scroller = document.querySelector('.look-scroll');
+const [prevBtn, nextBtn] = document.querySelectorAll('.look-nav button');
+const lookState = () => {
+  prevBtn.setAttribute('aria-disabled', scroller.scrollLeft < 8);
+  nextBtn.setAttribute('aria-disabled', scroller.scrollLeft > scroller.scrollWidth - scroller.clientWidth - 8);
+};
+[prevBtn, nextBtn].forEach((btn, i) => btn.addEventListener('click', () => {
+  if (btn.getAttribute('aria-disabled') !== 'true') scroller.scrollBy({ left: (i ? 1 : -1) * scroller.clientWidth * .8 });
+}));
+scroller.addEventListener('scroll', lookState, { passive: true }); lookState();
+
+// Hero entrance (the only one), and the bottom bar appears once the hero button leaves the screen
+const reveals = document.querySelectorAll('.reveal');
+const bar = document.querySelector('.mobile-bar');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }));
+  reveals.forEach(el => io.observe(el));
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting)).observe(document.querySelector('.hero-cta'));
+} else { reveals.forEach(el => el.classList.add('in')); bar.classList.add('show'); }
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+<p class="preview-note">Template preview: all business names, people, reviews, figures and photos are fictional. Replace them with your own details and photos (photos are not included in the template files).</p>
+</body>
+</html>

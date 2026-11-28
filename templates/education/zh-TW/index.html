@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  給買家的提醒：補習班招生廣告
+  依各縣市短期補習班管理規則，招生廣告應載明立案名稱與立案字號，
+  也請避免「保證考上」「保證進步」「百分百」等保證成效的字眼。
+  頁尾已預留「立案字號」欄位，上線前請換成你的實際資料。
+-->
+<title>青禾學苑｜中壢國小、國中、高中數學英文自然補習與兒童程式</title>
+<meta name="description" content="青禾學苑位於桃園市中壢區，提供國小到高中數學、英文、自然小班課程與兒童程式課，每月提供學習報告，歡迎預約免費試聽。">
+<meta property="og:title" content="青禾學苑｜中壢小班制補習班與兒童程式">
+<meta property="og:description" content="國小到高中數學、英文、自然小班授課，另有兒童程式與電子積木課程。查看課程、課表與師資，預約免費試聽。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1d4ed8">
+<!-- 多語版本（SEO）：上線後把 href 換成完整網址，例如 https://www.你的店.com/en/ -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-TW/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-CN/">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["EducationalOrganization", "LocalBusiness"],
+  "name": "青禾學苑",
+  "description": "國小到高中數學、英文、自然小班課程與兒童程式課",
+  "telephone": "03-1234-5678",
+  "url": "https://example.com/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "青禾路 88 號 3 樓",
+    "addressLocality": "中壢區",
+    "addressRegion": "桃園市",
+    "postalCode": "320",
+    "addressCountry": "TW"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "14:00", "closes": "21:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:30", "closes": "17:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:00" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   主題設定：改這裡就能換整站配色與字型
+   ============================================================ */
+:root {
+  --brand: #1d4ed8;          /* 品牌主色（鈷藍：按鈕、連結、重點） */
+  --brand-ink: #f7f9ff;      /* 在品牌色上的文字顏色 */
+  --brand-deep: #1e3a8a;     /* 品牌深色（hover、深色區塊背景） */
+  --brand-soft: #e5ecff;     /* 品牌淺色（圖示底、數學課標籤底） */
+  --sun: #ffc83d;            /* 輔助亮黃色（便利貼、重點標記，少量使用） */
+  --sun-ink: #3d2c00;        /* 在亮黃色上的文字顏色 */
+  --sun-soft: #fff3cc;       /* 淺黃色（英文課標籤底） */
+  --sage: #e3f1ea;           /* 淺綠色（自然課標籤底） */
+  --sage-ink: #1f5a3d;       /* 在淺綠色上的文字顏色 */
+  --bg: #f7f9fe;             /* 頁面背景（極淺藍白） */
+  --surface: #fdfdff;        /* 卡片、表格、表單等表面顏色 */
+  --text: #16203a;           /* 主要文字（深藍灰） */
+  --muted: #4b5673;          /* 次要文字 */
+  --line: #dde4f3;           /* 分隔線、邊框 */
+  --grid: #e6ecfa;           /* 筆記本方格紋線條顏色 */
+  --shadow: 0 12px 30px -14px rgba(29, 52, 140, .24); /* 卡片柔和陰影 */
+  --radius: 16px;            /* 卡片圓角 */
+  --radius-sm: 10px;         /* 小元件圓角 */
+  --font-heading: "Lexend", "Noto Sans TC", system-ui, sans-serif; /* 標題字型 */
+  --font-body: "Noto Sans TC", "Lexend", system-ui, sans-serif;    /* 內文字型 */
+  --max: 1160px;             /* 內容最大寬度 */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 1rem/1.75 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.3; letter-spacing: -.01em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--sun); color: var(--sun-ink); }
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+section { padding-block: clamp(4rem, 10vw, 7rem); }
+.sec-head { max-width: 40rem; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
+.sec-head h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: .6rem; }
+.sec-head p { color: var(--muted); }
+/* 筆記本方格紋背景 */
+.paper { background-color: var(--bg); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
+.alt { background: var(--surface); }
+
+/* ---------- 按鈕 ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.5rem; border-radius: 12px; font-weight: 500; font-size: 1rem; font-family: inherit; border: 1.5px solid transparent; transition: background .25s, color .25s, transform .25s, border-color .25s, box-shadow .25s; cursor: pointer; }
+.btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); box-shadow: 0 4px 0 var(--brand-deep); }
+.btn-primary:hover { background: var(--brand-deep); transform: translateY(-2px); }
+.btn:active { transform: translateY(2px); box-shadow: none; }
+.btn-ghost { border-color: color-mix(in srgb, var(--brand) 40%, transparent); color: var(--brand); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-2px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+a:not(.btn):active { opacity: .7; }
+.text-link { color: var(--brand); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+.text-link:hover { color: var(--brand-deep); text-decoration-color: var(--sun); }
+
+/* ---------- 頁首 ---------- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s; }
+.site-header.scrolled { background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: .6rem; font: 600 1.2rem/1 var(--font-heading); white-space: nowrap; }
+.logo-mark { width: 2.3rem; height: 2.3rem; border-radius: 10px; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; position: relative; }
+.logo-mark::after { content: ""; position: absolute; right: -3px; top: -3px; width: .7rem; height: .7rem; border-radius: 3px; background: var(--sun); }
+.logo-mark svg { width: 1.35rem; height: 1.35rem; }
+.nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: .95rem; }
+.nav-links a:not(.btn) { color: var(--muted); transition: color .2s; }
+.nav-links a:not(.btn):hover { color: var(--brand); }
+.nav-links .btn { padding: .55rem 1.1rem; font-size: .95rem; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); cursor: pointer; transition: background .2s, transform .2s; }
+.menu-btn:hover { background: var(--brand-soft); }
+.menu-btn:active { transform: scale(.94); }
+.menu-btn span { display: block; width: 20px; height: 2px; margin: 4px auto; background: currentColor; border-radius: 2px; transition: transform .3s, opacity .3s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+@media (min-width: 761px) and (max-width: 1020px) { .nav-links .opt { display: none; } }
+@media (max-width: 760px) {
+  .js .menu-btn { display: block; }
+  .js .nav-links { position: absolute; top: 72px; left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; gap: 0; padding: .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .js .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+  .js .nav-links a:not(.btn) { padding: .8rem 1rem; border-radius: var(--radius-sm); }
+  .js .nav-links .btn { margin-top: .5rem; }
+  /* 沒有 JS 時：選單直接換行顯示在 logo 下方，頁首改成 sticky */
+  html:not(.js) .site-header { position: sticky; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+  html:not(.js) .nav { height: auto; flex-wrap: wrap; padding-block: .75rem; }
+  html:not(.js) .nav-links { flex-wrap: wrap; gap: .4rem 1rem; }
+  html:not(.js) .hero { padding-top: 2.5rem; }
+}
+
+/* ---------- 藝術佔位圖 ---------- */
+/* 換成照片：.img-hero { background: url(images/classroom.jpg) center/cover; }，並刪除 .img-hero 裡面的 <svg> */
+/* 換成照片：.img-t1 { background: url(images/teacher-1.jpg) center/cover; }（.img-t2 到 .img-t4 同理），並刪除 ::before、::after 圖樣 */
+.img { position: relative; overflow: hidden; background-color: var(--brand-soft); }
+.img-hero { border-radius: 28px; aspect-ratio: 5 / 4.6; border: 1px solid var(--line); box-shadow: var(--shadow);
+  background-color: var(--surface);
+  background-image: linear-gradient(color-mix(in srgb, var(--brand) 11%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--brand) 11%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px; }
+.img-hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.img-hero .s-brand { fill: var(--brand); }
+.img-hero .s-deep { fill: var(--brand-deep); }
+.img-hero .s-soft { fill: var(--brand-soft); }
+.img-hero .s-sun { fill: var(--sun); }
+.img-hero .s-sunsoft { fill: var(--sun-soft); }
+.img-hero .s-sage { fill: var(--sage); }
+.img-hero .s-surface { fill: var(--surface); }
+.img-hero .s-text { fill: var(--text); }
+.img-hero .l-brand { fill: none; stroke: var(--brand); stroke-width: 4; stroke-linecap: round; }
+.img-hero .l-thin { fill: none; stroke: var(--brand); stroke-width: 2; stroke-dasharray: 6 7; stroke-linecap: round; }
+.img-hero .l-text { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+.img-hero .l-sun { fill: none; stroke: var(--sun); stroke-width: 10; stroke-linecap: round; opacity: .85; }
+.img-t { aspect-ratio: 1; border-radius: var(--radius) var(--radius) 0 0;
+  background-image: linear-gradient(color-mix(in srgb, var(--brand) 10%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--brand) 10%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px; }
+.img-t::before { content: ""; position: absolute; left: 50%; bottom: -16%; width: 60%; aspect-ratio: 1; translate: -50% 0; border-radius: 50% 50% 0 0; background: var(--brand); }
+.img-t::after { content: ""; position: absolute; left: 50%; top: 20%; width: 27%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 20%, transparent); }
+.img-t1 { background-color: var(--brand-soft); }
+.img-t2 { background-color: var(--sun-soft); }
+.img-t2::before { background: var(--brand-deep); }
+.img-t3 { background-color: var(--sage); }
+.img-t3::before { border-radius: 40% 40% 0 0; }
+.img-t4 { background-color: var(--brand-soft); }
+.img-t4::before { background: var(--text); border-radius: 30% 30% 0 0; }
+.shape { position: absolute; z-index: 1; }
+.shape-tri { right: 12%; top: 12%; width: 18%; aspect-ratio: 1; background: var(--sun); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.shape-dot { left: 12%; top: 14%; width: 14%; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--brand); }
+.shape-sq { right: 12%; top: 14%; width: 14%; aspect-ratio: 1; border-radius: 4px; background: var(--sun); rotate: 12deg; }
+.shape-brk { left: 12%; top: 14%; width: 18%; aspect-ratio: 1.4; border: 4px solid var(--brand); border-right: 0; border-radius: 6px 0 0 6px; }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: calc(72px + clamp(2rem, 5vw, 3.5rem)); padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.22; margin-bottom: 1.1rem; }
+.hero-sub { color: var(--muted); font-size: 1.1rem; max-width: 31rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; font-size: .92rem; }
+.hero-facts li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.hero-facts li::before { content: ""; width: .55rem; height: .9rem; border: solid var(--brand); border-width: 0 2.5px 2.5px 0; rotate: 40deg; translate: 0 -2px; }
+.hero-art { position: relative; }
+.note { position: absolute; right: -1rem; bottom: -1.5rem; width: min(15.5rem, 70%); padding: 1.1rem 1.2rem 1.2rem; background: var(--sun); color: var(--sun-ink); border-radius: 4px 4px 18px 4px; box-shadow: var(--shadow); rotate: -3deg; }
+.note h2 { font-size: 1rem; margin-bottom: .4rem; }
+.note li { font-size: .9rem; line-height: 1.6; padding-block: .25rem; border-top: 1px solid color-mix(in srgb, var(--sun-ink) 18%, transparent); font-variant-numeric: tabular-nums; }
+.note li:first-child { border-top: 0; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .img-hero { aspect-ratio: 4 / 3; }
+  .note { right: .75rem; bottom: -2rem; }
+  .hero-art { margin-bottom: 1.5rem; }
+}
+
+/* ---------- 卡片通用 ---------- */
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.ico { width: 3rem; height: 3rem; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+.ico svg { width: 1.6rem; height: 1.6rem; }
+.ico.eng { background: var(--sun-soft); color: var(--sun-ink); }
+.ico.sci { background: var(--sage); color: var(--sage-ink); }
+.ico.code { background: var(--brand); color: var(--brand-ink); }
+
+/* ---------- 課程（分頁籤） ---------- */
+.tablist { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .35rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 1.75rem; }
+.tablist [role="tab"] { font: 500 .98rem/1 var(--font-body); padding: .7rem 1.25rem; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.tablist [role="tab"]:hover { color: var(--brand); background: var(--brand-soft); }
+.tablist [role="tab"]:active { transform: scale(.96); }
+.tablist [role="tab"][aria-selected="true"] { background: var(--brand); color: var(--brand-ink); box-shadow: inset 0 -3px 0 var(--sun); }
+html:not(.js) .tablist { display: none; }
+.panel + .panel { margin-top: 2.5rem; }
+.js .panel + .panel { margin-top: 0; }
+.panel-title { display: none; font: 600 1.15rem var(--font-heading); margin-bottom: 1rem; }
+html:not(.js) .panel-title { display: block; }
+.course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.course { padding: 1.6rem; display: flex; flex-direction: column; gap: 1rem; transition: transform .3s, border-color .3s; }
+.course:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--brand) 35%, transparent); }
+.course-top { display: flex; align-items: center; gap: .9rem; }
+.course h3 { font-size: 1.2rem; }
+.course dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem 1rem; font-size: .94rem; }
+.course dt { color: var(--muted); }
+.course dd { font-variant-numeric: tabular-nums; }
+.fee { margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--line); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.fee strong { font: 600 1.35rem/1.2 var(--font-heading); color: var(--brand-deep); font-variant-numeric: tabular-nums; }
+.fee strong small { font: 400 .85rem var(--font-body); color: var(--muted); }
+.course-note { margin-top: 1.5rem; font-size: .9rem; color: var(--muted); }
+@media (max-width: 960px) { .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .course-grid { grid-template-columns: minmax(0, 1fr); } .tablist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; } .tablist [role="tab"] { padding-inline: .5rem; } }
+@media (max-width: 480px) { .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- 教學特色 ---------- */
+.feat-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.feat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; }
+.feat h3 { font-size: 1.1rem; margin-block: .9rem .3rem; }
+.feat p { color: var(--muted); font-size: .95rem; }
+.report { padding: 1.6rem; position: relative; }
+.report::before { content: ""; position: absolute; left: 50%; top: -12px; width: 5.5rem; height: 22px; translate: -50% 0; background: color-mix(in srgb, var(--sun) 70%, transparent); rotate: -2deg; border-radius: 3px; }
+.report h3 { font-size: 1.1rem; }
+.report-meta { font-size: .85rem; color: var(--muted); margin-bottom: 1.1rem; }
+.bars { display: grid; gap: .85rem; }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .75rem; font-size: .9rem; }
+.bars b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--brand-deep); }
+.bars i { grid-column: 1 / -1; height: 10px; border-radius: 99px; background: var(--brand-soft); overflow: hidden; }
+.bars i::before { content: ""; display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--brand); transform-origin: left; transform: scaleX(var(--v)); }
+.report blockquote { margin-top: 1.2rem; padding: .9rem 1rem; border-radius: var(--radius-sm); background: var(--sun-soft); color: var(--sun-ink); font-size: .9rem; }
+@media (max-width: 900px) { .feat-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .feat-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 師資介紹 ---------- */
+.teacher-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.teacher { overflow: hidden; }
+.teacher-body { padding: 1.2rem 1.3rem 1.4rem; }
+.teacher h3 { font-size: 1.15rem; }
+.subj { display: inline-block; margin-block: .35rem .8rem; font-size: .82rem; font-weight: 500; padding: .1rem .6rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand-deep); }
+.teacher dl { display: grid; gap: .1rem; font-size: .9rem; }
+.teacher dt { color: var(--muted); font-size: .82rem; }
+.teacher dd + dt { margin-top: .45rem; }
+@media (max-width: 1000px) { .teacher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .teacher-grid { grid-template-columns: minmax(0, 1fr); }
+  .teacher { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); }
+  .img-t { align-self: start; border-radius: var(--radius) 0 var(--radius) 0; }
+  .teacher .shape { display: none; }
+}
+
+/* ---------- 每週課表 ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: 1rem; font-size: .88rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.legend li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); }
+.legend .k-math::before { background: var(--brand-soft); }
+.legend .k-eng::before { background: var(--sun-soft); }
+.legend .k-sci::before { background: var(--sage); }
+.legend .k-code::before { background: var(--brand); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+.week { width: 100%; min-width: 900px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.week th, .week td { padding: .8rem .55rem; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: top; text-align: left; }
+.week tr > :last-child { border-right: 0; }
+.week thead th:first-child { width: 120px; }
+.week thead th { font: 600 .92rem var(--font-heading); background: var(--brand-soft); color: var(--brand-deep); text-align: center; }
+.week tbody th { white-space: nowrap; font-weight: 500; padding-left: 1.1rem; }
+.week tbody th small { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.week tbody tr:last-child > * { border-bottom: 0; }
+.week td.off { color: var(--muted); font-size: .84rem; text-align: center; vertical-align: middle; background: color-mix(in srgb, var(--bg) 70%, var(--surface)); }
+.cls { display: block; padding: .4rem .55rem; border-radius: 8px; line-height: 1.4; font-weight: 500; }
+.cls + .cls { margin-top: .35rem; }
+.cls small { display: block; font-weight: 400; font-size: .76rem; opacity: .85; }
+.c-math { background: var(--brand-soft); color: var(--brand-deep); }
+.c-eng { background: var(--sun-soft); color: var(--sun-ink); }
+.c-sci { background: var(--sage); color: var(--sage-ink); }
+.c-code { background: var(--brand); color: var(--brand-ink); }
+.c-free { background: var(--surface); color: var(--muted); border: 1px dashed var(--line); font-weight: 400; }
+.table-note { margin-top: 1rem; font-size: .88rem; color: var(--muted); }
+.scroll-hint { display: none; font-size: .82rem; color: var(--muted); margin-bottom: .5rem; }
+@media (max-width: 860px) { .scroll-hint { display: block; } }
+
+/* ---------- 學生成果 ---------- */
+.result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.result { padding: 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+.result h3 { font-size: 1.05rem; }
+.score { display: flex; align-items: flex-end; gap: .75rem; height: 7rem; padding-top: .5rem; border-bottom: 2px solid var(--line); }
+.score span { flex: 1; height: var(--h); border-radius: 8px 8px 0 0; background: var(--brand-soft); display: flex; align-items: flex-start; justify-content: center; padding-top: .3rem; font: 600 .95rem var(--font-heading); color: var(--brand-deep); font-variant-numeric: tabular-nums; }
+.score span:last-child { background: var(--brand); color: var(--brand-ink); }
+.score-cap { display: flex; gap: .75rem; font-size: .8rem; color: var(--muted); margin-top: -.4rem; }
+.score-cap span { flex: 1; text-align: center; }
+.result p { color: var(--muted); font-size: .92rem; }
+.result-code { justify-content: flex-start; }
+.code-win { border-radius: 10px; background: var(--text); color: var(--brand-soft); padding: .9rem 1rem; font: 400 .82rem/1.7 ui-monospace, Menlo, Consolas, monospace; height: 7rem; overflow: hidden; }
+.code-win .k { color: var(--sun); }
+.disclaimer { margin-top: 1.5rem; font-size: .88rem; color: var(--muted); max-width: 46rem; }
+@media (max-width: 900px) { .result-grid { grid-template-columns: minmax(0, 1fr); max-width: 34rem; } }
+
+/* ---------- 家長評價 ---------- */
+.review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.review { padding: 1.6rem; display: flex; flex-direction: column; gap: 1rem; }
+.review::before { content: "“"; font: 700 3rem/0.6 var(--font-heading); color: var(--sun); height: 1.2rem; }
+.review blockquote { font-size: .98rem; }
+.review figcaption { margin-top: auto; font-size: .88rem; color: var(--muted); }
+.review figcaption b { display: block; color: var(--text); font-weight: 500; }
+@media (max-width: 900px) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 常見問題 ---------- */
+.faq { max-width: 52rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem .25rem; font-weight: 500; transition: color .2s; }
+.faq summary:hover { color: var(--brand); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-size: 1.2rem; line-height: 1; transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 .25rem 1.2rem; color: var(--muted); }
+
+/* ---------- 試聽預約表單 ---------- */
+.trial { background: var(--brand-deep); color: var(--brand-ink); position: relative; overflow: hidden;
+  background-image: linear-gradient(color-mix(in srgb, var(--brand-ink) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--brand-ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px; }
+.trial-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.trial .sec-head p { color: color-mix(in srgb, var(--brand-ink) 82%, transparent); }
+.steps { display: grid; gap: 1.1rem; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 8px; background: var(--sun); color: var(--sun-ink); font: 600 1rem var(--font-heading); }
+.steps b { display: block; font-weight: 500; }
+.steps span { font-size: .92rem; color: color-mix(in srgb, var(--brand-ink) 80%, transparent); }
+.form { background: var(--surface); color: var(--text); padding: clamp(1.4rem, 4vw, 2.25rem); border-radius: var(--radius); display: grid; gap: 1.1rem; box-shadow: var(--shadow); }
+.form .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.form label, .form legend { display: grid; gap: .35rem; font-weight: 500; font-size: .93rem; }
+.form input:not([type="checkbox"]), .form select, .form textarea { width: 100%; font: 400 1rem/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: .7rem .85rem; transition: border-color .2s; }
+.form input:hover, .form select:hover, .form textarea:hover { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); }
+.form textarea { min-height: 5.5rem; resize: vertical; }
+.form fieldset { border: 0; min-width: 0; }
+.form legend { margin-bottom: .45rem; }
+.checks { display: flex; flex-wrap: wrap; gap: .5rem; }
+.checks label { display: inline-flex; align-items: center; gap: .45rem; font-weight: 400; padding: .45rem .85rem; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; transition: border-color .2s, background .2s; }
+.checks label:hover { border-color: var(--brand); }
+.checks label:has(input:checked) { background: var(--brand-soft); border-color: var(--brand); }
+.checks input { width: 1.05rem; height: 1.05rem; accent-color: var(--brand); }
+.form .btn { justify-self: start; }
+.form .small { font-size: .82rem; color: var(--muted); }
+@media (max-width: 900px) { .trial-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .form .row { grid-template-columns: minmax(0, 1fr); } .form .btn { justify-self: stretch; } }
+
+/* ---------- 交通與上課時間 ---------- */
+.access-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem; }
+.access-info { padding: clamp(1.5rem, 4vw, 2.25rem); display: grid; gap: 1.3rem; }
+.access-info h3 { font-size: 1rem; color: var(--brand); margin-bottom: .2rem; }
+.access-info p { color: var(--muted); }
+.access-info p strong { color: var(--text); font-weight: 500; }
+.hours { padding: clamp(1.5rem, 4vw, 2.25rem); display: flex; flex-direction: column; gap: 1.1rem; }
+.hours h3 { font-size: 1.2rem; }
+.hours dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .55rem 1.25rem; font-variant-numeric: tabular-nums; }
+.hours dt { color: var(--muted); }
+.hours .row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: auto; }
+@media (max-width: 860px) { .access-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 頁尾 ---------- */
+.site-footer { background: var(--text); color: color-mix(in srgb, var(--surface) 78%, transparent); padding-block: 3.5rem 2rem; font-size: .92rem; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.site-footer .logo { color: var(--surface); margin-bottom: 1rem; }
+.site-footer h2 { color: var(--surface); font-size: .95rem; margin-bottom: .6rem; }
+.site-footer a { transition: color .2s; }
+.site-footer a:hover { color: var(--sun); }
+.social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .8rem; }
+.social a { text-decoration: underline; text-underline-offset: 3px; }
+.foot-bottom { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--surface) 15%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .82rem; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 手機底部固定按鈕 ---------- */
+.mobile-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-bar { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: .6rem; position: fixed; inset: auto 0 0; z-index: 60; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 -1px 0 var(--line); }
+  .mobile-bar .btn { padding: .75rem .8rem; }
+  body { padding-bottom: 80px; }
+}
+
+/* ---------- 捲動漸入 ---------- */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ==================== 語言切換（頁首 lang-switch 與頁尾 foot-lang） ==================== */
+.nav > .nav-links { margin-left: auto; }
+.lang-switch { display: flex; align-items: center; flex: none; gap: .1rem; padding-left: .6rem; border-left: 1px solid var(--line); font: 500 .85rem/1 var(--font-heading); }
+.lang-switch a { display: grid; place-items: center; min-width: 2rem; min-height: 2rem; padding-inline: .3rem; border-radius: 8px; color: var(--muted); transition: color .2s, background-color .2s; }
+.lang-switch a:hover { color: var(--brand); background: var(--brand-soft); }
+.lang-switch a:active { opacity: 1; background: color-mix(in srgb, var(--brand) 18%, transparent); }
+.lang-switch a:focus-visible { outline-offset: 1px; }
+.lang-switch a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* 平板寬度：加上語言切換後，選單間距縮小一點，避免換行 */
+@media (min-width: 761px) and (max-width: 860px) { .nav-links { gap: .75rem; } .lang-switch { padding-left: 0; border-left: 0; } }
+@media (max-width: 760px) {
+  /* 手機：語言切換固定在漢堡按鈕左邊；沒有 JS 時和 logo 同一行，選單換到下一行 */
+  .lang-switch { order: 1; margin-left: auto; padding-left: 0; border-left: 0; }
+  .menu-btn { order: 2; flex: none; }
+  .nav-links { order: 3; }
+  html:not(.js) .nav-links { flex: 1 1 100%; }
+}
+.foot-lang { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .75rem; font-size: .85rem; }
+.foot-lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; }
+.foot-lang a[aria-current="page"] { color: var(--surface); font-weight: 700; text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.foot-lang a:focus-visible { outline-color: var(--sun); }
+
+/* ==================== Language menu (header dropdown) ====================
+   The header shows the current language; click it to choose another.
+   Uses <details>, so it works with JS off. Colours come from the theme tokens. */
+.lang-switch { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding-inline: .55rem; border-radius: 10px; color: inherit; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .2s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.lang-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.lang-menu > summary:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.lang-menu > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.lang-list { position: absolute; top: calc(100% + .4rem); inset-inline-end: 0; z-index: 80; display: grid; gap: .1rem; min-width: 9.5rem; padding: .35rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 16%, transparent); }
+.lang-switch .lang-list a[hreflang][lang] { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: .5rem .75rem; color: var(--text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lang-menu > summary::after { transition: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ==================== 區塊：頁首導覽 ==================== -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="青禾學苑 回到頂端">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 11C12 7.5 9.5 5 5 5c0 3.5 2.5 6 7 6Z"/></svg></span>
+      青禾學苑
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="主選單">
+      <a href="#courses">課程</a>
+      <a href="#features" class="opt">教學特色</a>
+      <a href="#teachers">師資</a>
+      <a href="#schedule">課表</a>
+      <a href="#faq" class="opt">常見問題</a>
+      <a href="#contact">交通</a>
+      <a href="#trial" class="btn btn-primary">預約免費試聽</a>
+    </nav>
+    <!-- lang-switch：語言切換。要新增語言時，在這裡加一個連結，並新增對應的資料夾 -->
+    <nav class="lang-switch" aria-label="Language 語言">
+      <details class="lang-menu">
+        <summary lang="zh-Hant">繁</summary>
+        <div class="lang-list">
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a>
+          <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ==================== 區塊：主視覺 Hero ==================== -->
+<section class="hero paper" id="home">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <h1>把卡住的觀念，一題一題弄懂</h1>
+      <p class="hero-sub">青禾學苑在中壢，國小到高中數學、英文、自然小班授課，另有兒童程式課。先來試聽一堂，再決定。</p>
+      <div class="hero-cta">
+        <a href="#trial" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>預約免費試聽</a>
+        <a href="#courses" class="btn btn-ghost">看課程</a>
+      </div>
+      <ul class="hero-facts">
+        <li>每班 6 至 12 人</li>
+        <li>每月學習報告</li>
+        <li>課後線上複習</li>
+      </ul>
+    </div>
+    <div class="hero-art reveal">
+      <div class="img img-hero" role="img" aria-label="方格筆記本上的鉛筆、三角板與幾何圖形插畫">
+        <svg viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="l-sun" d="M70 318 C 140 300, 200 300, 262 312"/>
+          <circle class="s-soft" cx="372" cy="128" r="78"/>
+          <circle class="l-brand" cx="372" cy="128" r="78"/>
+          <path class="l-thin" d="M372 128 L 438 86"/>
+          <circle class="s-brand" cx="372" cy="128" r="7"/>
+          <path class="s-sun" d="M64 96 L 64 262 L 222 262 Z"/>
+          <path class="s-surface" d="M92 160 L 92 236 L 168 236 Z"/>
+          <path class="l-text" d="M64 240 h 18 v 22"/>
+          <path class="l-brand" d="M70 410 Q 190 250, 300 360 T 470 300"/>
+          <circle class="s-brand" cx="190" cy="318" r="7"/>
+          <circle class="s-brand" cx="300" cy="360" r="7"/>
+          <rect class="s-sage" x="300" y="236" width="120" height="74" rx="10" transform="rotate(-6 360 273)"/>
+          <path class="l-thin" d="M318 262 h 80 M318 286 h 56" transform="rotate(-6 360 273)"/>
+          <g transform="rotate(38 250 160)">
+            <rect class="s-brand" x="150" y="146" width="190" height="30" rx="4"/>
+            <rect class="s-deep" x="150" y="146" width="190" height="10" rx="4"/>
+            <rect class="s-sunsoft" x="128" y="146" width="24" height="30" rx="5"/>
+            <rect class="s-text" x="146" y="146" width="8" height="30"/>
+            <path class="s-sunsoft" d="M340 146 L 382 161 L 340 176 Z"/>
+            <path class="s-text" d="M368 156 L 382 161 L 368 166 Z"/>
+          </g>
+        </svg>
+      </div>
+      <!-- 範例內容：上線前請換成真實資料 -->
+      <aside class="note">
+        <h2>本週可試聽</h2>
+        <ul>
+          <li>週二 17:00 國小數學</li>
+          <li>週四 19:00 國中英文</li>
+          <li>週六 10:00 兒童程式</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 區塊：課程（國小／國中／高中／才藝分頁） ==================== -->
+<!-- 修改方式：每個 role="tabpanel" 是一個分頁，裡面放 3 張課程卡。新增分頁時，按鈕的 aria-controls 要對應分頁的 id。 -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>課程與學費</h2>
+      <p>依年級分班，開課前先做程度評估，再安排適合的班級。學費以月計，含講義與線上複習影片。</p>
+    </div>
+    <div class="reveal">
+      <div class="tablist" role="tablist" aria-label="依年級選擇課程">
+        <button role="tab" id="tab-ele" aria-controls="panel-ele" aria-selected="true">國小</button>
+        <button role="tab" id="tab-jr" aria-controls="panel-jr" aria-selected="false" tabindex="-1">國中</button>
+        <button role="tab" id="tab-sr" aria-controls="panel-sr" aria-selected="false" tabindex="-1">高中</button>
+        <button role="tab" id="tab-art" aria-controls="panel-art" aria-selected="false" tabindex="-1">才藝</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-ele" aria-labelledby="tab-ele" tabindex="0">
+        <p class="panel-title">國小課程</p>
+        <div class="course-grid">
+          <article class="card course">
+            <div class="course-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M4 17h6M15 14l4 6M19 14l-4 6"/></svg></span><h3>國小數學</h3></div>
+            <dl><dt>年級</dt><dd>3 至 6 年級</dd><dt>人數</dt><dd>每班 8 人以內</dd><dt>時段</dt><dd>週二、週四 17:00–18:30</dd></dl>
+            <div class="fee"><strong>NT$3,200 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6"/><path d="M15 9h5M17.5 9v10"/></svg></span><h3>國小英文</h3></div>
+            <dl><dt>年級</dt><dd>1 至 6 年級（分級授課）</dd><dt>人數</dt><dd>每班 8 人以內</dd><dt>時段</dt><dd>週一、週三 17:00–18:30</dd></dl>
+            <div class="fee"><strong>NT$3,000 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></span><h3>國小自然探究</h3></div>
+            <dl><dt>年級</dt><dd>4 至 6 年級</dd><dt>人數</dt><dd>每班 10 人以內</dd><dt>時段</dt><dd>週六 10:00–12:00</dd></dl>
+            <div class="fee"><strong>NT$2,400 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-jr" aria-labelledby="tab-jr" tabindex="0">
+        <p class="panel-title">國中課程</p>
+        <div class="course-grid">
+          <article class="card course">
+            <div class="course-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M4 17h6M15 14l4 6M19 14l-4 6"/></svg></span><h3>國中數學</h3></div>
+            <dl><dt>年級</dt><dd>國一至國三</dd><dt>人數</dt><dd>每班 10 人以內</dd><dt>時段</dt><dd>週一、週三 19:00–21:00</dd></dl>
+            <div class="fee"><strong>NT$4,200 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6"/><path d="M15 9h5M17.5 9v10"/></svg></span><h3>國中英文</h3></div>
+            <dl><dt>年級</dt><dd>國一至國三</dd><dt>人數</dt><dd>每班 10 人以內</dd><dt>時段</dt><dd>週二、週四 19:00–21:00</dd></dl>
+            <div class="fee"><strong>NT$4,000 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></span><h3>國中理化</h3></div>
+            <dl><dt>年級</dt><dd>國二、國三</dd><dt>人數</dt><dd>每班 10 人以內</dd><dt>時段</dt><dd>週五 19:00–21:00</dd></dl>
+            <div class="fee"><strong>NT$3,600 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-sr" aria-labelledby="tab-sr" tabindex="0">
+        <p class="panel-title">高中課程</p>
+        <div class="course-grid">
+          <article class="card course">
+            <div class="course-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M4 20V4"/><path d="M4 18c4 0 5-12 9-12s4 6 7 6"/></svg></span><h3>高中數學</h3></div>
+            <dl><dt>年級</dt><dd>高一至高三（含學測複習）</dd><dt>人數</dt><dd>每班 12 人以內</dd><dt>時段</dt><dd>週二、週四 19:00–21:00</dd></dl>
+            <div class="fee"><strong>NT$5,200 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3Z"/><path d="M8 9h6M8 13h6"/></svg></span><h3>高中英文</h3></div>
+            <dl><dt>年級</dt><dd>高一至高三（閱讀與寫作）</dd><dt>人數</dt><dd>每班 12 人以內</dd><dt>時段</dt><dd>週一、週五 19:00–21:00</dd></dl>
+            <div class="fee"><strong>NT$4,800 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></span><h3>高中物理與化學</h3></div>
+            <dl><dt>年級</dt><dd>高二、高三</dd><dt>人數</dt><dd>每班 12 人以內</dd><dt>時段</dt><dd>週六 13:30–16:30</dd></dl>
+            <div class="fee"><strong>NT$4,600 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-art" aria-labelledby="tab-art" tabindex="0">
+        <p class="panel-title">才藝課程</p>
+        <div class="course-grid">
+          <article class="card course">
+            <div class="course-top"><span class="ico code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/><path d="M7 11v3a2 2 0 0 0 2 2h4"/></svg></span><h3>Scratch 動畫與遊戲</h3></div>
+            <dl><dt>年級</dt><dd>國小 2 至 4 年級</dd><dt>人數</dt><dd>每班 6 人以內</dd><dt>時段</dt><dd>週六 10:00–11:30</dd></dl>
+            <div class="fee"><strong>NT$2,800 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><h3>Python 程式入門</h3></div>
+            <dl><dt>年級</dt><dd>國小 5 年級至國中</dd><dt>人數</dt><dd>每班 6 人以內</dd><dt>時段</dt><dd>週六 13:00–14:30</dd></dl>
+            <div class="fee"><strong>NT$3,200 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+          <article class="card course">
+            <div class="course-top"><span class="ico code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 16h5M2 12h3M19 12h3"/></svg></span><h3>電子積木與機器人</h3></div>
+            <dl><dt>年級</dt><dd>國小 3 至 6 年級</dd><dt>人數</dt><dd>每班 6 人以內</dd><dt>時段</dt><dd>週日 10:00–11:30</dd></dl>
+            <div class="fee"><strong>NT$3,000 <small>／月</small></strong><a href="#trial" class="text-link">預約試聽</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <p class="course-note">＊ 兄弟姊妹同時報名，第二位學費九折。教材費與退費方式依桃園市短期補習班相關規定辦理。</p>
+  </div>
+</section>
+
+<!-- ==================== 區塊：教學特色 ==================== -->
+<section class="alt" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>教學特色</h2>
+      <p>我們在意的不是多上幾堂課，而是孩子每一堂都真的有聽懂。</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-list">
+        <div class="feat reveal">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></span>
+          <h3>小班制教學</h3>
+          <p>每班 6 至 12 人，老師叫得出每位學生的名字，也看得到每個人的作答過程。</p>
+        </div>
+        <div class="feat reveal">
+          <span class="ico eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span>
+          <h3>每月學習報告</h3>
+          <p>單元掌握度、作業完成率與老師評語，每月初傳給家長，孩子的進度不用猜。</p>
+        </div>
+        <div class="feat reveal">
+          <span class="ico sci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10 9 4 2-4 2Z"/><path d="M8 21h8"/></svg></span>
+          <h3>線上複習影片</h3>
+          <p>每堂課錄製重點講解，請假或考前都能回看，影片保留到學期結束。</p>
+        </div>
+        <div class="feat reveal">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>開課前程度評估</h3>
+          <p>入班前先做 30 分鐘診斷測驗，找出需要補強的單元，再決定適合的班級。</p>
+        </div>
+        <div class="feat reveal">
+          <span class="ico eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+          <h3>課後自習室</h3>
+          <p>平日 14:00 起開放自習，值班老師可以即時解題，寫完作業再回家。</p>
+        </div>
+        <div class="feat reveal">
+          <span class="ico code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span>
+          <h3>家長即時聯繫</h3>
+          <p>到班、離班與請假都有 LINE 通知，有任何問題可以直接找導師討論。</p>
+        </div>
+      </div>
+      <!-- 範例內容：上線前請換成真實資料 -->
+      <article class="card report reveal" aria-label="學習報告範例">
+        <h3>學習報告範例</h3>
+        <p class="report-meta">國二數學｜十月份</p>
+        <ul class="bars">
+          <li>一元二次方程式 <b>86%</b><i style="--v:.86"></i></li>
+          <li>配方法與公式解 <b>72%</b><i style="--v:.72"></i></li>
+          <li>應用題讀題 <b>58%</b><i style="--v:.58"></i></li>
+          <li>作業完成率 <b>95%</b><i style="--v:.95"></i></li>
+        </ul>
+        <blockquote>老師評語：計算錯誤明顯減少，下個月會加強應用題的讀題與列式，建議每週在家看兩部複習影片。</blockquote>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 區塊：師資介紹 ==================== -->
+<section id="teachers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>師資介紹</h2>
+      <p>每位老師都是專任，固定帶班，學期中不輕易換老師。</p>
+    </div>
+    <!-- 範例內容：上線前請換成真實資料 -->
+    <div class="teacher-grid">
+      <article class="card teacher reveal">
+        <div class="img img-t img-t1" role="img" aria-label="陳品妤老師照片佔位圖"><span class="shape shape-tri"></span></div>
+        <div class="teacher-body">
+          <h3>陳品妤 老師</h3>
+          <span class="subj">數學</span>
+          <dl><dt>學歷</dt><dd>國立中央大學 數學系</dd><dt>任教</dt><dd>國中、高中數學，教學 9 年</dd></dl>
+        </div>
+      </article>
+      <article class="card teacher reveal">
+        <div class="img img-t img-t2" role="img" aria-label="林郁翔老師照片佔位圖"><span class="shape shape-dot"></span></div>
+        <div class="teacher-body">
+          <h3>林郁翔 老師</h3>
+          <span class="subj">英文</span>
+          <dl><dt>學歷</dt><dd>國立臺灣師範大學 英語學系</dd><dt>任教</dt><dd>國小至高中英文，教學 7 年</dd></dl>
+        </div>
+      </article>
+      <article class="card teacher reveal">
+        <div class="img img-t img-t3" role="img" aria-label="黃思婷老師照片佔位圖"><span class="shape shape-sq"></span></div>
+        <div class="teacher-body">
+          <h3>黃思婷 老師</h3>
+          <span class="subj">自然、理化</span>
+          <dl><dt>學歷</dt><dd>國立清華大學 化學系碩士</dd><dt>任教</dt><dd>國中理化、高中化學，教學 6 年</dd></dl>
+        </div>
+      </article>
+      <article class="card teacher reveal">
+        <div class="img img-t img-t4" role="img" aria-label="張哲維老師照片佔位圖"><span class="shape shape-brk"></span></div>
+        <div class="teacher-body">
+          <h3>張哲維 老師</h3>
+          <span class="subj">兒童程式</span>
+          <dl><dt>學歷</dt><dd>元智大學 資訊工程學系</dd><dt>任教</dt><dd>Scratch、Python、電子積木，教學 5 年</dd></dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 區塊：每週課表 ==================== -->
+<!-- 修改方式：每格放一個或多個 <span class="cls c-科目">，科目顏色有 c-math、c-eng、c-sci、c-code。沒課的格子用 <td class="off">。 -->
+<section class="alt" id="schedule">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>每週課表</h2>
+      <p>以下為本學期固定班級時段，寒暑假另有營隊與衝刺班，開放報名時會另行公告。</p>
+    </div>
+    <ul class="legend reveal">
+      <li class="k-math">數學</li><li class="k-eng">英文</li><li class="k-sci">自然</li><li class="k-code">程式</li>
+    </ul>
+    <p class="scroll-hint">左右滑動可查看完整課表</p>
+    <div class="table-scroll card reveal" tabindex="0" role="region" aria-label="每週課表">
+      <table class="week">
+        <thead>
+          <tr><th scope="col">時段</th><th scope="col">週一</th><th scope="col">週二</th><th scope="col">週三</th><th scope="col">週四</th><th scope="col">週五</th><th scope="col">週六</th><th scope="col">週日</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">上午<small>10:00–12:00</small></th>
+            <td class="off">無課</td><td class="off">無課</td><td class="off">無課</td><td class="off">無課</td><td class="off">無課</td>
+            <td><span class="cls c-sci">國小自然探究<small>4 至 6 年級</small></span><span class="cls c-code">Scratch<small>10:00–11:30</small></span></td>
+            <td><span class="cls c-code">電子積木與機器人<small>10:00–11:30</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">下午<small>13:00–16:30</small></th>
+            <td class="off">無課</td><td class="off">無課</td><td class="off">無課</td><td class="off">無課</td><td class="off">無課</td>
+            <td><span class="cls c-code">Python 入門<small>13:00–14:30</small></span><span class="cls c-sci">高中物理與化學<small>13:30–16:30</small></span></td>
+            <td class="off">休館</td>
+          </tr>
+          <tr>
+            <th scope="row">傍晚<small>17:00–18:30</small></th>
+            <td><span class="cls c-eng">國小英文<small>1 至 6 年級</small></span></td>
+            <td><span class="cls c-math">國小數學<small>3 至 6 年級</small></span></td>
+            <td><span class="cls c-eng">國小英文<small>1 至 6 年級</small></span></td>
+            <td><span class="cls c-math">國小數學<small>3 至 6 年級</small></span></td>
+            <td><span class="cls c-free">自習室開放<small>值班老師解題</small></span></td>
+            <td class="off">無課</td><td class="off">休館</td>
+          </tr>
+          <tr>
+            <th scope="row">晚上<small>19:00–21:00</small></th>
+            <td><span class="cls c-math">國中數學</span><span class="cls c-eng">高中英文</span></td>
+            <td><span class="cls c-eng">國中英文</span><span class="cls c-math">高中數學</span></td>
+            <td><span class="cls c-math">國中數學</span></td>
+            <td><span class="cls c-eng">國中英文</span><span class="cls c-math">高中數學</span></td>
+            <td><span class="cls c-sci">國中理化</span><span class="cls c-eng">高中英文</span></td>
+            <td class="off">無課</td><td class="off">休館</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">＊ 各班額滿即停止招生，可先預約試聽並登記候補。國定假日停課，補課時間另行通知。</p>
+  </div>
+</section>
+
+<!-- ==================== 區塊：學生成果 ==================== -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>學生成果</h2>
+      <p>進步通常不是一夕之間，而是每個月多弄懂一點。以下是幾位同學一學期的變化。</p>
+    </div>
+    <!-- 範例內容：上線前請換成真實資料 -->
+    <div class="result-grid">
+      <article class="card result reveal">
+        <h3>國二 小芸，數學段考</h3>
+        <div class="score"><span style="--h:58%">58</span><span style="--h:76%">76</span></div>
+        <div class="score-cap"><span>上學期</span><span>本學期</span></div>
+        <p>先回頭補強國一的分數與代數基礎，再進到新單元，計算失誤少了一半。</p>
+      </article>
+      <article class="card result reveal">
+        <h3>高三 宇軒，英文模擬考</h3>
+        <div class="score"><span style="--h:60%">9 級</span><span style="--h:73%">11 級</span></div>
+        <div class="score-cap"><span>高二下</span><span>高三上</span></div>
+        <p>每週一篇長文閱讀加上寫作批改，閱讀速度變快，作文段落也更有條理。</p>
+      </article>
+      <article class="card result result-code reveal">
+        <h3>國小五年級 小睿，兒童程式</h3>
+        <div class="code-win" aria-hidden="true"><span class="k">當</span> 綠旗被點擊<br>重複 10 次<br>&nbsp;&nbsp;移動 10 點<br>&nbsp;&nbsp;<span class="k">如果</span> 碰到邊緣 就反彈</div>
+        <p>上了一學期的 Scratch，完成第一個接水果小遊戲，並在學校的成果發表會上展示。</p>
+      </article>
+    </div>
+    <p class="disclaimer">每位學生的起點與學習狀況不同，以上為經家長同意分享的個別案例，不代表每位學生都會有相同結果。</p>
+  </div>
+</section>
+
+<!-- ==================== 區塊：家長評價 ==================== -->
+<section class="alt" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>家長怎麼說</h2>
+      <p>來自在學學生家長的回饋。</p>
+    </div>
+    <!-- 範例內容：上線前請換成真實資料 -->
+    <div class="review-grid">
+      <figure class="card review reveal">
+        <blockquote>每個月的學習報告寫得很具體，哪個單元還不熟一看就知道。孩子說老師講得慢一點，但他終於敢舉手問問題了。</blockquote>
+        <figcaption><b>王媽媽</b>國二學生家長</figcaption>
+      </figure>
+      <figure class="card review reveal">
+        <blockquote>原本只是想讓孩子週末有事做，沒想到他現在會自己在家改 Scratch 專案，還會教妹妹怎麼寫。</blockquote>
+        <figcaption><b>李爸爸</b>國小四年級學生家長</figcaption>
+      </figure>
+      <figure class="card review reveal">
+        <blockquote>高三很忙，複習影片幫了很大的忙。請假的那週回家看影片，下次上課還跟得上，不用另外補課。</blockquote>
+        <figcaption><b>陳媽媽</b>高三學生家長</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 區塊：常見問題 ==================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>常見問題</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>試聽要收費嗎？可以試聽幾堂？</summary>
+        <p>每位學生每個科目可免費試聽一堂，試聽前會先做簡短的程度評估，結束後老師會和家長說明孩子的狀況。</p>
+      </details>
+      <details>
+        <summary>班級人數多少？會依程度分班嗎？</summary>
+        <p>國小與才藝班每班 6 至 10 人，國高中每班 10 至 12 人。同年級會依評估結果分成基礎班與進階班。</p>
+      </details>
+      <details>
+        <summary>請假的話怎麼補課？</summary>
+        <p>請在上課前透過 LINE 告知，可以觀看當堂的複習影片，或預約自習室時段，由值班老師協助補上進度。</p>
+      </details>
+      <details>
+        <summary>學習報告包含哪些內容？</summary>
+        <p>每月一次，內容包含各單元掌握度、作業完成率、小考成績與老師評語，並附上下個月的學習重點。</p>
+      </details>
+      <details>
+        <summary>學費怎麼繳？中途想退費怎麼辦？</summary>
+        <p>學費按月繳交，可以現金或轉帳。退費依桃園市短期補習班相關規定辦理，報名時會提供完整的退費說明。</p>
+      </details>
+      <details>
+        <summary>兒童程式課需要自備電腦嗎？</summary>
+        <p>不需要，教室提供每人一台電腦與電子積木套件。如果想在家練習，老師會協助設定免費的練習環境。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 區塊：試聽預約表單 ==================== -->
+<section class="trial" id="trial">
+  <div class="wrap trial-grid">
+    <div class="reveal">
+      <div class="sec-head">
+        <h2>預約免費試聽</h2>
+        <p>留下聯絡方式，我們會在一個工作天內來電，和你約好試聽時間。</p>
+      </div>
+      <ol class="steps">
+        <li><div><b>填寫表單或來電</b><span>告訴我們孩子的年級和想上的科目。</span></div></li>
+        <li><div><b>程度評估</b><span>試聽前 30 分鐘做簡短測驗，了解目前的學習狀況。</span></div></li>
+        <li><div><b>試聽一堂課</b><span>直接進班上課，課後老師會和家長說明評估結果。</span></div></li>
+      </ol>
+    </div>
+    <!--
+      表單送出設定（Formspree，免費方案每月 50 則）：
+      1. 到 https://formspree.io 註冊並建立新表單
+      2. 複製表單網址中的 ID（例如 xyzabcd）
+      3. 把下方 action 的 your-form-id 換成你的 ID 即可
+    -->
+    <form class="form reveal" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="row">
+        <label>家長姓名<input type="text" name="parent_name" autocomplete="name" required placeholder="王小明"></label>
+        <label>聯絡電話<input type="tel" name="phone" autocomplete="tel" required placeholder="0912-345-678" pattern="[0-9\-+ ]{8,}"></label>
+      </div>
+      <label>學生年級
+        <select name="grade" required>
+          <option value="">請選擇年級</option>
+          <optgroup label="國小"><option>國小一年級</option><option>國小二年級</option><option>國小三年級</option><option>國小四年級</option><option>國小五年級</option><option>國小六年級</option></optgroup>
+          <optgroup label="國中"><option>國一</option><option>國二</option><option>國三</option></optgroup>
+          <optgroup label="高中"><option>高一</option><option>高二</option><option>高三</option></optgroup>
+        </select>
+      </label>
+      <fieldset>
+        <legend>想上的科目（可複選）</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="subjects" value="數學">數學</label>
+          <label><input type="checkbox" name="subjects" value="英文">英文</label>
+          <label><input type="checkbox" name="subjects" value="自然">自然</label>
+          <label><input type="checkbox" name="subjects" value="兒童程式">兒童程式</label>
+        </div>
+      </fieldset>
+      <label>方便時段
+        <select name="time" required>
+          <option value="">請選擇時段</option>
+          <option>平日傍晚（17:00–18:30）</option><option>平日晚上（19:00–21:00）</option>
+          <option>週六上午</option><option>週六下午</option><option>週日上午</option>
+        </select>
+      </label>
+      <label>想讓老師知道的事（選填）<textarea name="message" placeholder="例如：數學分數不穩定，想先加強基礎"></textarea></label>
+      <button type="submit" class="btn btn-primary">送出試聽預約</button>
+      <p class="small">送出即表示同意我們以電話或 LINE 聯繫你，資料僅用於安排試聽。</p>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== 區塊：交通與上課時間 ==================== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>交通與上課時間</h2>
+    </div>
+    <div class="access-grid">
+      <div class="card access-info reveal">
+        <div><h3>地址</h3><p><strong>桃園市中壢區青禾路 88 號 3 樓</strong></p></div>
+        <div><h3>火車</h3><p>台鐵中壢車站前站出口，步行約 10 分鐘。</p></div>
+        <div><h3>公車</h3><p>搭乘市區公車至「青禾路口」站下車，步行約 2 分鐘。</p></div>
+        <div><h3>接送</h3><p>大樓前有臨時停車接送區，機車可停放於一樓停車場，汽車請停附近公有停車場。</p></div>
+      </div>
+      <div class="card hours reveal">
+        <h3>櫃台服務時間</h3>
+        <dl>
+          <dt>週一至週五</dt><dd>14:00–21:30</dd>
+          <dt>週六</dt><dd>09:30–17:00</dd>
+          <dt>週日</dt><dd>09:30–12:00</dd>
+        </dl>
+        <p class="small">電話：<a href="tel:03-1234-5678" class="text-link">03-1234-5678</a></p>
+        <div class="row">
+          <a href="https://line.me/R/ti/p/@yourlineid" class="btn btn-primary" target="_blank" rel="noopener">LINE 詢問</a>
+          <a href="https://maps.google.com/?q=桃園市中壢區青禾路88號" class="btn btn-ghost" target="_blank" rel="noopener">開啟 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== 區塊：頁尾 ==================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 11C12 7.5 9.5 5 5 5c0 3.5 2.5 6 7 6Z"/></svg></span>青禾學苑</div>
+        <p>桃園市中壢區青禾路 88 號 3 樓<br>電話：<a href="tel:03-1234-5678">03-1234-5678</a></p>
+        <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="https://line.me/R/ti/p/@yourlineid" target="_blank" rel="noopener">LINE</a></div>
+      </div>
+      <div>
+        <h2>櫃台服務時間</h2>
+        <p>週一至週五 14:00–21:30<br>週六 09:30–17:00<br>週日 09:30–12:00</p>
+      </div>
+      <div>
+        <h2>快速連結</h2>
+        <p><a href="#courses">課程與學費</a><br><a href="#teachers">師資介紹</a><br><a href="#schedule">每週課表</a><br><a href="#trial">預約免費試聽</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="y"></span> 青禾學苑</span>
+      <span>立案字號：府教終字第 0000000 號（請換成實際字號）</span>
+    </div>
+    <!-- 頁尾語言連結：和頁首的 lang-switch 相同 -->
+    <p class="foot-lang">
+      <a href="../en/" hreflang="en" lang="en">EN</a>
+      <a href="../zh-TW/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁</a>
+      <a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简</a>
+    <a href="../ja/" hreflang="ja" lang="ja">日本語</a></p>
+  </div>
+</footer>
+
+<!-- ==================== 區塊：手機底部固定按鈕 ==================== -->
+<div class="mobile-bar">
+  <a href="tel:03-1234-5678" class="btn btn-ghost">撥打電話</a>
+  <a href="#trial" class="btn btn-primary">預約免費試聽</a>
+</div>
+
+<script>
+// 年份
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// 頁首捲動背景
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+// 漢堡選單
+const menuBtn = document.querySelector('.menu-btn');
+const links = document.getElementById('nav-links');
+const setMenu = open => {
+  links.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+};
+menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+// 課程分頁籤：點擊或用左右方向鍵、Home、End 切換
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const showTab = tab => tabs.forEach(t => {
+  const on = t === tab;
+  t.setAttribute('aria-selected', on);
+  t.tabIndex = on ? 0 : -1;
+  document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+});
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => showTab(t));
+  t.addEventListener('keydown', e => {
+    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    const next = tabs[(n + tabs.length) % tabs.length];
+    next.focus(); showTab(next);
+  });
+});
+showTab(tabs[0]);
+
+// 捲動漸入
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => io.observe(el));
+} else reveals.forEach(el => el.classList.add('in'));
+</script>
+<script>
+/* Language menu: close when clicking outside it or pressing Escape */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+/* Open towards whichever side has room (e.g. when the switcher sits inside the mobile menu) */
+document.querySelectorAll('.lang-menu').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var list = d.querySelector('.lang-list');
+    list.style.insetInlineStart = ''; list.style.insetInlineEnd = '';
+    if (!d.open) return;
+    var r = list.getBoundingClientRect();
+    if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) {
+      var s = d.getBoundingClientRect();
+      var roomRight = document.documentElement.clientWidth - s.left;
+      if (roomRight >= r.width + 8) { list.style.insetInlineStart = '0'; list.style.insetInlineEnd = 'auto'; }
+    }
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.lang-menu[open]').forEach(function (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); });
+});
+</script>
+</body>
+</html>
