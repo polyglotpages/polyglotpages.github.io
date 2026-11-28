@@ -13,7 +13,7 @@ cp "$SRC/index.html" index.html
 printf 'User-agent: *\nDisallow: /demo/\n' > robots.txt
 touch .nojekyll
 # Point absolute URLs at this host. Covers and pins stay on the old host (Gumroad and Pinterest already link there).
-grep -rlF "$OLD" index.html zh-TW zh-CN templates demo 2>/dev/null | while read -r f; do
+{ grep -rlF "$OLD" index.html zh-TW zh-CN templates demo 2>/dev/null || true; } | while read -r f; do
   sed -i -e "s#${OLD}covers/#__KEEP_COVERS__#g" -e "s#${OLD}pins/#__KEEP_PINS__#g" -e "s#${OLD}admin/#__KEEP_ADMIN__#g" \
          -e "s#${OLD}#${NEW}#g" \
          -e "s#__KEEP_COVERS__#${OLD}covers/#g" -e "s#__KEEP_PINS__#${OLD}pins/#g" -e "s#__KEEP_ADMIN__#${OLD}admin/#g" "$f"
