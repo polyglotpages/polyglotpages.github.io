@@ -18,3 +18,9 @@ grep -rlF "$OLD" index.html zh-TW zh-CN templates demo 2>/dev/null | while read 
          -e "s#${OLD}#${NEW}#g" \
          -e "s#__KEEP_COVERS__#${OLD}covers/#g" -e "s#__KEEP_PINS__#${OLD}pins/#g" -e "s#__KEEP_ADMIN__#${OLD}admin/#g" "$f"
 done
+
+# Cookie-free visit counts (Cloudflare Web Analytics) on the home pages and the preview sites only.
+BEACON="<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"287f6eb0a907468f8f412adfd0ed2406\"}'></script>"
+find index.html zh-TW zh-CN demo -name '*.html' | while read -r f; do
+  grep -q 'cloudflareinsights.com/beacon' "$f" || sed -i "s#</body>#${BEACON}</body>#" "$f"
+done
