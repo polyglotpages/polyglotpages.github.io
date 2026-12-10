@@ -3,6 +3,9 @@
   <url><loc>https://polyglotpages.github.io/</loc><priority>1.0</priority></url>
   <url><loc>https://polyglotpages.github.io/zh-TW/</loc><priority>0.9</priority></url>
   <url><loc>https://polyglotpages.github.io/zh-CN/</loc><priority>0.9</priority></url>
+  <url><loc>https://polyglotpages.github.io/dental-website/</loc><priority>0.8</priority></url>
+  <url><loc>https://polyglotpages.github.io/tcm-website/</loc><priority>0.8</priority></url>
+  <url><loc>https://polyglotpages.github.io/restaurant-website/</loc><priority>0.8</priority></url>
   <url><loc>https://polyglotpages.github.io/templates/</loc><priority>0.9</priority></url>
   <url><loc>https://polyglotpages.github.io/templates/en/</loc><priority>0.9</priority></url>
   <url><loc>https://polyglotpages.github.io/templates/zh-CN/</loc><priority>0.9</priority></url>

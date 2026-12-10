@@ -269,8 +269,11 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 /* ==================== Contact ==================== */
 .contact { text-align: center; }
 .contact .lead { margin: 0 auto; }
-.follow-box { margin: 32px auto 0; max-width: 34rem; }
-.follow-box p { margin: 0 0 12px; }
+.free-list { list-style: none; margin: 0; padding: 0; }
+.free-list li { position: relative; padding: .55em 0 .55em 1.6em; }
+.free-list li + li { border-top: 1px solid var(--line); }
+.free-list li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.free-note { margin-top: 1rem; font-size: .92rem; color: var(--muted); }
 .big-mail { display: inline-block; margin-top: 20px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 4.6vw, 2.1rem); overflow-wrap: anywhere; }
 
 /* ==================== Footer ==================== */
@@ -739,6 +742,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- ==================== Section: Free template for email ==================== -->
+<section id="free-template">
+  <div class="wrap letter">
+    <div>
+      <h2>Start with a free template</h2>
+      <p class="lead">Not ready for a full website yet? Leave your email on Gumroad and download a free one-page restaurant website template (Lite, English), plus my small-business website launch checklist. No card, no monthly fee.</p>
+    </div>
+    <div class="card">
+      <ul class="free-list">
+        <li>One-page template: hero, menu with prices, hours &amp; location, call / WhatsApp buttons</li>
+        <li>Quick-start guide: edit it yourself and publish free on Netlify</li>
+        <li>Launch checklist: what to prepare before you go live — photos, hours, languages and your Google listing</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="https://polyglotpages.gumroad.com/l/free-restaurant-template?utm_source=website&amp;utm_medium=free-template&amp;utm_content=en" target="_blank" rel="noopener">Email me the free template</a>
+        <a class="btn ghost" href="https://polyglotpages.gumroad.com/subscribe?utm_source=website&amp;utm_medium=free-template&amp;utm_content=en" target="_blank" rel="noopener">Or just get monthly tips</a>
+      </div>
+      <p class="free-note">How it works: on Gumroad you only enter your email and $0, and the download link is emailed to you. No card, no password. After that I write about once a month with a new template or a website tip; unsubscribe anytime. Want the full English + <span lang="zh-Hant">繁體</span> + <span lang="zh-Hans">简体</span> version instead? Those templates are US$39 in the store, or I can build the site for you.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ==================== Section: Contact ==================== -->
 <section id="contact" class="contact aurora">
   <div class="wrap">
@@ -746,10 +771,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="lead">Email me in English, <span lang="zh-Hant">繁體</span> or <span lang="zh-Hans">简体</span>. I usually reply within one business day.</p>
     <a class="big-mail" href="mailto:polyglotpages.studio@gmail.com">polyglotpages.studio@gmail.com</a>
     <div class="btns"><a class="btn ghost" href="https://wa.me/886921629172?text=Hi%2C%20I%27m%20interested%20in%20a%20trilingual%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Message me on WhatsApp">Chat on WhatsApp</a></div>
-    <div class="follow-box">
-      <p>Not ready yet? Get an email when I release a new template or website tip, about once a month. Unsubscribe anytime.</p>
-      <a class="btn ghost" href="https://polyglotpages.gumroad.com/subscribe" target="_blank" rel="noopener">Get updates by email</a>
-    </div>
   </div>
 </section>
 </main>
@@ -879,5 +900,5 @@ window.EST={"plus": "+ Pick this style", "picked": "✓ Picked", "none": "No sty
   update();
 })();
 </script>
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "287f6eb0a907468f8f412adfd0ed2406"}'></script></body>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{token: 287f6eb0a907468f8f412adfd0ed2406}'></script></body>
 </html>
