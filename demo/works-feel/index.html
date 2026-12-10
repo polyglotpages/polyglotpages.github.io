@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作品集質感示範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&family=Fraunces:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安靜、精品、像一本攤開的作品冊
+   IDEA: 夜裡的展間：深色櫥窗放幾件作品，往下走進明亮的展示牆
+   PICTURE: 三張傾斜漂浮的網站截圖（純 CSS 畫），慢慢呼吸
+   COLOUR and TYPE: 深松綠夜色＋暖銅點綴＋紙白；Noto Serif TC 標題、Inter Tight／Noto Sans TC 內文
+   LAYOUT: 全寬深色首屏 → 步驟條＋篩選 → 四欄瀑布牆 → 底部估價條 */
+:root{color-scheme:light;--night:#0e1c1a;--night2:#16302b;--paper:#fbfaf7;--ink:#17302c;--mute:#5d6b68;--brass:#b4834f;--brass2:#e7cfae;--line:rgba(23,48,44,.12);--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=dark]{--paper:#111816;--ink:#ecebe6;--mute:#a3aba8;--line:rgba(236,235,230,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Inter Tight","Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+
+/* 頂部導覽 */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);color:#f3efe8;transition:background .4s,color .4s,box-shadow .4s}
+.nav.solid{background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav b{font-weight:700;letter-spacing:.02em}.nav b i{font:italic 400 1em Fraunces,serif;opacity:.7}
+.nav nav{margin-left:auto;display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+.nav nav a{color:inherit;text-decoration:none;opacity:.75}.nav nav a.on{opacity:1;border-bottom:1px solid currentColor}
+
+/* 首屏 */
+.hero{position:relative;min-height:min(92vh,760px);background:radial-gradient(120% 90% at 80% 10%,var(--night2),var(--night) 60%);color:#f3efe8;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;padding:110px max(5vw,16px) 70px;gap:4vw}
+.glow{position:absolute;width:60vw;height:60vw;right:-10vw;top:-20vw;border-radius:50%;background:radial-gradient(circle,rgba(231,207,174,.22),transparent 60%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate3d(-6%,8%,0) scale(1.08)}}
+.kick{font:italic 400 15px Fraunces,serif;color:var(--brass2);display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.kick::after{content:"";width:56px;height:1px;background:currentColor;opacity:.6}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1.15;letter-spacing:.08em;margin:0 0 22px}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.ln:nth-child(2)>span{transition-delay:.12s}
+.ready .ln>span{transform:none}
+.mk{position:relative;display:inline-block;color:var(--brass2)}
+.mk svg{position:absolute;left:-12%;top:-18%;width:124%;height:136%;overflow:visible;pointer-events:none}
+.mk path{fill:none;stroke:var(--brass);stroke-width:1.6;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.4s var(--ease) .8s}
+.ready .mk path{stroke-dashoffset:0}
+.lead{max-width:30em;color:rgba(243,239,232,.78);margin:0 0 28px;opacity:0;transform:translateY(16px);transition:1s var(--ease) .5s}
+.ready .lead{opacity:1;transform:none}
+.cta{display:inline-flex;gap:10px;align-items:center;padding:12px 22px;border-radius:999px;border:1px solid rgba(231,207,174,.5);color:#f3efe8;text-decoration:none;font-size:15px;transition:background .3s,color .3s}
+.cta:hover{background:var(--brass2);color:var(--night)}
+.stage{position:relative;height:clamp(300px,40vw,480px)}
+.fl{position:absolute;width:62%;border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);animation:float 7s ease-in-out infinite alternate}
+.fl:nth-child(1){left:0;top:4%;--r:-4deg;animation-delay:-2s}
+.fl:nth-child(2){right:0;top:18%;--r:5deg;width:52%;animation-delay:-4s}
+.fl:nth-child(3){left:20%;bottom:0;--r:-1deg;width:56%}
+@keyframes float{from{transform:rotate(var(--r)) translateY(0)}to{transform:rotate(var(--r)) translateY(-14px)}}
+.scroll{position:absolute;right:max(5vw,16px);bottom:26px;font-size:11px;letter-spacing:.3em;color:rgba(243,239,232,.6);display:flex;gap:10px;align-items:center}
+.scroll::after{content:"";width:1px;height:34px;background:linear-gradient(currentColor,transparent);animation:sl 2s ease-in-out infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 迷你網站截圖（純 CSS） */
+.shot{aspect-ratio:var(--ar,1.6);background:var(--bg);position:relative;display:flex;flex-direction:column;color:var(--fg)}
+.shot .bar{height:9%;min-height:12px;display:flex;align-items:center;gap:5%;padding:0 6%;font:600 clamp(6px,.75vw,10px) "Inter Tight",sans-serif;letter-spacing:.12em;background:var(--barbg,transparent)}
+.shot .bar i{margin-left:auto;display:flex;gap:6px}.shot .bar i s{width:14px;height:2px;background:currentColor;opacity:.5}
+.shot .body{flex:1;position:relative;overflow:hidden}
+.shot .art{position:absolute;inset:0;background:var(--art);transition:transform 1.2s var(--ease)}
+.shot .tt{position:absolute;left:8%;bottom:14%;right:8%;font-family:"Noto Serif TC",serif;font-size:clamp(11px,1.5vw,20px);line-height:1.3;letter-spacing:.1em;text-shadow:0 1px 10px rgba(0,0,0,.15)}
+.shot .tt small{display:block;font:500 .5em "Inter Tight",sans-serif;letter-spacing:.3em;opacity:.8;margin-top:6px}
+.shot .btn{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;border:1px solid currentColor;font:600 .45em "Inter Tight",sans-serif;letter-spacing:.15em}
+
+/* 作品牆 */
+.band{padding:clamp(40px,6vw,90px) max(5vw,16px);max-width:1360px;margin:0 auto}
+.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;margin-bottom:26px}
+.steps strong{margin-right:6px}
+.step{display:inline-flex;gap:8px;align-items:center;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 60%,#fff 40%)}
+.step em{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px "Inter Tight";font-style:normal;background:var(--brass2);color:#2a1d10}
+.step.done em{background:var(--ink);color:var(--paper)}
+.arrow{color:var(--mute)}
+.bar2{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:999px;border:1px solid var(--line)}
+.chip{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;min-height:40px;transition:background .3s,color .3s}
+.chip sup{font-size:10px;opacity:.6;margin-left:3px}
+.chip.on{background:var(--ink);color:var(--paper)}
+.chip:focus-visible,.pick:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wall{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.col{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,34px)}
+.card{position:relative}
+.frame{border-radius:14px;overflow:hidden;position:relative;transition:transform .6s var(--ease),box-shadow .6s var(--ease);cursor:none}
+.card:hover .frame{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(180,131,79,.6),0 18px 50px -12px rgba(180,131,79,.45)}
+.card:hover .art{transform:scale(1.05)}
+.meta{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.meta b{font:700 15px "Inter Tight",sans-serif;letter-spacing:.04em;color:var(--ink)}
+.meta span:first-child{font-family:"Inter Tight";font-size:12px}
+.pick{position:absolute;right:10px;bottom:10px;z-index:2;border:1px solid rgba(255,255,255,.3);background:rgba(20,19,18,.72);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;min-height:32px;backdrop-filter:blur(6px);transition:background .3s,color .3s,transform .5s var(--ease)}
+.card:hover .pick{transform:translateY(-4px)}
+.pick.on{background:var(--brass2);color:#2a1d10;border-color:var(--brass2)}
+/* 進場：遮罩由上往下擦開＋模糊變清楚＋輕微縮放，依序錯開 */
+.rv .frame{-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--w,0%) - 60%),transparent var(--w,0%));mask-image:linear-gradient(180deg,#000 calc(var(--w,0%) - 60%),transparent var(--w,0%));transition:--w 1.4s var(--ease) var(--d,0s),transform .6s var(--ease),box-shadow .6s var(--ease)}
+.rv .art{transform:scale(1.14);filter:blur(14px) saturate(.6);transition:transform 1.6s var(--ease) var(--d,0s),filter 1.4s var(--ease) var(--d,0s)}
+.rv .meta{opacity:0;transform:translateY(14px);transition:1s var(--ease) calc(var(--d,0s) + .35s)}
+.rv.in .frame{--w:170%}.rv.in .art{transform:none;filter:none}.rv.in .meta{opacity:1;transform:none}
+@property --w{syntax:"<percentage>";inherits:true;initial-value:0%}
+/* 玻璃游標泡泡 */
+.glass{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.55);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.6);pointer-events:none;z-index:30;transform:scale(0);transition:transform .35s var(--ease)}
+.glass.on{transform:scale(1)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+/* 估價條 */
+.quote{position:sticky;bottom:14px;z-index:15;margin:30px auto 0;max-width:760px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-radius:999px;background:var(--night);color:#f3efe8;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);font-size:14px}
+.quote b{font:600 18px "Inter Tight";white-space:nowrap;color:var(--brass2)}
+.quote button{border:0;border-radius:999px;padding:10px 18px;background:var(--brass2);color:#2a1d10;font-weight:700;min-height:44px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:14px;transition:.4s var(--ease);z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+footer{background:var(--night);color:rgba(243,239,232,.7);padding:40px max(5vw,16px);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:1000px){.wall{--cols:3}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:96px}.stage{height:62vw}.wall{--cols:2}.nav nav{display:none}.frame{cursor:auto}.glass{display:none}}
+@media(max-width:420px){.wall{--cols:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span,.lead,.rv .meta{transform:none;opacity:1}.rv .art{transform:none;filter:none}.rv .frame{--w:170%}.mk path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><b>Polyglot <i>Pages</i></b><nav><a href="#top">首頁</a><a class="on" href="#works">作品集</a><a href="#works">方案</a><a href="#works">聯絡</a></nav></header>
+
+<section class="hero" id="top">
+  <div class="glow"></div>
+  <div>
+    <p class="kick">Selected works</p>
+    <h1><span class="ln"><span>每一家店</span></span><span class="ln"><span>都值得一個<span class="mk">好門面<svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M18 46C14 20 80 6 128 10s70 22 60 40-62 26-112 22S6 52 24 34"/></svg></span></span></span></h1>
+    <p class="lead">先看我們做過的網站，挑一個喜歡的風格，再加上想要的動態效果，下方就會即時算出大概的預算。</p>
+    <a class="cta" href="#works">從作品開始挑 ↓</a>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="scroll">SCROLL</div>
+</section>
+
+<main class="band" id="works">
+  <div class="steps"><strong>三步驟估價</strong>
+    <span class="step" id="s1"><em>A</em>選作品風格</span><span class="arrow">→</span>
+    <span class="step" id="s2"><em>B</em>加動態效果</span><span class="arrow">→</span>
+    <span class="step" id="s3"><em>C</em>選方案</span>
+  </div>
+  <div class="bar2">
+    <div class="chips" id="tabs" role="tablist"></div>
+    <div class="chips" id="cats"></div>
+  </div>
+  <div class="wall" id="wall"></div>
+  <p class="note">以上作品名稱、店家與價格都是示範用的虛構內容，畫面全部用 CSS 繪製，沒有使用任何真實店家素材。</p>
+  <div class="quote" id="quote"><span id="qtxt">還沒選款，點卡片上的「＋選這款」開始</span><b id="qsum">US$0</b><button id="send" type="button">傳給我們估價</button></div>
+</main>
+
+<footer><span>Polyglot Pages · 作品集質感示範頁</span><span>版面、字體、動效拆解自參考網站的做法，素材與文案全部原創</span></footer>
+<div class="glass" id="glass">看作品介紹</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const W=[
+ {id:'A1',n:'HANA RAMEN',t:'拉麵店',c:'餐飲',ar:1.5,bg:'#1d1612',fg:'#f6e9d6',art:'radial-gradient(60% 50% at 70% 60%,#d9822b,transparent 70%),radial-gradient(40% 35% at 30% 40%,#8a3b12,transparent),linear-gradient(160deg,#2b1d14,#120c09)',tt:'一碗湯頭<br>熬十二小時',s:'TONKOTSU · SINCE 2012'},
+ {id:'A2',n:'NORTH DENTAL',t:'牙醫診所',c:'診所',ar:1.25,bg:'#f3f6f5',fg:'#163d3a',art:'linear-gradient(180deg,transparent 55%,#f3f6f5),radial-gradient(70% 60% at 75% 35%,#bfe0da,transparent 70%),linear-gradient(135deg,#e6efec,#d2e4df)',tt:'讓看牙<br>變成放鬆的事',s:'中文 · ENGLISH · TIẾNG VIỆT'},
+ {id:'A3',n:'MOSS STUDIO',t:'美髮沙龍',c:'美業',ar:.95,bg:'#e9e4dc',fg:'#2d2a26',art:'radial-gradient(45% 55% at 62% 42%,#a89a86,transparent 70%),radial-gradient(30% 30% at 35% 70%,#c9bca8,transparent),linear-gradient(180deg,#ddd5c9,#cfc5b6)',tt:'Quiet<br>hair studio',s:'BOOK ONLINE',b:1},
+ {id:'A4',n:'LOTUS TEA',t:'手搖飲',c:'餐飲',ar:1.6,bg:'#f7efe3',fg:'#3b2a1a',art:'radial-gradient(35% 50% at 72% 55%,#e9b872,transparent 70%),radial-gradient(25% 30% at 82% 40%,#fff4df,transparent),linear-gradient(120deg,#f5e7d0,#efd7b1)',tt:'今天的茶<br>今天現煮',s:'BOBA · FRESH DAILY',b:1},
+ {id:'A5',n:'BAY ACUPUNCTURE',t:'針灸中醫',c:'診所',ar:1.05,bg:'#0f2422',fg:'#e8efe9',art:'radial-gradient(60% 50% at 50% 30%,#2f5b52,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 22px),linear-gradient(180deg,#183631,#0c1c1a)',tt:'身體會說話<br>我們仔細聽',s:'TCM CLINIC'},
+ {id:'A6',n:'SAKURA NAILS',t:'美甲',c:'美業',ar:1.4,bg:'#fbf1f1',fg:'#5a2d36',art:'radial-gradient(30% 40% at 70% 45%,#f2b8c2,transparent 70%),radial-gradient(25% 30% at 40% 65%,#f7d6dc,transparent),linear-gradient(150deg,#fdf5f5,#f6e1e4)',tt:'指尖的<br>小小季節',s:'GEL · ART · CARE',b:1},
+ {id:'A7',n:'GOLDEN WOK',t:'中式餐館',c:'餐飲',ar:1.15,bg:'#2a0f0c',fg:'#ffe3b8',art:'radial-gradient(50% 40% at 60% 55%,#c4361f,transparent 70%),radial-gradient(30% 25% at 40% 40%,#f2a33a,transparent),linear-gradient(170deg,#3d1510,#1c0907)',tt:'家的味道<br>大火快炒',s:'DINE-IN · TAKEOUT'},
+ {id:'A8',n:'BRIGHT TUTOR',t:'補習班',c:'教育',ar:1.55,bg:'#f4f4ef',fg:'#1f2b4a',art:'linear-gradient(90deg,transparent 48%,rgba(31,43,74,.08) 48% 49%,transparent 49%),radial-gradient(40% 50% at 78% 50%,#ffd966,transparent 70%),linear-gradient(135deg,#f7f6ef,#e9e8dc)',tt:'每週進步<br>看得見',s:'SAT · AP · 中文',b:1},
+ {id:'A9',n:'CEDAR MASSAGE',t:'按摩養生',c:'美業',ar:1.3,bg:'#1c1813',fg:'#efe6d8',art:'radial-gradient(50% 60% at 70% 50%,#6b5235,transparent 70%),radial-gradient(20% 30% at 30% 30%,#a07e52,transparent),linear-gradient(180deg,#2a231b,#15110d)',tt:'把一週的累<br>留在這裡',s:'BODY · FOOT · SPA'},
+ {id:'A10',n:'PHO 88',t:'越南河粉',c:'餐飲',ar:1.0,bg:'#f2efe4',fg:'#24361f',art:'radial-gradient(40% 40% at 55% 55%,#d8c69a,transparent 70%),radial-gradient(18% 22% at 70% 35%,#6f9a4f,transparent),linear-gradient(150deg,#f1ecdc,#e3dcc5)',tt:'清湯<br>慢火',s:'PHỞ · BÁNH MÌ'},
+ {id:'A11',n:'KIDS ART LAB',t:'兒童美術',c:'教育',ar:1.2,bg:'#fff8ec',fg:'#2e3a59',art:'radial-gradient(18% 22% at 25% 35%,#ff8a65,transparent 70%),radial-gradient(20% 24% at 70% 30%,#64b5f6,transparent 70%),radial-gradient(22% 26% at 55% 70%,#ffd54f,transparent 70%),#fff6e6',tt:'畫畫<br>是第一種語言',s:'AGES 4–12',b:1},
+ {id:'A12',n:'IVY DERMA',t:'皮膚科',c:'診所',ar:1.45,bg:'#f6f3ef',fg:'#3a2f2a',art:'radial-gradient(45% 55% at 72% 50%,#e9d5c3,transparent 70%),linear-gradient(120deg,#f7f2ec,#ede3d8)',tt:'好皮膚<br>從了解開始',s:'MEDICAL · AESTHETIC'}
+];
+const FX=[
+ {id:'B1',n:'雙層視差首屏',t:'滾動時前後景分開移動',ar:1.5,bg:'#0d1b24',fg:'#e6f0f5',art:'radial-gradient(50% 30% at 50% 100%,#1f4e63,transparent),radial-gradient(30% 20% at 70% 30%,#d8eef7,transparent 70%),linear-gradient(180deg,#132a37,#0a141b)',tt:'Parallax<br>hero',s:'+ US$100'},
+ {id:'B2',n:'文字逐行浮現',t:'標題一行一行升起',ar:1.25,bg:'#f4f1ea',fg:'#1f1c18',art:'repeating-linear-gradient(180deg,transparent 0 22%,rgba(31,28,24,.08) 22% 24%),#f4f1ea',tt:'Line<br>reveal',s:'+ US$60'},
+ {id:'B3',n:'作品遮罩擦開',t:'圖片由模糊擦成清楚',ar:1.1,bg:'#1a1d1b',fg:'#eef0ec',art:'linear-gradient(180deg,#5d7a68 0 50%,transparent 80%),#1a1d1b',tt:'Mask<br>wipe',s:'+ US$80'},
+ {id:'B4',n:'菜單橫向滑動',t:'菜色或服務左右滑',ar:1.6,bg:'#fbf3e6',fg:'#3a2412',art:'repeating-linear-gradient(90deg,#f0d3a8 0 22%,transparent 22% 26%),#fbf3e6',tt:'Snap<br>carousel',s:'+ US$80'}
+];
+const CATS=['全部','餐飲','診所','美業','教育'];
+const $=s=>document.querySelector(s);
+const shot=(w,extra='')=>`<div class="shot" style="--ar:${w.ar};--bg:${w.bg};--fg:${w.fg};--art:${w.art}${extra}"><div class="bar">${w.n}<i><s></s><s></s><s></s></i></div><div class="body"><div class="art"></div><div class="tt">${w.tt}<small>${w.s}</small>${w.b?'<span class="btn">RESERVE</span>':''}</div></div></div>`;
+$('#stage').innerHTML=[W[0],W[1],W[4]].map(w=>`<div class="fl">${shot(w)}</div>`).join('');
+
+let tab='A',cat='全部';const picked=new Set();
+const tabs=$('#tabs'),cats=$('#cats'),wall=$('#wall');
+function renderChips(){
+  tabs.innerHTML=[['A','作品'],['B','特效']].map(([k,l])=>`<button class="chip${tab===k?' on':''}" role="tab" aria-selected="${tab===k}" data-tab="${k}">${k} ${l}</button>`).join('');
+  cats.style.display=tab==='A'?'':'none';
+  cats.innerHTML=CATS.map(c=>{const n=c==='全部'?W.length:W.filter(w=>w.c===c).length;return `<button class="chip${cat===c?' on':''}" data-cat="${c}">${c}<sup>${n}</sup></button>`}).join('');
+}
+function cols(){const w=innerWidth;return w<=420?1:w<=760?2:w<=1000?3:4}
+function renderWall(){
+  const list=tab==='A'?W.filter(w=>cat==='全部'||w.c===cat):FX;
+  const n=cols();const cs=Array.from({length:n},()=>({h:0,html:''}));
+  list.forEach((w,i)=>{const c=cs.reduce((a,b)=>b.h<a.h?b:a);c.h+=1/w.ar+.25;
+    c.html+=`<article class="card rv" style="--d:${(i%n)*.09+Math.floor(i/n)*.05}s"><div class="frame" data-k="${w.id}">${shot(w)}<button class="pick${picked.has(w.id)?' on':''}" data-pick="${w.id}" type="button">${picked.has(w.id)?'✓ 已選':'＋ 選這款'}</button></div><div class="meta"><span>${w.id}</span><b>${w.n}</b><span>${w.t}</span></div></article>`});
+  wall.style.setProperty('--cols',n);
+  wall.innerHTML=list.length?cs.map(c=>`<div class="col">${c.html}</div>`).join(''):'<p class="empty">這個分類還沒有作品</p>';
+  wall.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderChips();renderWall()});
+cats.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;renderChips();renderWall()});
+wall.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const id=b.dataset.pick;
+  if(id[0]==='A'){[...picked].filter(x=>x[0]==='A').forEach(x=>picked.delete(x))}
+  picked.has(id)?picked.delete(id):picked.add(id);
+  wall.querySelectorAll('[data-pick]').forEach(p=>{const on=picked.has(p.dataset.pick);p.classList.toggle('on',on);p.textContent=on?'✓ 已選':'＋ 選這款'});updQuote()});
+function updQuote(){
+  const a=[...picked].find(x=>x[0]==='A'),fx=FX.filter(f=>picked.has(f.id));
+  const price={B1:100,B2:60,B3:80,B4:80};
+  const sum=(a?299:0)+fx.reduce((s,f)=>s+price[f.id],0);
+  $('#qtxt').textContent=a?`${a} ${W.find(w=>w.id===a).n}${fx.length?' ＋ '+fx.map(f=>f.n).join('、'):''} · Basic 方案`:(fx.length?'已選特效，再挑一個作品風格':'還沒選款，點卡片上的「＋選這款」開始');
+  $('#qsum').textContent='US$'+sum.toLocaleString();
+  $('#s1').classList.toggle('done',!!a);$('#s2').classList.toggle('done',fx.length>0);$('#s3').classList.toggle('done',!!a);
+}
+$('#send').addEventListener('click',()=>{const t=$('#toast');t.textContent=picked.size?'示範頁：正式版這裡會帶著選好的內容開 LINE／Email':'先選一個作品風格吧';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)});
+const glass=$('#glass');let gx=0,gy=0,tx=0,ty=0;
+wall.addEventListener('pointerover',e=>{const f=e.target.closest('.frame');glass.classList.toggle('on',!!f&&!e.target.closest('.pick'))});
+wall.addEventListener('pointerleave',()=>glass.classList.remove('on'));
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+(function loop(){gx+=(tx-gx)*.18;gy+=(ty-gy)*.18;glass.style.translate=`${gx}px ${gy}px`;requestAnimationFrame(loop)})();
+const nav=$('#nav');const onScroll=()=>nav.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',onScroll,{passive:true});onScroll();
+let lastCols=cols();addEventListener('resize',()=>{if(cols()!==lastCols){lastCols=cols();renderWall()}});
+renderChips();renderWall();updQuote();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "287f6eb0a907468f8f412adfd0ed2406"}'></script></body>
+</html>

@@ -304,6 +304,88 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
   .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 6px; }
   .marquee .dup { display: none; }
 }
+
+/* ==================== Example cards: wipe-in and hover glow ==================== */
+.work .card { position: relative; }
+.work .shot { position: relative; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.work .card:hover .shot { transform: translateY(-4px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 18px 40px -14px color-mix(in srgb, var(--accent) 55%, transparent); }
+.work .card:hover .shot img { transform: scale(1.05); }
+@property --wipe { syntax: "<percentage>"; inherits: true; initial-value: 170%; }
+.js .work .card[data-reveal] .shot { --wipe: 0%; -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--wipe) - 60%), transparent var(--wipe)); mask-image: linear-gradient(180deg, #000 calc(var(--wipe) - 60%), transparent var(--wipe)); transition: --wipe 1.4s var(--ease) calc(var(--i, 0) * 90ms), transform .6s var(--ease), box-shadow .6s var(--ease); }
+.js .work .card[data-reveal] .shot img { transform: scale(1.12); filter: blur(10px) saturate(.7); transition: transform 1.6s var(--ease) calc(var(--i, 0) * 90ms), filter 1.3s var(--ease) calc(var(--i, 0) * 90ms); }
+.js .work .card[data-reveal].in .shot { --wipe: 170%; }
+.js .work .card[data-reveal].in .shot img { transform: none; filter: none; }
+.js .work .card[data-reveal].in:hover .shot img { transform: scale(1.05); transition: transform .6s var(--ease); }
+.pick { position: absolute; top: 34px; right: 34px; z-index: 2; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: color-mix(in srgb, var(--text) 78%, transparent); color: var(--accent-text); font: 600 .85rem var(--font-body); cursor: pointer; backdrop-filter: blur(6px); transition: background .3s, color .3s, transform .5s var(--ease); }
+.work .card:hover .pick { transform: translateY(-4px); }
+.pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 560px) { .pick { top: 24px; right: 24px; min-height: 32px; padding: 0 10px; font-size: .75rem; } }
+
+/* ==================== Quote builder ==================== */
+#estimate { padding-bottom: 0; }
+.est-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 22px 0 18px; padding: 0; }
+.est-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: .95rem; transition: border-color .4s, background .4s; }
+.est-steps span, .est legend span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep); font: 600 .8rem var(--font-body); transition: background .4s, color .4s; }
+.est-steps li.done { border-color: var(--accent); }
+.est-steps li.done span { background: var(--accent); color: var(--accent-text); }
+.est { display: grid; gap: 16px; }
+.est fieldset { margin: 0; min-width: 0; }
+.est legend { float: left; width: 100%; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font: 600 1.15rem var(--font-display); }
+.est legend + * { clear: both; }
+.est select { display: block; width: 100%; max-width: 420px; margin-top: 10px; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 16px var(--font-body); }
+.est select:focus-visible, .est input:focus-visible + * { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fx-grid { display: grid; gap: 12px; margin-top: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.fx { position: relative; display: grid; gap: 6px; padding: 10px 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; transition: border-color .3s, box-shadow .3s, transform .4s var(--ease); }
+.fx:hover { transform: translateY(-2px); }
+.fx input { position: absolute; opacity: 0; pointer-events: none; }
+.fx:has(input:checked) { border-color: var(--accent); box-shadow: 0 10px 24px -14px var(--accent); }
+.fx:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fx-t { display: flex; justify-content: space-between; gap: 8px; padding-inline: 4px; }
+.fx-t em { font-style: normal; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.fx:has(input:checked) .fx-t b::before { content: "✓ "; color: var(--accent); }
+.fx-d { padding-inline: 4px; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+.fx-demo { position: relative; display: block; height: 92px; border-radius: 8px; overflow: hidden; background: linear-gradient(160deg, var(--accent-soft), color-mix(in srgb, var(--gold) 30%, var(--surface))); }
+.fx-demo i { position: absolute; display: block; border-radius: 4px; transition: transform 1.2s var(--ease), opacity 1.2s var(--ease), filter 1.2s var(--ease); }
+/* layered hero: back hill, front hill, title move at different speeds */
+.fx-parallax i:nth-child(1) { left: -10%; right: -10%; bottom: -30%; height: 80%; border-radius: 50% 50% 0 0; background: color-mix(in srgb, var(--gold) 55%, var(--surface)); }
+.fx-parallax i:nth-child(2) { left: -20%; right: 30%; bottom: -45%; height: 80%; border-radius: 50% 50% 0 0; background: var(--accent); }
+.fx-parallax i:nth-child(3) { left: 12px; top: 14px; width: 46%; height: 10px; background: var(--text); }
+.fx-parallax:hover i:nth-child(1), .fx-parallax:has(input:checked) i:nth-child(1) { transform: translateY(-8px); }
+.fx-parallax:hover i:nth-child(2), .fx-parallax:has(input:checked) i:nth-child(2) { transform: translateY(-22px); }
+.fx-parallax:hover i:nth-child(3), .fx-parallax:has(input:checked) i:nth-child(3) { transform: translateY(10px); }
+/* headline lines rising */
+.fx-lines i { left: 14px; height: 10px; background: var(--text); opacity: 0; transform: translateY(14px); }
+.fx-lines i:nth-child(1) { top: 20px; width: 62%; }
+.fx-lines i:nth-child(2) { top: 40px; width: 48%; transition-delay: .12s; }
+.fx-lines i:nth-child(3) { top: 60px; width: 30%; height: 8px; background: var(--accent); transition-delay: .24s; }
+.fx-lines:hover i, .fx-lines:has(input:checked) i { opacity: 1; transform: none; }
+/* photo sweeping in from soft to sharp */
+.fx-wipe i:nth-child(1) { inset: 10px; background: radial-gradient(circle at 70% 40%, var(--gold), transparent 55%), linear-gradient(135deg, var(--accent), var(--accent-deep)); filter: blur(8px); transform: scale(1.12); clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease), filter 1.2s var(--ease), transform 1.4s var(--ease); }
+.fx-wipe i:nth-child(n+2) { display: none; }
+.fx-wipe:hover i:nth-child(1), .fx-wipe:has(input:checked) i:nth-child(1) { filter: none; transform: none; clip-path: inset(0); }
+/* sideways strip */
+.fx-swipe i { top: 16px; bottom: 16px; width: 42%; background: var(--surface); box-shadow: var(--shadow-sm); border-top: 18px solid color-mix(in srgb, var(--accent) 70%, var(--gold)); }
+.fx-swipe i:nth-child(1) { left: 10px; } .fx-swipe i:nth-child(2) { left: 50%; } .fx-swipe i:nth-child(3) { left: 92%; }
+.fx-swipe:hover i, .fx-swipe:has(input:checked) i { transform: translateX(-60%); }
+.plan-pick { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.plan-pick label { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; transition: border-color .3s, box-shadow .3s; }
+.plan-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.plan-pick span { font: 600 1.5rem var(--font-display); font-variant-numeric: tabular-nums; }
+.plan-pick label:has(input:checked) { border-color: var(--accent); box-shadow: 0 10px 24px -14px var(--accent); }
+.plan-pick label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.care-pick { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; min-height: 44px; cursor: pointer; }
+.care-pick input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex: none; }
+.est-fine { margin-top: 14px; font-size: .9rem; }
+.est-bar { position: sticky; bottom: 12px; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; width: min(760px, calc(100% - 24px)); margin: 28px auto clamp(40px, 6vw, 72px); padding: 10px 10px 10px 22px; border-radius: 999px; background: var(--text); color: var(--accent-text); box-shadow: 0 20px 44px -18px rgba(43, 33, 28, .6); }
+.est-sum { display: grid; gap: 0; min-width: 0; }
+.est-what { font-size: .88rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.est-total b { font: 600 1.35rem var(--font-display); color: color-mix(in srgb, var(--gold) 60%, #fff); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.est-total small { font-size: .8rem; opacity: .75; white-space: nowrap; }
+.est-bar .btn { min-height: 44px; }
+@media (max-width: 560px) { .est-bar { border-radius: 18px; padding: 12px 14px; } .est-bar .btn { width: 100%; } .plan-pick span { font-size: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .js .work .card[data-reveal] .shot { --wipe: 170%; } .js .work .card[data-reveal] .shot img { transform: none; filter: none; } .fx-demo i { transition: none; } }
+
 </style>
 <script type="application/ld+json">
 {
@@ -458,36 +540,42 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
     <ul class="grid work">
       <li class="card">
         <a class="shot" href="templates/restaurant/en/"><img src="img/restaurant-en.webp" width="640" height="400" loading="lazy" alt="Hiyori Kitchen example restaurant site, home page"></a>
+        <button class="pick" type="button" data-pick="restaurant" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Hiyori Kitchen</h3>
         <p class="kind">Example restaurant</p>
         <p class="langs"><a href="templates/restaurant/en/">English</a><a href="templates/restaurant/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/restaurant/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
       <li class="card">
         <a class="shot" href="templates/dental/en/"><img src="img/dental-en.webp" width="640" height="400" loading="lazy" alt="Aoi Window Dental example dental clinic site, home page"></a>
+        <button class="pick" type="button" data-pick="dental" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Aoi Window Dental</h3>
         <p class="kind">Example dental clinic</p>
         <p class="langs"><a href="templates/dental/en/">English</a><a href="templates/dental/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/dental/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
       <li class="card">
         <a class="shot" href="templates/education/en/"><img src="img/education-en.webp" width="640" height="400" loading="lazy" alt="Brightpath Learning Center example tutoring site, home page"></a>
+        <button class="pick" type="button" data-pick="education" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Brightpath Learning</h3>
         <p class="kind">Example tutoring center</p>
         <p class="langs"><a href="templates/education/en/">English</a><a href="templates/education/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/education/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
       <li class="card">
         <a class="shot" href="templates/beauty/en/"><img src="img/beauty-en.webp" width="640" height="400" loading="lazy" alt="Mist Hair and Nail example salon site, home page"></a>
+        <button class="pick" type="button" data-pick="beauty" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Mist Hair &amp; Nail</h3>
         <p class="kind">Example hair and nail salon</p>
         <p class="langs"><a href="templates/beauty/en/">English</a><a href="templates/beauty/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/beauty/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
       <li class="card">
         <a class="shot" href="templates/consulting/en/"><img src="img/consulting-en.webp" width="640" height="400" loading="lazy" alt="Hartwell and Co. Advisors example accounting office site, home page"></a>
+        <button class="pick" type="button" data-pick="consulting" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Hartwell &amp; Co.</h3>
         <p class="kind">Example accounting office</p>
         <p class="langs"><a href="templates/consulting/en/">English</a><a href="templates/consulting/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/consulting/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
       <li class="card">
         <a class="shot" href="templates/realestate/en/"><img src="img/realestate-en.webp" width="640" height="400" loading="lazy" alt="Keystone Realty example real estate site, home page"></a>
+        <button class="pick" type="button" data-pick="realestate" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Keystone Realty</h3>
         <p class="kind">Example realtor</p>
         <p class="langs"><a href="templates/realestate/en/">English</a><a href="templates/realestate/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/realestate/zh-CN/" lang="zh-Hans">简体</a></p>
@@ -540,6 +628,51 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
     <div class="card care">
       <p><strong>Website Care, $49/month, optional.</strong> Up to 3 small updates a month (hours, menu, prices, photos): email me and I update your site and keep your Google Business Profile in sync. The first month is free with every site. Cancel any time; the site stays yours.</p>
     </div>
+  </div>
+</section>
+
+
+<section id="founding">
+  <div class="wrap">
+    <h2>Founding Client Program — 5 spots</h2>
+    <p class="lead">A trilingual website (English + Traditional + Simplified Chinese) for your business: founding price US$299 locked (comparable sites typically cost US$2,000+), pay only after you approve the finished site, files are yours, no monthly fees. First month of Website Care free.</p>
+    <div class="card care">
+      <p>In exchange, founding clients share a named review, allow us to show the finished site as a case study, and get US$50 (or 3 months of Care) for every business they refer that signs up.</p>
+      <p>We work with Chinese-owned local businesses anywhere in the US, Australia, and New Zealand — fully remote.</p>
+      <p><a class="btn" href="#estimate">Get a quote</a> <a class="btn ghost" href="mailto:polyglotpages.studio@gmail.com?subject=Founding%20client%20spot">Claim a founding spot</a></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== Section: Quote builder ==================== -->
+<section id="estimate">
+  <div class="wrap">
+    <h2>Build your quote in three steps</h2>
+    <p class="lead">Pick a style you like, add motion if you want it, choose a plan. The total updates as you go, and one tap sends it to me.</p>
+    <ol class="est-steps" aria-hidden="true"><li data-s="a"><span>A</span>Style</li><li data-s="b"><span>B</span>Motion</li><li data-s="c"><span>C</span>Plan</li></ol>
+    <form class="est" id="est-form" novalidate>
+      <fieldset class="card est-a"><legend><span>A</span>Style</legend>
+        <label class="muted" for="est-style">Tap “+ Pick this style” on any example above, or choose here:</label>
+        <select id="est-style"><option value="">No style picked yet</option><option value="restaurant">Hiyori Kitchen</option><option value="dental">Aoi Window Dental</option><option value="education">Brightpath Learning</option><option value="beauty">Mist Hair &amp; Nail</option><option value="consulting">Hartwell &amp; Co.</option><option value="realestate">Keystone Realty</option></select>
+      </fieldset>
+      <fieldset class="card est-b"><legend><span>B</span>Motion</legend>
+        <p class="muted">Optional. Each one is added to the site you choose. Hover or tap to preview.</p>
+        <div class="fx-grid"><label class="fx fx-parallax"><input type="checkbox" name="fx" value="parallax" data-price="60"><span class="fx-demo" aria-hidden="true"><i></i><i></i><i></i></span><span class="fx-t"><b>Layered hero</b><em>+$60</em></span><span class="fx-d">The top photo and text move at different speeds as you scroll.</span></label><label class="fx fx-lines"><input type="checkbox" name="fx" value="lines" data-price="30"><span class="fx-demo" aria-hidden="true"><i></i><i></i><i></i></span><span class="fx-t"><b>Headline reveal</b><em>+$30</em></span><span class="fx-d">Headlines rise in one line at a time.</span></label><label class="fx fx-wipe"><input type="checkbox" name="fx" value="wipe" data-price="40"><span class="fx-demo" aria-hidden="true"><i></i><i></i><i></i></span><span class="fx-t"><b>Photo wipe-in</b><em>+$40</em></span><span class="fx-d">Photos sweep in from soft to sharp as they come into view.</span></label><label class="fx fx-swipe"><input type="checkbox" name="fx" value="swipe" data-price="50"><span class="fx-demo" aria-hidden="true"><i></i><i></i><i></i></span><span class="fx-t"><b>Swipe gallery</b><em>+$50</em></span><span class="fx-d">Menu items or services slide sideways, easy on phones.</span></label></div>
+      </fieldset>
+      <fieldset class="card est-c"><legend><span>C</span>Plan</legend>
+        <div class="plan-pick">
+          <label><input type="radio" name="plan" value="basic" data-price="299" checked><b>Basic</b><span>$299</span></label>
+          <label><input type="radio" name="plan" value="pro" data-price="499"><b>Pro</b><span>$499</span></label>
+        </div>
+        <label class="care-pick"><input type="checkbox" id="est-care">Add Website Care ($49/month, first month free)</label>
+      </fieldset>
+    </form>
+    <p class="muted est-fine">Prices in US dollars. This is an estimate; I confirm the final price by email before you pay anything.</p>
+  </div>
+  <div class="est-bar" id="est-bar">
+    <div class="est-sum"><span class="est-what" id="est-what">No style picked yet</span><span class="est-total"><small>Estimated total</small> <b id="est-total">$299</b> <small id="est-dep"></small></span></div>
+    <a class="btn" id="est-send" href="mailto:polyglotpages.studio@gmail.com">Email me this quote</a>
   </div>
 </section>
 
@@ -688,6 +821,48 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
       radios[(i + 1) % radios.length].checked = true;
     }, 3200);
   }
+})();
+</script>
+<script>
+window.EST={"plus": "+ Pick this style", "picked": "✓ Picked", "none": "No style picked yet", "dep": "50% deposit to start", "month": "/month", "mailSub": "Website quote", "mail": ["Hi, I would like a quote for this website:", "Style: {a}", "Motion: {b}", "Plan: {c}", "Website Care: {d}", "Estimated total: {t} (50% deposit {h})", "", "My business name:", "My city:"], "yes": "Yes", "no": "No", "nofx": "None", "fxNames": {"parallax": "Layered hero", "lines": "Headline reveal", "wipe": "Photo wipe-in", "swipe": "Swipe gallery"}, "styles": {"restaurant": "Hiyori Kitchen", "dental": "Aoi Window Dental", "education": "Brightpath Learning", "beauty": "Mist Hair & Nail", "consulting": "Hartwell & Co.", "realestate": "Keystone Realty"}};
+(function () {
+  var E = window.EST, form = document.getElementById('est-form');
+  if (!E || !form) return;
+  var sel = document.getElementById('est-style'), care = document.getElementById('est-care');
+  var send = document.getElementById('est-send'), base = send.getAttribute('href');
+  var picks = [].slice.call(document.querySelectorAll('.pick'));
+  var steps = {}; [].forEach.call(document.querySelectorAll('.est-steps li'), function (li) { steps[li.dataset.s] = li; });
+  function setStyle(k) {
+    sel.value = k;
+    picks.forEach(function (b) { var on = b.dataset.pick === k; b.setAttribute('aria-pressed', on); b.textContent = on ? E.picked : E.plus; });
+    update();
+  }
+  function update() {
+    var plan = form.querySelector('input[name=plan]:checked');
+    var fx = [].slice.call(form.querySelectorAll('input[name=fx]:checked'));
+    var total = +plan.dataset.price + fx.reduce(function (s, i) { return s + +i.dataset.price; }, 0);
+    var style = sel.value ? E.styles[sel.value] : '';
+    var planName = plan.value === 'pro' ? 'Pro' : 'Basic';
+    var fxNames = fx.map(function (i) { return E.fxNames[i.value]; });
+    document.getElementById('est-total').textContent = '$' + total;
+    document.getElementById('est-dep').textContent = E.dep + ' $' + Math.round(total / 2) + (care.checked ? ' · + $49' + E.month : '');
+    document.getElementById('est-what').textContent = (style || E.none) + ' · ' + planName + (fxNames.length ? ' + ' + fxNames.join(', ') : '');
+    steps.a.classList.toggle('done', !!style); steps.b.classList.toggle('done', fx.length > 0); steps.c.classList.toggle('done', !!style);
+    var body = E.mail.join('\n').replace('{a}', style || '-').replace('{b}', fxNames.join(', ') || E.nofx).replace('{c}', planName + ' $' + plan.dataset.price)
+      .replace('{d}', care.checked ? E.yes : E.no).replace('{t}', '$' + total).replace('{h}', '$' + Math.round(total / 2));
+    send.setAttribute('href', base + '?subject=' + encodeURIComponent(E.mailSub + ': ' + planName + ' $' + total) + '&body=' + encodeURIComponent(body));
+  }
+  picks.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      setStyle(on ? '' : b.dataset.pick);
+      if (!on) document.getElementById('estimate').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  sel.addEventListener('change', function () { setStyle(sel.value); });
+  form.addEventListener('change', function (e) { if (e.target !== sel) update(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  update();
 })();
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "287f6eb0a907468f8f412adfd0ed2406"}'></script></body>
