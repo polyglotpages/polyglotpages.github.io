@@ -387,6 +387,7 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 .plan-pick { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
 .plan-pick label { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; transition: border-color .3s, box-shadow .3s; }
 .plan-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.plan-gift { font-size: .85rem; color: var(--accent); font-weight: 600; }
 .plan-pick span { font: 600 1.5rem var(--font-display); font-variant-numeric: tabular-nums; }
 .plan-pick label:has(input:checked) { border-color: var(--accent); box-shadow: 0 10px 24px -14px var(--accent); }
 .plan-pick label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -684,7 +685,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <fieldset class="card est-c"><legend><span>C</span>选方案</legend>
         <div class="plan-pick">
           <label><input type="radio" name="plan" value="basic" data-price="299" checked><b>Basic</b><span>$299</span></label>
-          <label><input type="radio" name="plan" value="pro" data-price="499"><b>Pro</b><span>$499</span></label>
+          <label><input type="radio" name="plan" value="pro" data-price="499"><b>Pro</b><span>$499</span><small class="plan-gift">含 1 项动态效果免费</small></label>
         </div>
         <label class="care-pick"><input type="checkbox" id="est-care">加上网站维护 Website Care（每月 $49，首月免费）</label>
         <label class="care-pick"><input type="checkbox" id="est-founding">我要申请创始名额（前 5 家：确认满意后付款，不用订金）</label>
@@ -865,7 +866,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>
-window.EST={"plus": "＋选这款", "picked": "✓ 已选", "none": "还没选风格", "dep": "先付 50% 开工", "depFound": "确认满意后付款（创始）", "payStd": "先付 50% 订金 {h} 开工", "payFound": "确认满意后付款（创始，不用订金）", "month": "／月", "mailSub": "网站报价", "mail": ["你好，我想询问这个网站的价格：", "风格：{a}", "动态效果：{b}", "方案：{c}", "网站维护：{d}", "预估总价：{t} — {p}", "", "我的店名：", "所在城市："], "yes": "要", "no": "不用", "nofx": "不加", "fxNames": {"parallax": "双层动态首屏", "lines": "标题逐行浮现", "wipe": "照片擦开进场", "swipe": "菜单横向滑动"}, "styles": {"restaurant": "日和食堂", "dental": "青窗牙医诊所", "education": "青禾学苑", "beauty": "雾光 Mist Hair & Nail", "consulting": "恒信联合事务所", "realestate": "安居不动产"}};
+window.EST={"plus": "＋选这款", "picked": "✓ 已选", "none": "还没选风格", "dep": "先付 50% 开工", "depFound": "确认满意后付款（创始）", "payStd": "先付 50% 订金 {h} 开工", "payFound": "确认满意后付款（创始，不用订金）", "month": "／月", "mailSub": "网站报价", "mail": ["你好，我想询问这个网站的价格：", "风格：{a}", "动态效果：{b}", "方案：{c}", "网站维护：{d}", "预估总价：{t} — {p}", "", "我的店名：", "所在城市："], "yes": "要", "no": "不用", "nofx": "不加", "fxNames": {"parallax": "双层动态首屏", "lines": "标题逐行浮现", "wipe": "照片擦开进场", "swipe": "菜单横向滑动"}, "styles": {"restaurant": "日和食堂", "dental": "青窗牙医诊所", "education": "青禾学苑", "beauty": "雾光 Mist Hair & Nail", "consulting": "恒信联合事务所", "realestate": "安居不动产"}, "free": "免费"};
 (function () {
   var E = window.EST, form = document.getElementById('est-form');
   if (!E || !form) return;
@@ -881,10 +882,12 @@ window.EST={"plus": "＋选这款", "picked": "✓ 已选", "none": "还没选�
   function update() {
     var plan = form.querySelector('input[name=plan]:checked');
     var fx = [].slice.call(form.querySelectorAll('input[name=fx]:checked'));
-    var total = +plan.dataset.price + fx.reduce(function (s, i) { return s + +i.dataset.price; }, 0);
+    /* Pro includes one motion effect free: the most expensive one picked */
+    var gift = plan.value === 'pro' && fx.length ? fx.reduce(function (a, i) { return +i.dataset.price > +a.dataset.price ? i : a; }) : null;
+    var total = +plan.dataset.price + fx.reduce(function (s, i) { return s + (i === gift ? 0 : +i.dataset.price); }, 0);
     var style = sel.value ? E.styles[sel.value] : '';
     var planName = plan.value === 'pro' ? 'Pro' : 'Basic';
-    var fxNames = fx.map(function (i) { return E.fxNames[i.value]; });
+    var fxNames = fx.map(function (i) { return E.fxNames[i.value] + (i === gift ? ' (' + E.free + ')' : ''); });
     document.getElementById('est-total').textContent = '$' + total;
     document.getElementById('est-dep').textContent = (founding && founding.checked ? E.depFound : E.dep + ' $' + Math.round(total / 2)) + (care.checked ? ' · + $49' + E.month : '');
     document.getElementById('est-what').textContent = (style || E.none) + ' · ' + planName + (fxNames.length ? ' + ' + fxNames.join(', ') : '');

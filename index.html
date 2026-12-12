@@ -381,6 +381,7 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 .plan-pick { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
 .plan-pick label { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; transition: border-color .3s, box-shadow .3s; }
 .plan-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.plan-gift { font-size: .85rem; color: var(--accent); font-weight: 600; }
 .plan-pick span { font: 600 1.5rem var(--font-display); font-variant-numeric: tabular-nums; }
 .plan-pick label:has(input:checked) { border-color: var(--accent); box-shadow: 0 10px 24px -14px var(--accent); }
 .plan-pick label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -678,7 +679,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <fieldset class="card est-c"><legend><span>C</span>Plan</legend>
         <div class="plan-pick">
           <label><input type="radio" name="plan" value="basic" data-price="299" checked><b>Basic</b><span>$299</span></label>
-          <label><input type="radio" name="plan" value="pro" data-price="499"><b>Pro</b><span>$499</span></label>
+          <label><input type="radio" name="plan" value="pro" data-price="499"><b>Pro</b><span>$499</span><small class="plan-gift">Includes 1 motion effect free</small></label>
         </div>
         <label class="care-pick"><input type="checkbox" id="est-care">Add Website Care ($49/month, first month free)</label>
         <label class="care-pick"><input type="checkbox" id="est-founding">I’m applying for a founding spot (first 5: pay after approval, no deposit)</label>
@@ -859,7 +860,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>
-window.EST={"plus": "+ Pick this style", "picked": "✓ Picked", "none": "No style picked yet", "dep": "50% deposit to start", "depFound": "Pay after approval (founding)", "payStd": "50% deposit {h} to start", "payFound": "Pay after approval (founding, no deposit)", "month": "/month", "mailSub": "Website quote", "mail": ["Hi, I would like a quote for this website:", "Style: {a}", "Motion: {b}", "Plan: {c}", "Website Care: {d}", "Estimated total: {t} — {p}", "", "My business name:", "My city:"], "yes": "Yes", "no": "No", "nofx": "None", "fxNames": {"parallax": "Layered hero", "lines": "Headline reveal", "wipe": "Photo wipe-in", "swipe": "Swipe gallery"}, "styles": {"restaurant": "Hiyori Kitchen", "dental": "Aoi Window Dental", "education": "Brightpath Learning", "beauty": "Mist Hair & Nail", "consulting": "Hartwell & Co.", "realestate": "Keystone Realty"}};
+window.EST={"plus": "+ Pick this style", "picked": "✓ Picked", "none": "No style picked yet", "dep": "50% deposit to start", "depFound": "Pay after approval (founding)", "payStd": "50% deposit {h} to start", "payFound": "Pay after approval (founding, no deposit)", "month": "/month", "mailSub": "Website quote", "mail": ["Hi, I would like a quote for this website:", "Style: {a}", "Motion: {b}", "Plan: {c}", "Website Care: {d}", "Estimated total: {t} — {p}", "", "My business name:", "My city:"], "yes": "Yes", "no": "No", "nofx": "None", "fxNames": {"parallax": "Layered hero", "lines": "Headline reveal", "wipe": "Photo wipe-in", "swipe": "Swipe gallery"}, "styles": {"restaurant": "Hiyori Kitchen", "dental": "Aoi Window Dental", "education": "Brightpath Learning", "beauty": "Mist Hair & Nail", "consulting": "Hartwell & Co.", "realestate": "Keystone Realty"}, "free": "free"};
 (function () {
   var E = window.EST, form = document.getElementById('est-form');
   if (!E || !form) return;
@@ -875,10 +876,12 @@ window.EST={"plus": "+ Pick this style", "picked": "✓ Picked", "none": "No sty
   function update() {
     var plan = form.querySelector('input[name=plan]:checked');
     var fx = [].slice.call(form.querySelectorAll('input[name=fx]:checked'));
-    var total = +plan.dataset.price + fx.reduce(function (s, i) { return s + +i.dataset.price; }, 0);
+    /* Pro includes one motion effect free: the most expensive one picked */
+    var gift = plan.value === 'pro' && fx.length ? fx.reduce(function (a, i) { return +i.dataset.price > +a.dataset.price ? i : a; }) : null;
+    var total = +plan.dataset.price + fx.reduce(function (s, i) { return s + (i === gift ? 0 : +i.dataset.price); }, 0);
     var style = sel.value ? E.styles[sel.value] : '';
     var planName = plan.value === 'pro' ? 'Pro' : 'Basic';
-    var fxNames = fx.map(function (i) { return E.fxNames[i.value]; });
+    var fxNames = fx.map(function (i) { return E.fxNames[i.value] + (i === gift ? ' (' + E.free + ')' : ''); });
     document.getElementById('est-total').textContent = '$' + total;
     document.getElementById('est-dep').textContent = (founding && founding.checked ? E.depFound : E.dep + ' $' + Math.round(total / 2)) + (care.checked ? ' · + $49' + E.month : '');
     document.getElementById('est-what').textContent = (style || E.none) + ' · ' + planName + (fxNames.length ? ' + ' + fxNames.join(', ') : '');
