@@ -416,6 +416,15 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 @media (max-width: 560px) { .est-bar { border-radius: 18px; padding: 12px 14px; } .est-bar .btn { width: 100%; } .plan-pick span { font-size: 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .js .work .card[data-reveal] .shot { --wipe: 170%; } .js .work .card[data-reveal] .shot img { transform: none; filter: none; } .fx-demo i { transition: none; } }
 
+
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.quote-form{display:grid;gap:16px;margin-top:24px}
+.quote-form label{display:grid;gap:8px;font-weight:600}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:16px var(--font-body)}
+.quote-form textarea{min-height:96px;resize:vertical}
+.quote-form input:focus-visible,.quote-form select:focus-visible,.quote-form textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.quote-form .btn{justify-self:start;border:0;cursor:pointer;font:inherit}
+@media(max-width:640px){.quote-form .btn{width:100%}}
 </style>
 <script type="application/ld+json">
 {
@@ -667,6 +676,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 
+<section id="local-service">
+  <div class="wrap">
+    <h2>本地服务业？一页就够了。</h2>
+    <p class="lead">草坪、居家清洁、高压清洗、移动汽车美容——客人 Google 得到你、却没有网站可看，这一页补上。</p>
+    <div class="card care">
+      <p><strong>一页式网站，US$299 一次性。</strong>服务项目、服务范围、价格、前后对比照片、手机一键拨号。照片与资料确认后 5 个工作天上线。域名登记在你名下、档案归你、无强制月费。</p>
+      <p>可选 Website Care 维护 US$49／月，首月免费。创始名额两轨共用 5 家，确认成品满意后才付款。</p>
+      <p><a class="btn" href="#quote">获取报价</a> <a class="btn ghost" href="https://contra.com/shunfu_yang" target="_blank" rel="noopener">在 Contra 看范例</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="founding">
   <div class="wrap">
     <h2>创始客户计划 — 限 5 家</h2>
@@ -679,6 +700,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+
+<section id="quote">
+  <div class="wrap">
+    <h2>索取报价单</h2>
+    <p class="lead">两种服务、价格清楚。填完短表单送出，我会用 email 回复，通常一个工作天内。</p>
+    <div class="quote-grid">
+      <div class="card"><h3>三语网站</h3><p class="price">US$299–499 <small>一次性</small></p><p>Basic US$299 或 Pro US$499，英文、繁体中文、简体中文与语言切换。</p></div>
+      <div class="card"><h3>本地服务一页式网站</h3><p class="price">US$299 <small>一次性</small></p><p>英文一页式，适合草坪、清洁、高压清洗、移动汽车美容等本地服务业。</p></div>
+      <div class="card"><h3>Website Care 维护</h3><p class="price">US$49 <small>／月，可选</small></p><p>首月免费。创始名额两轨共用 5 家，确认成品满意后才付款。</p></div>
+    </div>
+    <form class="card quote-form" data-subject="Website quote request">
+      <label>服务
+        <select name="service" data-label="服务" required>
+          <option value="">请选择服务</option>
+          <option>三语网站 — Basic（US$299）</option>
+          <option>三语网站 — Pro（US$499）</option>
+          <option>本地服务一页式网站（US$299）</option>
+          <option>还不确定</option>
+        </select>
+      </label>
+      <label>店家名称
+        <input name="business" data-label="店家名称" type="text" autocomplete="organization" required>
+      </label>
+      <label>您的 email
+        <input name="email" data-label="Email" type="email" autocomplete="email" required>
+      </label>
+      <label>补充说明 <span class="muted">（可选）</span>
+        <textarea name="notes" data-label="补充说明" placeholder="城市、服务项目、现有网站或社群页"></textarea>
+      </label>
+      <button class="btn" type="submit">用 email 送出报价需求</button>
+      <p class="muted">送出会开启您的 email 并带入表单内容，本网站不储存资料。</p>
+    </form>
+  </div>
+</section>
 
 <!-- ==================== Section: Quote builder ==================== -->
 <section id="estimate">
@@ -921,6 +976,22 @@ window.EST={"plus": "＋选这款", "picked": "✓ 已选", "none": "还没选�
   form.addEventListener('change', function (e) { if (e.target !== sel) update(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   update();
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.quote-form').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var lines=[];
+      form.querySelectorAll('[name]').forEach(function(field){
+        if(field.value.trim()) lines.push(field.getAttribute('data-label')+': '+field.value.trim());
+      });
+      var subject=form.getAttribute('data-subject')||'Website quote request';
+      window.location.href='mailto:polyglotpages.studio@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+    });
+  });
 })();
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{token: 287f6eb0a907468f8f412adfd0ed2406}'></script></body>
