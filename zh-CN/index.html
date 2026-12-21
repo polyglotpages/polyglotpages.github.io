@@ -425,7 +425,18 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 .quote-form input:focus-visible,.quote-form select:focus-visible,.quote-form textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .quote-form .btn{justify-self:start;border:0;cursor:pointer;font:inherit}
 @media(max-width:640px){.quote-form .btn{width:100%}}
-</style>
+    /* ===== Why our price is lower ===== */
+    .why-price { padding-top: clamp(8px, 2vw, 24px); }
+    .why-price .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .why-list { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 6vw, 72px); }
+    .why-item { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 26px 4px 30px; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; }
+    .why-item:last-child { grid-column: 1 / -1; background: var(--accent-soft); border-top-color: var(--accent); padding-left: 20px; padding-right: 20px; margin-top: 8px; }
+    .why-num { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.35rem; line-height: 1.2; color: var(--accent); padding-top: 2px; }
+    .why-item h3 { margin: 0 0 8px; font-size: 1.18rem; }
+    .why-item p { margin: 0; color: var(--muted); max-width: 36em; }
+    @media (max-width: 720px) { .why-list { grid-template-columns: 1fr; } .why-item { grid-template-columns: 36px minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .why-item { transition: none; transform: none; } }
+  </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -676,7 +687,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 
-<section id="local-service">
+<!-- ================= 为什么我们价格比较低 ================= -->
+  <section id="why-lower" class="why-price" aria-labelledby="why-lower-title">
+    <div class="wrap">
+      <p class="eyebrow">诚实定价</p>
+      <h2 id="why-lower-title">为什么我们价格比较低</h2>
+      <p class="lead">不是偷工减料，而是把成本花在真正用得上的地方。省下来的钱，主要来自这五件事。</p>
+      <ol class="why-list">
+        <li class="card why-item"><span class="why-num" aria-hidden="true">01</span><div><h3>用现成行业模板定制，不从零设计</h3><p>从已为同类行业设计好的版式出发，换上你的文案、照片、颜色与方案，不必为从零设计的工时买单；成品依然是你的店的样子。</p></div></li>
+        <li class="card why-item"><span class="why-num" aria-hidden="true">02</span><div><h3>一页式聚焦，不做用不到的功能</h3><p>只做好客人真正需要的：你提供什么、为什么值得信任、怎么联系你。不硬塞预约系统、后台等用不到的功能，用不到，就不用花钱做、也不用维护。</p></div></li>
+        <li class="card why-item"><span class="why-num" aria-hidden="true">03</span><div><h3>AI 辅助制作，人工检查把关</h3><p>AI 协助加速文案、排版与制作；交付前由人工检查文字、链接与手机显示。省下的是工时，不是最后的检查。</p></div></li>
+        <li class="card why-item"><span class="why-num" aria-hidden="true">04</span><div><h3>线上交付，没有实体办公室成本</h3><p>全程线上沟通与交付，没有店面租金、展示间与业务团队的成本需要转嫁到你的价格上。</p></div></li>
+        <li class="card why-item"><span class="why-num" aria-hidden="true">05</span><div><h3>创始客户价，名额有限</h3><p>我们正在积累作品案例，早期客户以创始价合作，换取真实评价与案例展示授权。名额有限，这个价格不会长期开放。</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="local-service">
   <div class="wrap">
     <h2>本地服务业？一页就够了。</h2>
     <p class="lead">草坪、居家清洁、高压清洗、移动汽车美容——客人 Google 得到你、却没有网站可看，这一页补上。</p>
