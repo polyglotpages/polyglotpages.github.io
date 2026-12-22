@@ -436,6 +436,11 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
     .why-item p { margin: 0; color: var(--muted); max-width: 36em; }
     @media (max-width: 720px) { .why-list { grid-template-columns: 1fr; } .why-item { grid-template-columns: 36px minmax(0, 1fr); } }
     @media (prefers-reduced-motion: reduce) { .why-item { transition: none; transform: none; } }
+    /* ===== Holiday banner + founding spots (remove banner 2027-01-06) ===== */
+    .holiday-banner { background: var(--text); color: var(--accent-text); text-align: center; padding: .65rem 20px; font-size: .95rem; line-height: 1.5; }
+    .holiday-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .holiday-banner a:hover { color: color-mix(in srgb, var(--gold) 55%, #fff); }
+    .founding-spots { display: inline-block; margin: 0 0 1rem; padding: .35em 1em; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
   </style>
 <script type="application/ld+json">
 {
@@ -462,6 +467,8 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#main">跳到主要内容</a>
+<!-- Holiday banner: remove 2027-01-06 -->
+<p class="holiday-banner"><a href="#quote">圣诞跨年加赠——1/5 前询问，网站加赠免费 Google 商家整理。US$299，满意后付款。</a></p>
 
 <!-- ==================== Section: Header ==================== -->
 <header class="site-header">
@@ -719,6 +726,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="founding">
   <div class="wrap">
     <h2>创始客户计划 — 限 5 家</h2>
+    <!-- Founding spots remaining: update by hand when a spot is claimed -->
+    <p class="founding-spots">创始名额剩 5／5</p>
     <p class="lead">三语网站代制（英文＋繁体＋简体）：创始价 US$299 一次性 锁定（同类网站行情 US$2,000 起 一次性），确认成品满意后才付款，文件归您、无月费，Website Care 首月免费。</p>
     <div class="card care">
       <p>创始客户需提供具名评价一则、同意成品作为案例展示；转介绍同业成交，介绍人得 US$50 一次性 或 3 个月免费维护。</p>

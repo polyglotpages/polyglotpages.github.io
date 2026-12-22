@@ -430,6 +430,11 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
     .why-item p { margin: 0; color: var(--muted); max-width: 36em; }
     @media (max-width: 720px) { .why-list { grid-template-columns: 1fr; } .why-item { grid-template-columns: 36px minmax(0, 1fr); } }
     @media (prefers-reduced-motion: reduce) { .why-item { transition: none; transform: none; } }
+    /* ===== Holiday banner + founding spots (remove banner 2027-01-06) ===== */
+    .holiday-banner { background: var(--text); color: var(--accent-text); text-align: center; padding: .65rem 20px; font-size: .95rem; line-height: 1.5; }
+    .holiday-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .holiday-banner a:hover { color: color-mix(in srgb, var(--gold) 55%, #fff); }
+    .founding-spots { display: inline-block; margin: 0 0 1rem; padding: .35em 1em; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
   </style>
 <script type="application/ld+json">
 {
@@ -456,6 +461,8 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#main">Skip to main content</a>
+<!-- Holiday banner: remove 2027-01-06 -->
+<p class="holiday-banner"><a href="#quote">Christmas &amp; New Year bonus — ask by Jan 5 and get a free Google Business Profile cleanup with your website. US$299, pay after approval.</a></p>
 
 <!-- ==================== Section: Header ==================== -->
 <header class="site-header">
@@ -713,6 +720,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="founding">
   <div class="wrap">
     <h2>Founding Client Program — 5 spots</h2>
+    <!-- Founding spots remaining: update by hand when a spot is claimed -->
+    <p class="founding-spots">Founding spots remaining: 5 of 5</p>
     <p class="lead">A trilingual website (English + Traditional + Simplified Chinese) for your business: founding price US$299 one time locked (comparable sites typically cost US$2,000+ one time), pay only after you approve the finished site, files are yours, no monthly fees. First month of Website Care free.</p>
     <div class="card care">
       <p>In exchange, founding clients share a named review, allow us to show the finished site as a case study, and get US$50 one time (or 3 months of Care) for every business they refer that signs up.</p>
