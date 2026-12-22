@@ -212,6 +212,13 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 
 /* ==================== Example sites ==================== */
 .work-intro { max-width: 40em; }
+.work-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.work-filter button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 600 .95rem var(--font-body); cursor: pointer; transition: transform .35s var(--ease), opacity .35s var(--ease); }
+.work-filter button:hover { transform: translateY(-2px); }
+.work-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.work-filter button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.work li[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .work-filter button { transition: none; } .work-filter button:hover { transform: none; } }
 .work { list-style: none; margin: 28px 0 0; padding: 0; }
 .work li { padding: 14px 14px 18px; overflow: hidden; }
 .shot { display: block; overflow: hidden; border-radius: 10px; }
@@ -599,43 +606,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2>示例网站</h2>
     <p class="muted work-intro">这些是我自己做的模板，里面的店名、人物和评价都是虚构的，可以放心点进去看。每一款都有三种语言。</p>
+    <div class="work-filter" role="group" aria-label="按行业筛选示例网站"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="restaurant" aria-pressed="false">餐厅</button><button type="button" data-filter="dental" aria-pressed="false">牙科</button><button type="button" data-filter="tutoring" aria-pressed="false">补习</button><button type="button" data-filter="salon" aria-pressed="false">美业</button><button type="button" data-filter="accounting" aria-pressed="false">会计</button><button type="button" data-filter="realestate" aria-pressed="false">地产</button></div>
     <ul class="grid work">
-      <li class="card">
+      <li class="card" data-category="restaurant">
         <a class="shot" href="../templates/restaurant/zh-CN/"><img src="../img/restaurant-zh-CN.webp" width="640" height="400" loading="lazy" alt="示例餐厅“日和食堂”网站首页"></a>
         <button class="pick" type="button" data-pick="restaurant" aria-pressed="false">＋选这款</button>
         <h3>日和食堂</h3>
         <p class="kind">示例：餐厅</p>
         <p class="langs"><a href="../templates/restaurant/zh-CN/" lang="zh-Hans">简体</a><a href="../templates/restaurant/zh-TW/" lang="zh-Hant">繁體</a><a href="../templates/restaurant/en/" lang="en">English</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="dental">
         <a class="shot" href="../templates/dental/zh-CN/"><img src="../img/dental-zh-CN.webp" width="640" height="400" loading="lazy" alt="示例牙医“青窗牙医诊所”网站首页"></a>
         <button class="pick" type="button" data-pick="dental" aria-pressed="false">＋选这款</button>
         <h3>青窗牙医诊所</h3>
         <p class="kind">示例：牙医诊所</p>
         <p class="langs"><a href="../templates/dental/zh-CN/" lang="zh-Hans">简体</a><a href="../templates/dental/zh-TW/" lang="zh-Hant">繁體</a><a href="../templates/dental/en/" lang="en">English</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="tutoring">
         <a class="shot" href="../templates/education/zh-CN/"><img src="../img/education-zh-CN.webp" width="640" height="400" loading="lazy" alt="示例补习班“青禾学苑”网站首页"></a>
         <button class="pick" type="button" data-pick="education" aria-pressed="false">＋选这款</button>
         <h3>青禾学苑</h3>
         <p class="kind">示例：补习班</p>
         <p class="langs"><a href="../templates/education/zh-CN/" lang="zh-Hans">简体</a><a href="../templates/education/zh-TW/" lang="zh-Hant">繁體</a><a href="../templates/education/en/" lang="en">English</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="salon">
         <a class="shot" href="../templates/beauty/zh-CN/"><img src="../img/beauty-zh-CN.webp" width="640" height="400" loading="lazy" alt="示例美发美甲“雾光”网站首页"></a>
         <button class="pick" type="button" data-pick="beauty" aria-pressed="false">＋选这款</button>
         <h3>雾光 Mist Hair &amp; Nail</h3>
         <p class="kind">示例：美发美甲</p>
         <p class="langs"><a href="../templates/beauty/zh-CN/" lang="zh-Hans">简体</a><a href="../templates/beauty/zh-TW/" lang="zh-Hant">繁體</a><a href="../templates/beauty/en/" lang="en">English</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="accounting">
         <a class="shot" href="../templates/consulting/zh-CN/"><img src="../img/consulting-zh-CN.webp" width="640" height="400" loading="lazy" alt="示例事务所“恒信联合事务所”网站首页"></a>
         <button class="pick" type="button" data-pick="consulting" aria-pressed="false">＋选这款</button>
         <h3>恒信联合事务所</h3>
         <p class="kind">示例：会计事务所</p>
         <p class="langs"><a href="../templates/consulting/zh-CN/" lang="zh-Hans">简体</a><a href="../templates/consulting/zh-TW/" lang="zh-Hant">繁體</a><a href="../templates/consulting/en/" lang="en">English</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="realestate">
         <a class="shot" href="../templates/realestate/zh-CN/"><img src="../img/realestate-zh-CN.webp" width="640" height="400" loading="lazy" alt="示例房仲“安居不动产”网站首页"></a>
         <button class="pick" type="button" data-pick="realestate" aria-pressed="false">＋选这款</button>
         <h3>安居不动产</h3>
@@ -1032,5 +1040,20 @@ window.EST={"plus": "＋选这款", "picked": "✓ 已选", "none": "还没选�
 })();
 </script>
 <script src="//code.tidio.co/r65s5hj9sldnhr5gzxm8jfm5dpv84lev.js" async></script>
+<script>
+(function () {
+  var bar = document.querySelector('.work-filter');
+  if (!bar) return;
+  var buttons = [].slice.call(bar.querySelectorAll('button[data-filter]'));
+  var cards = [].slice.call(document.querySelectorAll('#work .work li[data-category]'));
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-filter]');
+    if (!btn) return;
+    var f = btn.dataset.filter;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    cards.forEach(function (c) { c.hidden = f !== 'all' && c.dataset.category !== f; });
+  });
+})();
+</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{token: 287f6eb0a907468f8f412adfd0ed2406}'></script></body>
 </html>

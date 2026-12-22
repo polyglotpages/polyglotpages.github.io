@@ -206,6 +206,13 @@ section h2::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 
 /* ==================== Example sites ==================== */
 .work-intro { max-width: 40em; }
+.work-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.work-filter button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 600 .95rem var(--font-body); cursor: pointer; transition: transform .35s var(--ease), opacity .35s var(--ease); }
+.work-filter button:hover { transform: translateY(-2px); }
+.work-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.work-filter button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.work li[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .work-filter button { transition: none; } .work-filter button:hover { transform: none; } }
 .work { list-style: none; margin: 28px 0 0; padding: 0; }
 .work li { padding: 14px 14px 18px; overflow: hidden; }
 .shot { display: block; overflow: hidden; border-radius: 10px; }
@@ -593,43 +600,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2>Example sites</h2>
     <p class="muted work-intro">These are my own templates. The businesses, people and reviews in them are made up, so click around freely. Each one comes in all three languages.</p>
+    <div class="work-filter" role="group" aria-label="Filter example sites by industry"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="restaurant" aria-pressed="false">Restaurant</button><button type="button" data-filter="dental" aria-pressed="false">Dental</button><button type="button" data-filter="tutoring" aria-pressed="false">Tutoring</button><button type="button" data-filter="salon" aria-pressed="false">Salon</button><button type="button" data-filter="accounting" aria-pressed="false">Accounting</button><button type="button" data-filter="realestate" aria-pressed="false">Real Estate</button></div>
     <ul class="grid work">
-      <li class="card">
+      <li class="card" data-category="restaurant">
         <a class="shot" href="templates/restaurant/en/"><img src="img/restaurant-en.webp" width="640" height="400" loading="lazy" alt="Hiyori Kitchen example restaurant site, home page"></a>
         <button class="pick" type="button" data-pick="restaurant" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Hiyori Kitchen</h3>
         <p class="kind">Example restaurant</p>
         <p class="langs"><a href="templates/restaurant/en/">English</a><a href="templates/restaurant/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/restaurant/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="dental">
         <a class="shot" href="templates/dental/en/"><img src="img/dental-en.webp" width="640" height="400" loading="lazy" alt="Aoi Window Dental example dental clinic site, home page"></a>
         <button class="pick" type="button" data-pick="dental" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Aoi Window Dental</h3>
         <p class="kind">Example dental clinic</p>
         <p class="langs"><a href="templates/dental/en/">English</a><a href="templates/dental/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/dental/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="tutoring">
         <a class="shot" href="templates/education/en/"><img src="img/education-en.webp" width="640" height="400" loading="lazy" alt="Brightpath Learning Center example tutoring site, home page"></a>
         <button class="pick" type="button" data-pick="education" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Brightpath Learning</h3>
         <p class="kind">Example tutoring center</p>
         <p class="langs"><a href="templates/education/en/">English</a><a href="templates/education/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/education/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="salon">
         <a class="shot" href="templates/beauty/en/"><img src="img/beauty-en.webp" width="640" height="400" loading="lazy" alt="Mist Hair and Nail example salon site, home page"></a>
         <button class="pick" type="button" data-pick="beauty" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Mist Hair &amp; Nail</h3>
         <p class="kind">Example hair and nail salon</p>
         <p class="langs"><a href="templates/beauty/en/">English</a><a href="templates/beauty/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/beauty/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="accounting">
         <a class="shot" href="templates/consulting/en/"><img src="img/consulting-en.webp" width="640" height="400" loading="lazy" alt="Hartwell and Co. Advisors example accounting office site, home page"></a>
         <button class="pick" type="button" data-pick="consulting" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Hartwell &amp; Co.</h3>
         <p class="kind">Example accounting office</p>
         <p class="langs"><a href="templates/consulting/en/">English</a><a href="templates/consulting/zh-TW/" lang="zh-Hant">繁體</a><a href="templates/consulting/zh-CN/" lang="zh-Hans">简体</a></p>
       </li>
-      <li class="card">
+      <li class="card" data-category="realestate">
         <a class="shot" href="templates/realestate/en/"><img src="img/realestate-en.webp" width="640" height="400" loading="lazy" alt="Keystone Realty example real estate site, home page"></a>
         <button class="pick" type="button" data-pick="realestate" aria-pressed="false">+ Pick this style</button>
         <h3 translate="no">Keystone Realty</h3>
@@ -1026,5 +1034,20 @@ window.EST={"plus": "+ Pick this style", "picked": "✓ Picked", "none": "No sty
 })();
 </script>
 <script src="//code.tidio.co/r65s5hj9sldnhr5gzxm8jfm5dpv84lev.js" async></script>
+<script>
+(function () {
+  var bar = document.querySelector('.work-filter');
+  if (!bar) return;
+  var buttons = [].slice.call(bar.querySelectorAll('button[data-filter]'));
+  var cards = [].slice.call(document.querySelectorAll('#work .work li[data-category]'));
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-filter]');
+    if (!btn) return;
+    var f = btn.dataset.filter;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    cards.forEach(function (c) { c.hidden = f !== 'all' && c.dataset.category !== f; });
+  });
+})();
+</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{token: 287f6eb0a907468f8f412adfd0ed2406}'></script></body>
 </html>
