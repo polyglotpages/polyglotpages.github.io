@@ -1,1 +1,1 @@
-2026-12-22T09:55+08:00 templates filter PR #197
+Trigger sync: domain note PR #198 2026-12-23
